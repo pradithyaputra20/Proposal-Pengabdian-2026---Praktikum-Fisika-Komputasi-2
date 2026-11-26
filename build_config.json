@@ -1,0 +1,23 @@
+{
+  "project_name": "Smart Integrated Power Grid dan Bug Preventer",
+  "main_document": "Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.tex",
+  "build_directory": "Build",
+  "output_pdf": "Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf",
+  "compiler": "pdflatex",
+  "compiler_flags": [
+    "-interaction=nonstopmode",
+    "-output-directory=Build"
+  ],
+  "rules": {
+    "clean_root_directory": true,
+    "keep_in_root": [
+      ".tex",
+      ".pdf",
+      ".md",
+      ".bib",
+      ".json",
+      ".py"
+    ],
+    "auxiliary_files_in_build": true
+  }
+}

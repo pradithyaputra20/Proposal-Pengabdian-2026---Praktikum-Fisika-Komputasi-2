@@ -1,0 +1,111 @@
+\section{Lampiran E: Rencana Pengujian, Commissioning, dan FMEA}
+\label{app:pengujian_fmea}
+
+Lampiran ini menguraikan tahapan verifikasi pengujian penerimaan sistem (\textit{commissioning}), protokol pengujian efektivitas gelombang ultrasonik di lahan persawahan dengan pembanding petak kontrol, serta analisis mode kegagalan dan efeknya (\textit{Failure Mode and Effects Analysis} / FMEA) yang memuat 15 mode kegagalan sistem.
+
+\subsection*{E.1 Checklist Commissioning Kelistrikan, Beban Pompa, dan Instrumentasi}
+Pengujian penerimaan sistem dilakukan secara bertahap oleh personel kompeten sebelum serah terima kepada kelompok tani mitra, sebagaimana dirinci pada Tabel~\ref{tab:commissioning}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Checklist Pengujian Penerimaan Sistem (\textit{Commissioning})}
+\label{tab:commissioning}
+\begin{tabularx}{\linewidth}{|c|p{4.0cm}|X|}
+\hline
+\textbf{No} & \textbf{Tahap Pengujian} & \textbf{Kriteria Penerimaan Awal (\textit{Acceptance Criteria})} \\
+\hline
+1 & Inspeksi Visual dan Mekanik & Tidak ada konduktor terkelupas, polaritas kabel terpasang benar, pengencangan baut terminal kokoh, pondasi tiang stabil, dan kerapatan seal enclosure IP65 teruji. \\
+\hline
+2 & Verifikasi Datasheet \& Label & Parameter voltase, arus, dan daya pada modul PV LESSO 580 Wp, MPPT 30 A, baterai GEL 48 V, inverter 1.000 W, dan pompa Shimizu PS-135 E terverifikasi resmi. \\
+\hline
+3 & Uji Isolasi dan Pembumian & Tahanan isolasi kabel memenuhi standar IEC 62446 ($>1\text{ M}\Omega$) dan resistansi elektroda pembumian (\textit{grounding rod}) terukur $\le 5\ \Omega$. \\
+\hline
+4 & Uji String PV Tanpa Beban & Tegangan rangkaian terbuka $V_{\mathrm{oc}}$ string dua modul seri terukur $\approx 102,8\text{ V}$ pada kondisi cerah dan tidak melampaui batas masukan MPPT (250 V DC). \\
+\hline
+5 & Uji Pengisian Baterai GEL & MPPT meregulasi tahapan pengisian baterai GEL (\textit{absorption} 56,4--57,6 V dan \textit{float} 54,0 V) tanpa terjadi pemanasan berlebih atau overcharge. \\
+\hline
+6 & Kalibrasi Shunt Monitor & Pembacaan arus masuk/keluar dan estimasi SOC pada \textit{battery shunt monitor} terkalibrasi dengan galat $\le 3\%$ terhadap alat ukur tang ampere standar. \\
+\hline
+7 & Uji Beban Inverter 1.000 W & Tegangan keluaran 220 V AC $\pm 5\%$, frekuensi 50 Hz stabil, dan inverter mampu menanggung beban resistif bertahap hingga kapasitas kontinu nominal. \\
+\hline
+8 & Uji Start Pompa Shimizu PS-135 E & Arus lonjakan mula (\textit{inrush}) pompa terukur dan tidak memicu trip beban lebih (\textit{overload}) pada inverter; penghentian otomatis via \textit{float switch} berfungsi baik. \\
+\hline
+9 & Uji Jaringan \& Dua Pole Lapangan & Sinyal Wi-Fi menjangkau Pole 1 dan Pole 2 melalui dua outdoor AP; mikrokontroler ESP32 Remote berhasil mentransmisikan data telemetri ke pusat. \\
+\hline
+10 & Uji Tombol Pemutus Darurat & Penekanan tombol darurat mekanik (\textit{Emergency Stop}) berhasil memutus sirkuit suplai aktuator seketika secara fisik tanpa bergantung pada software. \\
+\hline
+11 & Uji Akustik Bug Preventer & Transduser piezoelektrik menghasilkan gelombang pada frekuensi uji terprogram; fungsi pengusir hama terpisah secara tegas dari nada peringatan buzzer 12 V. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{E.2 Protokol Pengujian Lapangan Respons Hama Ultrasonik}
+Untuk memastikan pengujian efektivitas pengendalian hama berjalan secara ilmiah, objektif, dan dapat dipertanggungjawabkan, diterapkan protokol pengujian terkontrol:
+\begin{enumerate}[leftmargin=*,noitemsep]
+    \item \textbf{Penetapan Spesies Hama Sasaran:} Mengidentifikasi hama dominan pada petak sawah mitra bersama petugas penyuluh pertanian lapangan (PPL), difokuskan pada wereng batang coklat (\textit{Nilaparvata lugens}), kepik hijau, penggerek batang padi, serta burung pemakan bulir.
+    \item \textbf{Desain Petak Eksperimen Komparatif:} Menyiapkan dua petak sawah berdampingan dengan varietas tanaman, jadwal tanam, dan pemupukan yang identik:
+    \begin{itemize}[noitemsep]
+        \item \textit{Petak Perlakuan Uji ($30\text{ m} \times 30\text{ m}$):} Dipasangi dua unit pole lapangan bertenaga surya mandiri yang memancarkan gelombang ultrasonik secara terjadwal.
+        \item \textit{Petak Kontrol Pembanding ($30\text{ m} \times 30\text{ m}$):} Petak tanpa modulasi ultrasonik yang berjarak penyangga akustik (\textit{buffer zone}) minimal 20 meter dari batas petak perlakuan.
+    \end{itemize}
+    \item \textbf{Pencatatan Parameter Fisika Akustik:} Mengukur frekuensi resonansi kerja (kHz), tingkat tekanan suara (\textit{Sound Pressure Level} / SPL dalam satuan dB) menggunakan instrumen \textit{ultrasonic detector} terkalibrasi pada jarak radial 1 m, 5 m, 10 m, dan 15 m dari tiang, serta mencatat siklus kerja (\textit{duty cycle}).
+    \item \textbf{Sensus Populasi dan Kerusakan Tanaman:} Melakukan pencacahan jumlah individu hama per rumpun sampel acak pada pagi hari (06.30--08.00) dan senja hari (16.30--17.30) sebelum aktivasi sistem (\textit{baseline}) serta selama masa pemaparan aktif.
+    \item \textbf{Evaluasi Adaptasi dan Habituasi:} Memantau apakah terjadi penurunan daya tolak gelombang suara setelah pemaparan beberapa hari berturut-turut, serta menguji efektivitas modulasi frekuensi acak (\textit{frequency sweeping}) guna meminimalkan efek kebiasaan hama.
+    \item \textbf{Pengamatan Organisme Non-Target:} Mendokumentasikan kondisi keberadaan serangga predator menguntungkan (seperti laba-laba serigala dan kumbang koksi) di sekitar area perlakuan untuk memastikan perlakuan suara tidak merusak ekosistem persawahan.
+\end{enumerate}
+
+\subsection*{E.3 Analisis Risiko dan Mode Kegagalan (FMEA)}
+Analisis Mode Kegagalan dan Efeknya (\textit{Failure Mode and Effects Analysis} / FMEA) disusun untuk mengidentifikasi potensi risiko teknis sejak tahap perencanaan dan menentukan tindakan mitigasi rekayasa. Skala penilaian menggunakan kriteria 1--10 untuk Tingkat Keparahan (\textit{Severity} / S), Keterjadian (\textit{Occurrence} / O), dan Deteksi (\textit{Detection} / D), dengan \textit{Risk Priority Number} ($\mathrm{RPN} = S \times O \times D$), sebagaimana disajikan pada Tabel~\ref{tab:fmea}.
+
+\begingroup
+\footnotesize
+\begin{longtable}{|c|p{2.6cm}|p{2.8cm}|c|c|c|c|p{4.2cm}|}
+\caption{Matriks Failure Mode and Effects Analysis (FMEA) Sistem} \label{tab:fmea} \\
+\hline
+\textbf{No} & \textbf{Mode Kegagalan} & \textbf{Potensi Dampak} & \textbf{S} & \textbf{O} & \textbf{D} & \textbf{RPN} & \textbf{Tindakan Mitigasi Rekayasa} \\
+\hline
+\endfirsthead
+\multicolumn{8}{c}%
+{{\bfseries \tablename\ \thetable{} -- Lanjutan dari halaman sebelumnya}} \\
+\hline
+\textbf{No} & \textbf{Mode Kegagalan} & \textbf{Potensi Dampak} & \textbf{S} & \textbf{O} & \textbf{D} & \textbf{RPN} & \textbf{Tindakan Mitigasi Rekayasa} \\
+\hline
+\endhead
+\hline \multicolumn{8}{|r|}{{Bersambung ke halaman berikutnya}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+
+1 & Salah konfigurasi seri baterai GEL & Tegangan tidak seimbang, umur baterai menurun, risiko kerusakan sel. & 9 & 4 & 6 & \textbf{216} & Verifikasi izin seri dari produsen, gunakan baterai identik, inspeksi tegangan tiap unit secara rutin. \\
+\hline
+2 & Profil MPPT tidak sesuai GEL & Overcharge atau undercharge, mempercepat degradasi elektrolit gel. & 9 & 4 & 5 & \textbf{180} & Verifikasi dan setel parameter pengisian \textit{absorption} dan \textit{float} sesuai lembar data pabrikan. \\
+\hline
+3 & Kabel DC \textit{undersized} & Pemanasan kabel berlebih, susut tegangan tinggi, potensi bahaya kebakaran. & 10 & 4 & 6 & \textbf{240} & Hitung KHA, gunakan kabel fleksibel 35 $\text{mm}^2$ pada baterai, dan batasi rugi tegangan $<1\%$. \\
+\hline
+4 & Rating fuse/MCB tidak tepat & Proteksi gagal memutus gangguan atau terjadi trip palsu yang mengganggu. & 10 & 3 & 7 & \textbf{210} & Koordinasi proteksi selektif, gunakan perangkat bersertifikasi DC, dan sesuaikan \textit{breaking capacity}. \\
+\hline
+5 & Inverter gagal saat start pompa & Inverter mengalami trip beban lebih (\textit{overload}) atau sakelar daya rusak. & 8 & 5 & 5 & \textbf{200} & Ukur arus \textit{inrush} pompa, verifikasi rating \textit{surge} inverter, dan uji operasi pompa secara terisolasi. \\
+\hline
+6 & Air masuk panel / enclosure & Korosi dini, penurunan tahanan isolasi, dan hubung singkat kelistrikan. & 8 & 5 & 5 & \textbf{200} & Gunakan enclosure IP65, pasang \textit{cable gland} kedap air, buat lengkungan tetesan (\textit{drip loop}), dan periksa gasket. \\
+\hline
+7 & Shunt salah pemasangan & Estimasi SOC dan pembacaan arus bank baterai tidak akurat. & 7 & 4 & 5 & \textbf{140} & Pastikan seluruh arus beban dan pengisian melalui satu shunt pada kutub negatif, lakukan kalibrasi terukur. \\
+\hline
+8 & Wi-Fi pole terputus & Data telemetri Pole 1 atau Pole 2 tidak tampil pada dashboard sentral. & 6 & 5 & 4 & \textbf{120} & Survei propagasi RF, pasang outdoor AP pada elevasi memadai, terapkan \textit{local data buffering} pada remote. \\
+\hline
+9 & AP menguras baterai pole & Baterai mandiri pole cepat habis dan operasional tiang terhenti. & 8 & 5 & 5 & \textbf{200} & Hitung konsumsi energi AP 24 jam, sediakan catu daya mandiri terpisah atau optimasi jadwal transmisi. \\
+\hline
+10 & Mikrokontroler ESP32 hang & Pemantauan terhenti dan kontrol otomatis tidak berjalan normal. & 6 & 4 & 4 & \textbf{96} & Terapkan \textit{hardware watchdog timer}, status default aman (OFF), dan catat log pemulihan kesalahan. \\
+\hline
+11 & Driver ultrasonik panas & Kerusakan semikonduktor MOSFET atau keluaran frekuensi bergeser. & 8 & 4 & 6 & \textbf{192} & Berikan pendingin (\textit{heatsink}) yang memadai, batasi arus kerja, dan atur siklus kerja (\textit{duty cycle}) aman. \\
+\hline
+12 & Bug Preventer tidak efektif & Tidak terjadi penurunan populasi atau disrupsi perilaku hama sasaran. & 7 & 6 & 7 & \textbf{294} & Terapkan uji komparatif petak perlakuan vs kontrol, ukur SPL riil, uji variasi frekuensi, dan pantau habituasi. \\
+\hline
+13 & Baterai pole kekurangan daya & Pole berhenti beroperasi pada cuaca mendung berkepanjangan. & 7 & 5 & 5 & \textbf{175} & Sesuaikan neraca daya panel 100 Wp dan baterai 30 Ah, aktifkan fitur \textit{sleep mode} saat daya rendah. \\
+\hline
+14 & Grounding tidak memadai & Risiko sengatan listrik pada operator dan kerusakan akibat surja petir. & 10 & 3 & 7 & \textbf{210} & Ukur tahanan pembumian ($\le 5\ \Omega$), hubungkan \textit{bonding} rangka logam, dan pasang penangkal surja SPD. \\
+\hline
+15 & Data sensor tidak valid & Kesalahan pengambilan keputusan operasional sistem monitoring. & 7 & 4 & 5 & \textbf{140} & Terapkan validasi batas rentang pembacaan, deteksi sensor terputus, dan berikan label validitas data. \\
+\hline
+\end{longtable}
+\endgroup

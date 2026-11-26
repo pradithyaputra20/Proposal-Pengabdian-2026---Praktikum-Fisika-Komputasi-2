@@ -1,0 +1,1078 @@
+=== PAGE 1 ===
+UNIVERSITAS AIRLANGGA
+LEMBAGA PENELITIAN DAN PENGABDIAN MASYARAKAT
+Kampus C Mulyorejo Surabaya 60115 - Telp. (031) 5995247 Fax. (031) 5923584
+laman: https://lppm.unair.ac.id; email: penelitian@lppm.unair.ac.id, pengmas@lppm.unair.ac.id
+PROTEKSI ISI PROPOSAL
+Dilarang menyalin, menyimpan, memperbanyak sebagian atau seluruh isi proposal ini dalam bentuk apapun kecuali
+oleh pengusul dan pengelola administrasi pengabdian masyarakat
+ PROPOSAL PENGABDIAN KEPADA MASYARAKAT 2025 
+1. JUDUL PENGABDIAN MASYARAKAT
+Robot Cerdas Membuka Wawasan Siswa SMA/SMK Tentang Aplikasi ilmu Fisika
+Skema Pengabdian Masyarakat Bidang Fokus Topik
+Program Kemitraan Masyarakat Sains dan Teknologi Diseminasi Sains dan Teknologi Bagi Masyarakat
+SDG's SDG's Item Deskripsi
+Partnerships for
+The Goals Kemajuan inovasi
+Kegiatan ini bertujuan mengubah paradigma siswa SMA yang selama
+ini menganggap fisika identik dengan teori dan rumus yang sulit.
+Melalui program ini, fisika diperkenalkan sebagai topik yang menarik
+dan relevan dengan kemajuan teknologi.
+Partnerships for
+The Goals
+Kemitraan
+masyarakat sipil
+Melalui kemitraan yang solid, program ini bertujuan untuk
+mengoptimalkan sumber daya yang tersedia dengan mempromosikan
+pertukaran pengetahuan serta pengalaman antara semua pihak yang
+terlibat.
+2. IDENTITAS PENGUSUL
+Nama, Peran Fakultas / Institusi Program
+Studi Departemen Bidang Tugas Id Shinta
+Ersyzario Edo Yunata
+Ketua Pengabdian
+Masyarakat
+Universitas Airlangga S1 - Fisika Fisika - 6718454
+IMAM SAPUAN
+Anggota Pengusul 1
+SAINS DAN
+TEKNOLOGI,
+UNIVERSITAS
+AIRLANGGA
+S1 - Fisika Fisika team elektronik 6730205
+NURIL
+UKHROWIYAH
+Anggota Pengusul 2
+SAINS DAN
+TEKNOLOGI,
+UNIVERSITAS
+AIRLANGGA
+S1 - Fisika Fisika team komunikasi
+dengan mitra 5990968
+SAWUNG
+KUSMAHADI
+Mahasiswa
+SAINS DAN
+TEKNOLOGI,
+UNIVERSITAS
+AIRLANGGA
+S1 - Fisika membantu trial
+robot cerdas 0
+
+=== PAGE 2 ===
+Bayu Ariwanto
+Staff Pendukung (
+Tendik UNAIR )
+FAKULTAS SAINS
+DAN TEKNOLOGI,
+UNIVERSITAS
+AIRLANGGA
+Fakultas
+Sains dan
+Teknologi
+Membantu
+menyiapkan
+perlengkapan dan
+dokumentasi
+pengmas
+0
+ALIF FAUZAN
+FARHANI
+Mahasiswa
+SAINS DAN
+TEKNOLOGI,
+UNIVERSITAS
+AIRLANGGA
+S1 - Fisika membantu trial
+robot cerdas 0
+3. MITRA PENGABDIAN MASYARAKAT
+Pelaksanaan PPM melibatkan mitra kerjasama, yaitu mitra kerjasama dalam melaksanakan PPM dan mitra sebagai
+sasaran PPM
+Tahun Pertama
+Kategori
+Mitra
+Jenis Mitra, Tipe
+Mitra Mitra Bidang Masalah Mitra
+Pertama
+Bidang Masalah
+Mitra Kedua Dana
+Mitra
+Sasaran
+- Non Produktif
+Ekonomi
+- Kelompok
+Masyarakat
+- Dra. Faridah,
+M.M.Pd
+- SMAN 3
+Pamekasan
+- Aspek Sosial
+Kemasyarakatan
+- Aspek
+Manajemen Rp 0
+4. TARGET LUARAN
+Pada bagian ini, pengusul wajib mengisi luaran wajib dan tambahan, tahun capaian, dan statuspencapaiannya.
+Luaran PPM berupa artikel diwajibkan menyebutkan nama jurnal yang dituju dan untukluaran berupa buku harus
+mencantumkan nama penerbit yang dituju.
+Tahun Pertama
+Luaran Wajib
+Tipe Luaran Jenis Luaran Status Target Luaran Nama Item Luaran Keterangan
+Artikel Ilmiah
+Satu artikel ilmiah
+accepted/published di
+Jurnal Terindeks
+SINTA
+Accepted/Published Seminar Nasional
+Pengabdian Masyarakat
+Artikel Media Massa
+Publikasi Media
+Massa Cetak /
+Elektronik (di luar
+UNAIR)
+Terbit radar jatim
+Dokumentasi
+Pelaksanaan
+Karya audio visual
+dalam bentuk video
+(diunggah di youtube
+Fakultas)
+Diunggah di laman
+Youtube Fakultas FST
+Peningkatan
+Keberdayaan
+Masyarakat
+Mitra Non Produktif
+Ekonomi-
+Pengetahuannya
+meningkat
+Tercapai
+siswa kelas 3 SMA akan
+bisa memiliki
+pandangan lain
+terhadapat fisika.
+Jurusan Fisika bisa
+menjadi salah satu
+pilihan menarik untuk
+perkuliahan.
+Luaran Tambahan
+Jenis Luaran Status Target Luaran Nama Item Luaran
+
+=== PAGE 3 ===
+5. ANGGARAN
+Total Rencana Anggaran Biaya (RAB) Tahun Pertama Rp. Rp 40.000.000
+Tahun Pertama
+No Item Harga Satuan (Rp) Volume Satuan Total (Rp)
+1. Biaya Pelatihan
+1.1 Biaya Konsumsi
+1.1.1 Rapat koordinasi Rp. 300.000 4 OK (kali) Rp. 1.200.000
+1.1.2 Rapat koordinasi Rp. 500.000 5 OK (kali) Rp. 2.500.000
+Sub Total (Rp) Rp. 3.700.000
+2. Teknologi dan Inovasi
+2.1 Alat Teknologi Tepat Guna
+2.1.1 sewa laptop untuk
+pemrograman Rp. 350.000 3 Unit Rp. 1.050.000
+2.2 Barang komponen produksi
+2.2.1 ATK Rp. 600.000 1 Unit Rp. 600.000
+2.2.2 multimeter digital Rp. 250.000 2 Unit Rp. 500.000
+2.2.3 solder Rp. 300.000 1 Unit Rp. 300.000
+2.2.4 toolset Rp. 750.000 1 Unit Rp. 750.000
+2.3 Bahan baku produksi
+2.3.1 battery daya Rp. 150.000 10 Paket Rp. 1.500.000
+2.3.2 breadboard Rp. 50.000 10 Paket Rp. 500.000
+2.3.3 cashing box Rp. 200.000 10 Paket Rp. 2.000.000
+2.3.4 chasis akrilik Rp. 200.000 10 Paket Rp. 2.000.000
+2.3.5 kabel jumper Rp. 10.000 50 Paket Rp. 500.000
+2.3.6 kabel micro USB Rp. 25.000 10 Paket Rp. 250.000
+2.3.7 komponen elektronika Rp. 200.000 1 Paket Rp. 200.000
+2.3.8 lakban hitam Rp. 50.000 5 Paket Rp. 250.000
+2.3.9 lem tembak dan isinya Rp. 150.000 2 Paket Rp. 300.000
+2.3.10 mikrokontroler Rp. 150.000 10 Paket Rp. 1.500.000
+2.3.11 modul bluetooth
+komunikasi Rp. 125.000 5 Paket Rp. 625.000
+2.3.12 modul driver motor Rp. 75.000 10 Paket Rp. 750.000
+2.3.13 modul line tracker Rp. 150.000 5 Paket Rp. 750.000
+2.3.14 motor dc Rp. 100.000 20 Paket Rp. 2.000.000
+2.3.15 pompa mini Rp. 250.000 5 Paket Rp. 1.250.000
+2.3.16 roda robot Rp. 50.000 20 Paket Rp. 1.000.000
+2.3.17 sensor api Rp. 75.000 5 Paket Rp. 375.000
+
+=== PAGE 4 ===
+Tahun Pertama
+No Item Harga Satuan (Rp) Volume Satuan Total (Rp)
+2.3.18 sensor garis Rp. 50.000 5 Paket Rp. 250.000
+2.3.19 servo motor Rp. 150.000 5 Paket Rp. 750.000
+2.3.20 timah Rp. 50.000 2 Paket Rp. 100.000
+Sub Total (Rp) Rp. 20.050.000
+3. Biaya Lainnya
+3.1 Biaya luaran KI (Paten, Hak Cipta dll) (Biaya jasa desain, merakit, merancang bangun peralatan,
+pendaftaran, pemeriksaan substansi, biaya klaim, biaya permohonan, dan salinan sertifikat)
+3.1.1 dokumentasi Rp. 375.000 2 Paket Rp. 750.000
+3.2 Biaya Publikasi Artikel di Jurnal Internasional (Biaya penterjemah, proofreading, biaya publikasi)
+3.2.1 biaya publikasi Rp. 2.500.000 1 Paket Rp. 2.500.000
+3.3 Biaya pembuatan dokumen video
+3.3.1 biaya editing video Rp. 1.000.000 1 Paket Rp. 1.000.000
+3.4 Biaya publikasi di media masa
+3.4.1 biaya editing dan publikasi Rp. 1.000.000 1 Paket Rp. 1.000.000
+Sub Total (Rp) Rp. 5.250.000
+4. Biaya Perjalanan
+4.1 Transport Lokal
+4.1.1 akomodasi kendaraan Rp. 1.500.000 2 OK (kali) Rp. 3.000.000
+4.1.2 survey awal Rp. 1.250.000 2 OK (kali) Rp. 2.500.000
+4.2 Uang Harian
+4.2.1 Uang harian ke lokasi Rp. 500.000 5 OH Rp. 2.500.000
+Sub Total (Rp) Rp. 8.000.000
+5. Biaya Upah dan Jasa
+5.1 HR Pembantu lapangan
+5.1.1 honor pembantu kegiatan Rp. 1.000.000 3 OH Rp. 3.000.000
+Sub Total (Rp) Rp. 3.000.000
+Jumlah Dana (Rp) Rp. 40.000.000
+6. JADWAL PENGABDIAN MASYARAKAT
+Tahun Pertama
+Nama Kegiatan Tanggal Mulai Tanggal Selesai
+persiapan kegiatan 01-04-2025 30-04-2025
+persiapan materi 01-05-2025 30-05-2025
+
+=== PAGE 5 ===
+komunikasi dengan mitra 01-07-2025 01-08-2025
+kegiatan pengmas 09-09-2025 30-09-2025
+publikasi 28-10-2025 30-11-2025
+
+=== PAGE 6 ===
+ 
+Isian Substansi Proposal 
+SKEMA PROGRAM KEMITRAAN MASYARAKAT 
+Petunjuk: Pegusul hanya diperkenankan mengisi di tempat yang telah disediakan sesuai dengan petunjuk 
+pengisian dan tidak diperkenankan melakukan modifikasi template atau penghapusan di setiap bagian 
+ 
+A. Ringkasan 
+Ringkasan usulan maksimal 500 kata yang memuat permasalahan, solusi, dan target luaran yang akan dicapai 
+sesuai dengan masing -masing skema pengabdian kepada masyarakat. Ringkasan juga memuat uraian secara 
+cermat dan singkat rencana kegiatan yang diusulkan. 
+Pendidikan di era Revolusi Industri 4.0 menuntut pengembangan kemampuan berpikir kritis, kreatif, dan 
+kolaboratif pada siswa. Namun, pembelajaran fisika di tingkat SMA/SMK sering kali dianggap sulit dan terbatas 
+pada teori tanpa aplikasi nyata, sehingga kurang menarik minat siswa. Hal ini berdampak pada rendahnya 
+pemahaman siswa terhadap konsep -konsep fisika yang sesungguhnya memiliki peran penting dalam penguasaan 
+teknologi modern. Sebagai akibatnya, peminatan jurusan fisika di Universitas semakin rendah dari tahun ke tahun.  
+Permasalahan ini juga dirasakan di SMAN 3 Pamekasan, di mana siswa masih mengalami kesulitan dalam  
+pemahaman pelajaran fisika dan pemanfaatannya pada aplikasi teknologi dalam kehidupan sehari -hari. Sebagai 
+solusi, kegiatan pengabdian kepada masyarakat ini mengusulkan program "Robot Cerdas Membuka Wawasan 
+Siswa SMA/SMK Tentang Aplikasi Ilmu Fisika" yang dirancang untuk memberikan pengalaman pembelajaran 
+berbasis proyek (project -based learning). Program ini akan mengintegrasikan teori fisika dengan rancang bangun 
+instrumentasi melalui pembuatan robot cerdas. Dengan menggunakan pendekatan praktis ini, siswa akan 
+memahami konsep fisika seperti gerak, listrik, dan magnet secara lebih menyenangkan dan aplikatif. Rangkaian 
+kegiatan meliputi pelatihan dasar, workshop pembuatan robot, simulasi, diskusi dan refleksi.  
+Target luaran kegiatan ini adalah peningkatan pemahaman siswa SMA terhadap kebermanfaatan ilmu 
+fisika dalam kehidupan sehari-hari serta penerapan pada aplikasi modern. Selain itu, siswa juga akan mendapatkan 
+wawasan tentang pengembangan keterampilan softskill seperti soldering, pemrograman dan perakitan elektronik 
+sampai terciptanya robot cerdas ini. Luaran lainnya yang diharapkan yaitu peningkatan minat siswa SMA terhadap 
+bidang fisika, yang dibuktikan dengan meningkatkanya pemilihan jurusan fisika ketika masuk jenjang 
+perkuliahan. Target luaran selanjutnya yaitu publikasi artikel ilmiah populer dan laporan kegiatan untuk 
+mendokumentasikan dampak program yang telah dilakukan pada program pengabdian masyarakat ini.  
+Kegiatan ini juga sejalan dengan Tujuan Pembangunan Berkelanjutan (SDG ’S) nomor 17, yaitu 
+"Partnerships for the Goals," yang menekankan pentingnya kemitraan dalam mencapai kemajuan inovasi dan 
+pengembangan pendidikan teknologi. Dengan melibatkan siswa dalam program ini, diharapkan mereka siap 
+menghadapi perubahan dinamis dalam industri modern. Dengan memperkenalkan aplikasi ilmu fisika di SMAN 3 
+Pamekasan, program ini diharapkan dapat memberikan dampak positif yang signifikan dalam meningkatkan 
+kualitas pendidikan fisika dan membuka wawasan siswa terhadap potensi karier di bidang sains dan teknologi. 
+ 
+Kata kunci maksimal 5 kata 
+Robot cerdas, fisika, instrumentasi, project base, inovasi pendidikan. 
+B. Pendahuluan 
+Pendahuluan dijelaskan tidak lebih dari 1 .000 kata dengan font Times New Roman  ukuran 12 spasi 1,15 yang 
+berisi uraian sebagai berikut: 
+1. analisis situasi dan permasalahan mitra yang akan diselesaikan.  
+Uraian analisis situasi dibuat secara komprehensif agar dapat menggambarkan secara lengkap kondisi mitra 
+
+
+=== PAGE 7 ===
+baik dari segi potensi wilayah maupun masyarakat dan permasalahan. Analisis situasi dijelaskan dengan 
+berdasarkan kondisi eksisting dari mitra/masyarakat  yang akan diberdayakan, didukung dengan profil 
+mitra dengan data dan gambar yang informatif. Khususnya untuk mitra yang bergerak di bidang ekonomi 
+dan belajar berwirausaha, kondisi eksisting mitra sasaran dibuat secara lengkap hulu dan hilir sedapat 
+mungkin dalam bentuk data terkuantifikasi.  
+2. Uraikan tujuan pelaksanaan kegiatan  dan kaitannya dengan MBKM, IKU, dan fokus pengabdian 
+kepada masyarakat. 
+3. Lain – lain yang dianggap perlu. 
+PENDAHULUAN 
+Analisis Situasi dan Permasalahan Mitra 
+Pendidikan di era Revolusi Industri 4.0 menuntut pengembangan kemampuan berpikir kritis, kreatif, dan 
+kolaboratif pada siswa. Namun, pembelajaran fisika di tingkat SMA/SMK sering kali dipersepsikan 
+sebagai mata pelajaran yang sulit, membosankan, dan tidak relevan dengan kehidupan sehari -hari [1]. 
+Hal ini berdampak pada rendahnya minat siswa untuk mendalami fisika, yang pada akhirnya 
+memengaruhi pilihan karier mereka di bidang sains dan teknologi. Sebagai akibatnya, peminatan jurusan 
+fisika di universitas semakin rendah dari tahun ke tahun[2]. 
+SMAN 3 Pamekasan, sebagai salah satu sekolah menengah atas negeri (SMAN) di wilayah Pamekasan, 
+menghadapi tantangan serupa. Berdasarkan observasi dan wawancara dengan guru fisika setempat, 
+terdapat sejumlah permasalahan utama: 
+1. Minimnya Media Pembelajaran Aplikatif : Media pembelajaran yang digunakan masih 
+didominasi oleh metode ceramah dan latihan soal, dengan minimnya integrasi alat bantu 
+teknologi atau proyek berbasis eksperimen[3]. 
+2. Keterbatasan Fasilitas Laboratorium : Laboratorium fisika di sekolah ini belum dilengkapi 
+dengan alat dan bahan yang memadai untuk melakukan eksperimen yang aplikatif dan menarik, 
+terutama yang terkait dengan rancang bangun instrumentasi atau teknologi modern[4]. 
+3. Kurangnya Kesadaran Aplikasi Fisika dalam Kehidupan Sehari -hari: Siswa kesulitan 
+mengaitkan konsep -konsep fisika seperti gerak, listrik, dan magnet dengan teknologi yang 
+mereka gunakan sehari-hari, seperti ponsel, laptop atau kendaraan[5]. 
+Melalui pengamatan lebih lanjut, ditemukan bahwa siswa SMAN 3 Pamekasan memiliki antusiasme 
+tinggi terhadap teknologi, seperti penggunaan perangkat elektronik dan aplikasi media sosial [6]. Hal ini 
+menunjukkan peluang besar untuk mengenalkan konsep fisika secara aplikatif melalui teknologi modern 
+seperti robotika. Pengenalan ini tidak hanya bertujuan meningkatkan pemahaman fisika, tetapi juga 
+mempersiapkan siswa menghadapi era Revolusi Industri 4.0, di mana keterampilan dalam bidang sains, 
+teknologi, teknik, dan matematika (STEM) menjadi kebutuhan utama[7]. 
+Tujuan Pelaksanaan Kegiatan dan Kaitannya dengan MBKM, IKU, dan Fokus Pengabdian 
+kepada Masyarakat 
+Program “Robot Cerdas Membuka Wawasan Siswa SMA/SMK tentang Aplikasi Ilmu Fisika” dirancang 
+untuk memberikan pengalaman pembelajaran berbasis proyek (project -based learning)[8]. Program ini 
+
+=== PAGE 8 ===
+bertujuan untuk: 
+1. Meningkatkan Pemahaman Konsep Fisika : Menggunakan pendekatan pembelajaran berbasis 
+proyek yang mengintegrasikan teori fisika dengan rancang bangun instrumentasi melalui 
+pembuatan robot cerdas. Dengan pendekatan praktis ini, siswa diharapkan memahami konsep 
+fisika seperti gerak, listrik, dan magnet secara lebih menyenangkan dan aplikatif. 
+2. Membangun Keterampilan Praktis : Memberikan pelatihan dalam keterampilan soldering, 
+pemrograman dasar, dan perakitan elektronik kepada siswa, yang relevan dengan kebutuhan 
+industri modern. 
+3. Meningkatkan Minat pada Bidang Sains dan Teknologi : Memotivasi siswa untuk memilih 
+jurusan fisika atau teknologi di perguruan tinggi dengan memperlihatkan aplikasi nyata ilmu 
+fisika dalam kehidupan sehari-hari. 
+Kegiatan ini mendukung kebijakan Merdeka Belajar Kampus Merdeka (MBKM) melalui: 
+• Kolaborasi antara Perguruan Tinggi dan Sekolah : Mengintegrasikan mahasiswa sebagai 
+fasilitator yang mendampingi siswa dalam pelatihan dan workshop, sehingga memberikan 
+pengalaman nyata kepada mahasiswa dalam mengajar dan mengabdi kepada masyarakat. 
+• Peningkatan Indikator Kinerja Utama (IKU) : Program ini berkontribusi pada IKU 3 
+(“Mahasiswa Mendapatkan Pengalaman di Luar Kampus”) dan IKU 5 (“Hasil Kerja Dosen 
+Digunakan oleh Masyarakat atau Mendapat Pengakuan Internasional”). 
+• Relevansi dengan Fokus Pengabdian kepada Masyarakat : Program ini sejalan dengan fokus 
+pengabdian kepada masyarakat dalam bidang pendidikan, yang bertujuan meningkatkan kualitas 
+pembelajaran dan keterampilan siswa. 
+Lain-lain yang Dianggap Perlu 
+Sebagai langkah awal, program ini akan diawali dengan: 
+1. Sosialisasi kepada Guru dan Siswa : Pengenalan program kepada mitra untuk memastikan 
+dukungan penuh dari pihak sekolah. 
+2. Pembuatan Modul Pembelajaran: Menyusun materi yang mudah dipahami siswa, mencakup 
+teori fisika dasar, aplikasi robotika, dan langkah-langkah praktis dalam pembuatan robot cerdas. 
+3. Monitoring dan Evaluasi : Setiap tahapan program akan dievaluasi untuk memastikan 
+efektivitas kegiatan dan tercapainya tujuan yang telah ditetapkan. 
+ 
+C. Permasalahan dan Solusi 
+1. Permasalahan Prioritas 
+
+=== PAGE 9 ===
+Permasalahan prioritas maksimum terdiri atas 500 kata  dengan font times new roman ukuran 12 dengan spasi 
+1.15  yang berisi uraian yang akan ditangani minimal 2 (dua) bidang/aspek kegiatan  untuk setiap mitra 
+sasarannya. Uraikan permasalahan prioritas tersebut dalam poin-poin permasalahan sesuai kesepakatan 
+dengan mitra sasaran dan lengkapi dengan sub permasalahan masing-masing yang akan diberikan solusi. 
+- Untuk masyarakat produktif secara ekonomi , maka permasalahan prioritasnya meliputi bidang produksi, 
+manajemen usaha, dan pemasaran (hulu hilir usaha).  
+- Untuk kelompok masyarakat  yang tidak produktif secara ekonomi  (masyarakat umum) maka 
+permasalahannya sesuai dengan kebutuhan kelompok tersebut, seperti peningkatan pelayanan, peningkatan 
+ketenteraman masyarakat, memperbaiki/membantu fasilitas layanan dalam segala bidang, seperti bidang sosial, 
+budaya, ekonomi, keamanan, kesehatan, pendidikan, hukum, dan berbagai permasalahan lainnya secara 
+komprehensif. Prioritas permasalahan dibuat secara spesifik dan harus mendapatkan persetujuan mitra sasaran. 
+Permasalahan Prioritas 
+Program “Robot Cerdas Membuka Wawasan Siswa SMA/SMK tentang Aplikasi Ilmu Fisika” 
+difokuskan pada dua bidang/aspek kegiatan utama yang menjadi permasalahan prioritas di SMAN 3 
+Pamekasan, yaitu: 
+1. Peningkatan Kualitas Pembelajaran Fisika 
+• Permasalahan Utama : Kurangnya minat siswa dalam mempelajari fisika karena materi 
+dianggap abstrak, sulit dipahami, dan kurang relevan dengan kehidupan sehari -hari. Hal ini 
+berdampak pada rendahnya tingkat pemahaman siswa terhadap konsep-konsep fisika dasar. 
+• Sub Permasalahan: 
+1. Minimnya media pembelajaran yang inovatif dan aplikatif untuk mendukung pemahaman 
+siswa terhadap materi fisika. 
+2. Metode pengajaran yang lebih banyak berfokus pada ceramah dan penyelesaian soal 
+tanpa memberikan pengalaman langsung yang melibatkan teknologi modern. 
+3. Rendahnya kesadaran siswa terhadap aplikasi ilmu fisika dalam pengembangan teknologi 
+modern, seperti robotika dan otomatisasi. 
+2. Pengembangan Keterampilan Praktis Siswa 
+• Permasalahan Utama : Keterbatasan fasilitas dan kesempatan untuk melatih keterampilan 
+praktis siswa dalam bidang teknologi, seperti soldering, pemrograman, dan perakitan elektronik. 
+Hal ini membatasi kesiapan siswa dalam menghadapi tantangan Revolusi Industri 4.0. 
+• Sub Permasalahan: 
+1. Keterbatasan alat peraga dan fasilitas laboratorium fisika yang memadai untuk pelatihan 
+teknologi berbasis robotika. 
+2. Rendahnya tingkat literasi teknologi siswa, khususnya dalam bidang pemrograman dan 
+perakitan komponen elektronik. 
+3. Kurangnya kegiatan pembelajaran berbasis kolaborasi yang dapat mengasah kemampuan 
+soft skill, seperti kerja tim dan komunikasi. 
+ 
+2. Solusi 
+
+=== PAGE 10 ===
+Solusi permasalahan maksimum terdiri atas 1 .500 kata dengan font times new roman ukuran 12 dengan spasi 
+1.15 yang berisi uraian semua solusi yang ditawarkan untuk menyelesaikan permasalahan yang dihadapi  mitra 
+sasaran. Deskripsi lengkap bagian solusi permasalahan memuat hal-hal berikut. 
+a. Tuliskan semua solusi yang ditawarkan  untuk menyelesaikan permasalahan yang dihadapi mitra secara 
+sistematis sesuai dengan prioritas permasalahan. Solusi harus terkait betul dengan permasalahan prioritas 
+mitra.  
+b. Tuliskan target luaran  yang akan dihasilkan dari masing -masing solusi tersebut baik dalam segi produksi 
+maupun manajemen usaha (untuk mitra ekonomi produktif/mengarah ke ekonomi produktif) atau sesuai 
+dengan solusi spesifik atas permasalahan yang dihadapi mitra dari kelompok masyarakat yang tidak 
+produktif secara ekonomi/sosial.  
+c. Setiap solusi mempunyai target penyelesaian luaran  tersendiri/indikator capaian dan sedapat mungkin 
+terukur atau dapat dikuantitatifkan dan tuangkan dalam bentuk tabel. 
+d. Uraian hasil riset tim pengusul atau peneliti yang berkaitan  dengan kegiatan yang akan dilaksanakan, 
+akan memiliki nilai tambah. 
+SOLUSI 
+1. Peningkatan Kualitas Pembelajaran Fisika 
+• Solusi yang Ditawarkan: 
+1. Mengintegrasikan pembelajaran berbasis proyek (project -based learning) melalui 
+kegiatan pembuatan robot cerdas. 
+2. Memberikan pelatihan interaktif dan praktis tentang konsep fisika dasar, seperti gerak, 
+listrik, dan magnet, yang langsung dihubungkan dengan aplikasi dalam kehidupan nyata. 
+3. Mengembangkan modul pembelajaran yang menggabungkan teori dan praktik robotika 
+untuk memudahkan siswa memahami relevansi ilmu fisika dengan teknologi. 
+2. Pengembangan Keterampilan Praktis Siswa 
+• Solusi yang Ditawarkan: 
+1. Mengadakan workshop intensif yang mencakup pelatihan soldering, pemrograman dasar, 
+dan perakitan elektronik untuk menciptakan robot cerdas. 
+2. Menyediakan alat dan bahan yang diperlukan untuk pelatihan, seperti kit robotika 
+sederhana, untuk mendukung kegiatan belajar. 
+3. Membentuk kelompok kerja siswa untuk menyelesaikan proyek secara kolaboratif, 
+sehingga siswa dapat belajar bekerja dalam tim dan mengasah kemampuan komunikasi 
+mereka. 
+ 
+D. Metode 
+Metode pelaksanaan maksimal terdiri atas 1 .500 kata dengan font times new roman  ukuran 12 dengan spasi 
+1.15 yang menjelaskan tahapan atau langkah-langkah dalam melaksanakan solusi yang ditawarkan untuk 
+mengatasi permasalahan mitra. Metode tahapan pelaksanaan  pengabdian kepada masyarakat setidaknya 
+memuat hal-hal sebagai berikut. 
+1. Sosialisasi 
+2. Pelatihan 
+3. Penerapan teknologi 
+4. Pendampingan dan evaluasi 
+5. Keberlanjutan program 
+Jelaskan tahapan-tahapan di atas secara konkrit dan lengkap  untuk mengatasi permasalahan sesuai 
+ketentuan berikut. 
+1. Untuk mitra yang produktif dan mengarah ke produktif secara  ekonomi, maka metode pelaksanaan 
+kegiatan terkait dengan tahapan pada minimal 1 (satu) bidang permasalahan yang ditangani pada mitra, 
+
+=== PAGE 11 ===
+seperti: 
+a. Permasalahan dalam bidang produksi. 
+b. Permasalahan dalam bidang manajemen. 
+c. Permasalahan dalam bidang pemasaran, dan lain-lain. 
+2. Untuk Mitra yang tidak produktif secara ekonomi/sosial minimal 2 (dua) bidang permasalahan , nyatakan 
+tahapan atau langkah -langkah pelaksanaan pengabdian yang ditempuh guna melaksanakan solusi atas 
+permasalahan spesifik yang dihadapi oleh mitra. Pelaksanaan solusi tersebut dibuat secara sistematis yang 
+meliputi layanan kesehatan, pendidikan, keamanan, konflik sosial, kepemilikan lahan, kebutuhan air bersih, 
+buta aksara dan lain-lain. 
+3. Uraikan bagaimana partisipasi mitra dalam pelaksanaan program. 
+4. Uraikan bagaimana evaluasi pelaksanaan program  dan keberlanjutan program di lapangan setelah 
+kegiatan selesai dilaksanakan. 
+5. Uraikan peran dan tugas dari masing -masing anggota tim sesuai dengan kompetensinya dan  penugasan 
+mahasiswa. 
+Metode Pelaksanaan 
+Program pengabdian masyarakat "Robot Cerdas Membuka Wawasan Siswa SMA/SMK tentang Aplikasi 
+Ilmu Fisika" dilaksanakan melalui beberapa tahapan sistematis untuk mengatasi permasalahan yang telah 
+diidentifikasi. Tahapan ini melibatkan berbagai aktivitas mulai dari sosialisasi hingga keberlanjutan 
+program. Berikut penjelasan lengkapnya: 
+1. Sosialisasi 
+Tahap awal adalah memperkenalkan program kepada mitra sasaran, yaitu SMAN 3 Pamekasan. 
+• Kegiatan: 
+o Penyampaian tujuan program kepada kepala sekolah, guru fisika, dan siswa melalui 
+kunjungan dan penjelasan/presentasi. 
+o Diskusi untuk memahami kebutuhan spesifik dan masukan dari mitra. 
+o Penyusunan jadwal kegiatan yang disepakati bersama. 
+• Partisipasi Mitra: 
+o Mitra menyediakan informasi terkait profil siswa, fasilitas yang tersedia, dan jadwal yang 
+memungkinkan untuk pelaksanaan program. 
+o Mitra juga akan menyiapkan tempat untuk sosialisasi. 
+2. Pelatihan 
+Pelatihan diberikan kepada siswa untuk meningkatkan pemahaman mereka tentang dasar -dasar fisika 
+dan rancang bangun instrumentasi pada fisika. 
+• Kegiatan: 
+o Pelatihan tentang rancang bangun instrumentasi yang diaplikasikan pada perancangan 
+robot cerdas, penggunaan kit elektronik, dasar-dasar soldering, dan pengenalan perangkat 
+lunak pemrograman. 
+• Metode Pelatihan: 
+o Kombinasi teori dan praktik. 
+o Sesi diskusi untuk memastikan pemahaman materi. 
+• Partisipasi Mitra: 
+o Guru bertindak sebagai pendamping pembelajaran. 
+o Siswa aktif mengikuti pelatihan dan menyelesaikan modul yang disediakan. 
+3. Penerapan Teknologi 
+Pada tahap ini, siswa akan mulai mengaplikasikan pengetahuan mereka melalui proyek rancang bangun 
+
+=== PAGE 12 ===
+robot cerdas. 
+• Kegiatan: 
+o Pemberian panduan langkah-langkah pembuatan robot. 
+o Siswa bekerja dalam kelompok untuk merakit robot sesuai desain yang telah ditentukan. 
+o Uji coba robot untuk memastikan fungsionalitas. 
+• Partisipasi Mitra: 
+o Mitra menyediakan tempat untuk pelaksanaan kegiatan dan membantu memfasilitasi 
+kebutuhan teknis. 
+o Guru memantau dan memberikan bimbingan kepada siswa. 
+4. Pendampingan dan Evaluasi 
+Setelah robot selesai dirakit, tim akan melakukan pendampingan untuk memastikan hasil yang optimal 
+dan evaluasi terhadap dampak program. 
+• Kegiatan: 
+o Simulasi dan pengujian robot. 
+o Diskusi kelompok untuk merefleksikan pembelajaran. 
+• Evaluasi Program: 
+o Dilakukan melalui kuisioner untuk siswa dan guru. 
+o Analisis pre-test dan post-test untuk mengukur peningkatan pemahaman siswa. 
+o Dokumentasi hasil berupa laporan proyek dan video simulasi. 
+5. Keberlanjutan Program 
+Tahapan ini bertujuan untuk memastikan dampak jangka panjang dari program. 
+• Kegiatan: 
+o Penyerahan modul pembelajaran kepada sekolah. 
+o Pembentukan komunitas instrumentasi di sekolah untuk melanjutkan pembelajaran. 
+o Pelatihan lanjutan yang dapat dilakukan secara mandiri oleh guru. 
+• Partisipasi Mitra: 
+o Mitra berkomitmen untuk menggunakan modul dan kit yang diberikan dalam 
+pembelajaran fisika ke depan. 
+o Guru memimpin komunitas instrumentasi untuk mendukung keberlanjutan program. 
+Peran dan Tugas Tim 
+1. Ketua Tim: 
+o Bertanggung jawab atas perencanaan, pelaksanaan, dan evaluasi program secara 
+keseluruhan. 
+o Mengkoordinasikan seluruh anggota tim dan mitra. 
+2. Anggota Tim: 
+o Ahli Fisika : Menyusun modul pembelajaran berbasis fisika dan memberikan pelatihan 
+terkait konsep fisika. 
+o Ahli Instrumentasu: Memberikan pelatihan teknologi robotika dan membantu siswa 
+dalam pembuatan robot dan pemrograman. 
+o Ahli Pendidikan : Mengawasi proses pembelajaran untuk memastikan pendekatan yang 
+tepat diterapkan. 
+3. Mahasiswa: 
+o Membantu pelaksanaan pelatihan sebagai asisten instruktur. 
+
+=== PAGE 13 ===
+o Mengorganisir kegiatan kelompok siswa selama proyek berlangsung. 
+o Membantu dokumentasi kegiatan dan penyusunan laporan akhir. 
+Indikator Keberhasilan Program 
+1. Sosialisasi: Terselenggaranya pertemuan awal dengan mitra dengan hasil kesepakatan jadwal dan 
+tujuan program. 
+2. Pelatihan: Minimal 30 siswa dan 1 guru mengikuti pelatihan dan memahami materi yang 
+diberikan. 
+3. Penerapan Teknologi: Minimal 4 unit robot cerdas berhasil dirakit dan diuji. 
+4. Pendampingan dan Evaluasi : Peningkatan hasil pre -test dan post -test siswa dengan rata -rata 
+peningkatan >50%. 
+5. Keberlanjutan Program: Komunitas instrumentasi terbentuk dan aktif di SMAN 3 Pamekasan. 
+Dengan metode pelaksanaan ini, diharapkan program  pengabdian masyarakat ini  dapat memberikan 
+dampak signifikan terhadap peningkatan kualitas pembelajaran fisika di SMAN 3 Pamekasan, serta 
+membuka wawasan siswa terhadap aplikasi ilmu fisika sehingga bisa menghilangkan kesan bahwa fisika 
+itu susah dan membosankan. Selain itu, kedepannya akan ada peningkatan pilihan jurusan fisika pada 
+saat masuk perkuliahan. 
+ 
+ 
+E. Gambaran IPTEKS 
+Gambaran berisi uraian maksimal 500 kata menjelaskan  Ilmu Pengetahuan Teknologi dan Seni ( IPTEKS) 
+yang akan diimplementasikan  di mitra sasaran  (Bentuk, ukuran, spesifikasi,kegunaan, kapasitas pemanfaatan 
+dll). Dibuat dalam bentuk skematis, dilengkapi dengan Gambar/Foto, spesifikasi, ukuran, kebermanfaatan, 
+kegunaan dan narasi. 
+Berikut ini adalah tampilan IPTEKS untuk program pengabdian masyarkat ini, 
+ 
+ 
+Rancang bangun robot cerdas untuk meningkatkan minat pada jurusan fisika 
+ 
+ 
+
+=== PAGE 14 ===
+ 
+ 
+ 
+ 
+ 
+ 
+F. Peta Lokasi Mitra Sasaran 
+Peta lokasi mitra sasaran berisikan gambar peta lokasi mitra yang dilengkapi dengan penjelasan jarak mitra 
+sasaran dengan PT pengusul. 
+Berikut ini ada posisi SMAN 3 Pamekasan dari google map 
+ 
+Peta Lokasi SMAN 3 Pamekasan di Kabupaten Pamekasan, Madura 
+ 
+ 
+ 
+ 
+G. Daftar Pustaka 
+Daftar pustaka disusun dan ditulis berdasarkan sistem nomor ( V ancouver style) sesuai dengan urutan pengutipan. 
+Hanya pustaka yang disitasi pada usulan pengabdian kepada masyarakat yang dicantumkan dalam Daftar Pustaka. 
+
+=== PAGE 15 ===
+DAFTAR PUSTAKA 
+[1]Astalini, Kurniawan DA, Sumaryanti . Sikap Siswa Terhadap Pelajaran Fisika Di SMAN Kabupaten 
+Batanghari. Jurnal Ilmu Pendidikan Fisika. 2018;3(2):59-64.  
+[2]Asri YN.  Pembelajaran Berbasis STEM Melalui Pelatihan Robotika. Jurnal Wahana Pendidikan 
+Fisika. 2018;3(2):74-78.  
+[3]Safitri H, Alvita DF, Novista ED.  Analisis Minat Siswa terhadap Pembelajaran Fisika Kelas X di 
+SMAN 4 Kota Jambi. Jurnal Ilmu Pendidikan (JIP) STKIP Kusuma Negara. 2022;13(2):128-134.  
+[4]Pusdatin Kemdikbud . Menyambut Kurikulum 22; Menumbuhkan Kreativitas Siswa Melalui 
+Pengembangan Model Pembelajaran ATM Robotik (Bagian 1). Pusat Data dan Teknologi Informasi 
+Kementerian Pendidikan dan Kebudayaan Republik Indonesia. 2021.  
+[5]Farista. Peningkatan Minat dan Hasil Belajar Siswa terhadap Materi Fisika melalui Model 
+Pembelajaran Project Based Learning. Jurnal Firnas. 2022;3(2):29-35.  
+[6]Kurniawan DA, Astalini, Kurniawan N.  Sikap Siswa Terhadap Pelajaran IPA Di SMP Kabupaten 
+Muaro Jambi Provinsi Jambi. Journal Of Teaching And Learning. 2019;4(3):111-127.  
+[7]Sipahutar MY, Hendri M, Dani R.  Model Discovery Learning Berbantuan Media Adobe Flash CS 6 
+Pada Materi Hukum Newton. Jurnal EduFisika. 2018;3(2):59-65.  
+[8]Syukranullah, Bukhari, Amalia I. Rancang bangun robot lengan berbasis mikrokontroler Arduino 
+Uno.Jurnal Mesin Sains Terapan.2019;3(1):7-10. 
+ 
+ 
+
+=== PAGE 16 ===
+
+
+=== PAGE 17 ===
+STIRAT PERNYATAAN KETfIA PENGI,]SUL
+Yang diusulkan dalam skema Proqram Kemitraan Masvarakat untuk tahun anggran 2025
+bersifat original dan belum pernah dibiayai oleh lembaga/sumber dam lain.
+Bilamana di kemudian hari ditemukan ketidaksesuaian dengan pemyataan ini, maka saya
+bersedia dituntut dan diproses sesuai dengan ketortuan yang berlaku dan mengembalikan
+seluruh biap penugasan yang sudah diterima ke Universitas Atlangga.
+Demikian pemyataan ini dibuat dengan sesungguhnya dan dengan sebenar-benamya.
+AAS
+Mengeahui,
+Delon Fakultss Sains dan Teknologi,
+Surabay4 18 Desernber 2024
+Yang menyatakan,
+unat4Ph,D
+2018083 101
+)
+naryL
+E( f. Dr. Miratul Khasanah, M.Si
+MP. I 9670304 1992032001
+zaflo
+RAT
+TEMPE
+10461
+KEMENTERIAN PENDIDIKAN DAN KEBUDAYAAN
+UNIVERSITAS AIRLANGGA
+FAKULTAS SAINS DAN TEKNOLOGI
+Kampus C Mulyorejo Surabaya 50115 Telp. (031) 5935501, 5924617 Fax. (031)
+59365O2Laman:http://www.fst. unair.ac.id, e-mail:admin@fst.unair.ac.id
+Yang bertanda tangan di bawah ini:
+Nama : Ersyzrio Edo Yunal4 Ph.D
+NIP :198706042018083101
+Fakultas : Sains dan Teknologi
+Almat : Perumahan Bumi Madina Asri Bangah Blok E-16, Gedangan, Sid@o
+Dengan ini menyatakan bahwa proposal sala dengan judul:
+'R&ot Cedas lvlemhrlo Wamsar Siswa SIvIAISIvIK Tetmg Apliftasi Iknu Fislc"
+
+=== PAGE 18 ===
+LAMPIRAN 1. BIODATA PENGUSUL
+A. BIODATA KETUA PENGUSUL
+NIP DOSEN 198706042018083101
+NAMA Ersyzario Edo Yunata
+NIDN / NIDK 0004068707
+Pangkat Golongan III/d
+Email ersyzario.edo@fst.unair.ac.id
+ID Sinta 6718454
+ 
+Penelitian
+NO Judul Jabatan Tahun
+1
+Karakterisasi dan Otomatisasi
+Airbrush Spray Coating
+Machine Untuk Pelapisan
+Stainless Steel Dengan
+Menggunakan Lapisan
+Hidroksiapatit
+ 
+Pengabdian Kepada Masyarakat
+NO Judul Peran Tahun
+1
+PELAKSANA KEGIATAN
+PENGABDIAN KEPADA
+MASYARAKAT
+"PENDAYACTINAAN
+ELEK'I'ROSTIMTII,ATOR DAN
+LASERPUNKTUR UNTUK
+EFEKTIVITAS TERAPI
+AKT'PT'NKTTIR NON
+KONVENSIONAL DI
+PUSKESMAS BANGSAL,
+KE('AMATAN BANGSAL,
+MOJOKERTO, JAWA'I-IMI.] R"
+ 
+Publikasi Jurnal Ilmiah & Prosiding
+NO Judul Artikel
+Peran (First author,
+Corresponding author,
+atau co-author
+Nama Jurnal, Tahun
+terbit, Volume, Nomor,
+P-ISSN/EISSN
+Jenis/Tipe Publikasi
+
+=== PAGE 19 ===
+1
+Micro-grooving into thick
+CVD diamond ﬁlms
+viahollow-cathode oxygen
+plasma etching
+Author Manufacturing Letters Internasional Scopus
+Q1
+2
+Micro-texturing into
+DLC/diamond coated molds
+and dies via high density
+oxygen plasma etching
+Author Manufacturing Review Internasional Scopus
+Q2
+3
+Plasma Polishing and
+Finishing of CVD-Diamond
+Coated WC (Co) Dies for Dry
+Stamping
+Co-Author Procedia Engineering Proceeding scopus
+4
+THE STUDY OF PLASMA
+PARAMETER AND THE
+EFFECT OF EXPERIMENT SET
+UP MODIFICATION BY USING
+MODELLING SOFTWARE
+Author Malaysian Journal of
+Science
+Internasional scopus
+Q3
+ 
+Pembicara Seminar
+N
+O Nama Kegiatan Judul Tempat Waktu
+ 
+Buku
+NO Judul Buku Tahun Penerbitan ISBN Penerbit
+
+=== PAGE 20 ===
+B. BIODATA ANGGOTA PENGUSUL 2
+NIP DOSEN 197004141999032001
+NAMA NURIL UKHROWIYAH
+NIDN / NIDK 0014047001
+Pangkat Golongan Penata Tk.I III/d
+Email nurilukhrowiyah@fst.unair.ac.id
+ID Sinta 5990968
+ 
+Penelitian
+NO Judul Penelitian Jabatan Tahun
+1
+Optimasi Akuisisi Data dan
+Pengembangan Metode
+Rekonstruksi yang Eﬁsien
+pada Sistem Diﬀuse Optical
+Tomography untuk Deteksi
+Awal Adanya Kanker Payudara
+2
+Optimasi Akuisisi Data dan
+Pengembangan Metode
+Rekonstruksi yang Eﬁsien
+pada Sistem Diﬀuse Optical
+Tomography untuk Deteksi
+Awal Adanya Kanker Payudara
+3
+Optimasi Akuisisi Data dan
+Pengembangan Metode
+Rekonstruksi yang Eﬁsien
+pada Sistem Diﬀuse Optical
+Tomography untuk Deteksi
+Awal Adanya Kanker Payudara
+4
+Optimasi Akuisisi Data dan
+Pengembangan Metode
+Rekonstruksi yang Eﬁsien
+pada Sistem Diﬀuse Optical
+Tomography untuk Deteksi
+Awal Adanya Kanker Payudara
+5
+Pengembangan Metode
+Rekonstruksi Citra Statik yang
+Eﬁsien pada Sistem Diﬀuse
+Optical Tomography
+6
+Pengembangan Metode
+Rekonstruksi Citra Statik yang
+Eﬁsien pada Sistem Diﬀuse
+Optical Tomography
+ 
+
+=== PAGE 21 ===
+Pengabdian Kepada Masyarakat
+NO Judul Peran Tahun
+1
+Pemanfaatan Teknologi
+Informasi untuk Peningkatan
+Potensi Ekonomi Masyarakat
+Desa
+2
+Pemanfaatan Teknologi
+Informasi untuk Peningkatan
+Potensi Ekonomi Masyarakat
+Desa
+3
+Pendayagunaan
+Elektrostimulator dan Laser
+Punktur untuk Efektivitas
+Terapi akupunktur Non-
+konvensional di Puskesmas
+Bangsal, Mojokerto, Jawa
+Timur
+4
+Pendayagunaan
+Elektrostimulator dan Laser
+Punktur untuk Efektivitas
+Terapi akupunktur Non-
+konvensional di Puskesmas
+Bangsal, Mojokerto, Jawa
+Timur
+ 
+Publikasi Jurnal Ilmiah & Prosiding
+NO Judul Artikel
+Peran (First author,
+Corresponding author,
+atau co-author
+Nama Jurnal, Tahun
+terbit, Volume, Nomor,
+P-ISSN/EISSN
+Jenis/Tipe Publikasi
+1
+Continuous Wave Diﬀuse
+Optical Tomography Using
+Multimode Plastic Fiber for
+Non-destructive Test of
+Diﬀused Material
+Author
+Journal of
+Optoelectronics and
+Advanced Materials-
+Rapid Communication
+Internasional scopus
+Q4
+2
+Detection of object
+anomalies based on
+intensity distribution at
+various measurement
+positions in diﬀuse optical
+tomography system
+Author Journal of Physics:
+Conference Series Proceeding scopus
+3
+Fabrication and
+Characterization of Breast
+Phantom Based on Gelatin-
+Glycerin-TiO2 for a
+Continuous-Wave Diﬀuse
+Optical Tomography
+Author Malaysian Journal of
+Science
+Internasional scopus
+Q3
+
+=== PAGE 22 ===
+4
+One step linear
+reconstruction method for
+continuous wave diﬀuse
+optical tomography
+Author
+American Institute of
+Physics , AIP
+Conference
+Proceedings
+Proceeding scopus
+5
+Synthesis and
+characterization of breast-
+phantom-based gelatine-
+glutaraldehyde-TiO2 as a
+test material for the
+application of breast cancer
+diagnosis
+Author
+IOP Conf. Series:
+Journal of Physics:
+Conf. Series
+Proceeding scopus
+ 
+Pembicara Seminar
+N
+O Nama Kegiatan Judul Tempat Waktu
+ 
+Buku
+NO Judul Buku Tahun Penerbitan ISBN Penerbit
+
+=== PAGE 23 ===
+C. BIODATA ANGGOTA PENGUSUL 1
+NIP DOSEN 197201181999031001
+NAMA IMAM SAPUAN
+NIDN / NIDK 0018017205
+Pangkat Golongan Penata Tk.I III/d
+Email i_sapuan@fst.unair.ac.id
+ID Sinta 6730205
+ 
+Penelitian
+NO Judul Penelitian Jabatan Tahun
+1
+Deteksi Kelainan Paru-paru
+Berdasarkan Karakteristik
+sinyal Akustiknya
+menggunakan Transformasi
+Fourier dan Jaringan Syaraf
+Tiruan
+2
+Optimasi Sistem Tomograﬁ
+Komputer Translasi-Rotasi
+dengan Sumber Radiasi
+Berenergi Rendah
+3
+Otomatisasi Single Channel
+Analyzer Berbasis komputer
+Pribadi
+4
+Pemodelan Tomograﬁ
+Impedansi Elektrik Dua
+Frekuensi untuk Menghasilkan
+Citra Fungsional Anomali
+Payudara dari Citra Real dan
+Imajiner
+5
+Rancang Bangun Sistem
+Stetoskop Digital Untuk
+Analisis Auskultasi
+6
+Rancang Bangun Sistem
+Tomograﬁ Impedansi Listrik
+untuk Diagnosis Non-Invasive
+Kanker Paru-paru
+7
+Sistem Aquisisi Data untuk
+Memetakan Distribusi
+Resistansi dan reaktansi
+Kapasitif Pada Tomograﬁ
+impedansi
+ 
+
+=== PAGE 24 ===
+Pengabdian Kepada Masyarakat
+NO Judul Peran Tahun
+1
+Instrumentasi Medis dan
+Pengembangan Teknologi di
+Bidang Kedokteran
+2
+Paltihan Pembuatan Perlatan
+Peraga sederhana untuk
+menunjak Proses
+Pemnelajaran Fisika
+SitingatSMA
+3
+Pelatiahan Penggunaan
+Peralatan Medis untuk
+menunjang Proses
+Pembelajaran Fisika
+4 Pelatihan Dasar pembuatan
+Robot Tingkat SMA I Gresik
+5
+Pelatihan Pemanfaatan Alat-
+alat laboratorium dalam
+Menunjang pembelajaran
+Fisika di SMA Negeri 1 Tuban
+6
+Pelatihan Penggunaan alat-
+alat Fotonik dalam menunjang
+pembelajaran Fisika Di tingkat
+SMA
+7
+Pelatihan pengukuran
+aTingkat Pencemaran
+Radioaktif Pada Lingkungan
+menggunakan spektrometer;
+alfa, beta dan gamma
+8
+Pendayagunaan peralatan
+Instrumentasi Medis
+Stimulator dan Laserpuntur
+He-Ne untuk peningkatan
+Pembelajaran Fisika Di SMA
+ 
+Publikasi Jurnal Ilmiah & Prosiding
+NO Judul Artikel
+Peran (First author,
+Corresponding author,
+atau co-author
+Nama Jurnal, Tahun
+terbit, Volume, Nomor,
+P-ISSN/EISSN
+Jenis/Tipe Publikasi
+1
+Detection of osteoporosis
+with Translate-Rotate
+Computed Tomography
+System
+Author
+Journal of Material
+Science and
+Engineering, USA
+Jurnal International Non
+Index
+2
+Dual Frequency Electrical
+Impedance Tomography to
+Obtain Functional Image
+Author Journal International of
+Physics Proceeding Scopus / WOS
+
+=== PAGE 25 ===
+3
+Rancang bangun ampliﬁer
+dan Single Channel analyzer
+untuk spektroskopi energi
+radiasi
+Author Jurnal FMIPA Unair Publikasi
+koran/majalah/populer/umum
+ 
+Pembicara Seminar
+NO Nama Kegiatan Judul Tempat Waktu
+1 International Conference on
+Physical Instrumentation and
+Advanced Material
+dual frequency
+electrical impedance
+tomography to obtain
+functional image
+Physics Department,
+Sains and Technology
+Faculty Airlangga
+Universtiy
+27-OCT-16
+2 The 2nd International
+Conference on Physical
+Instrumentation and
+Advanced Material
+Voltage Controlled
+Current Source for
+Multi-Frequency of
+Electrical Impedance
+Tomography Systems
+Physics Department,
+Sains and Technology
+Faculty Airlangga
+Universtiy
+22-OCT-19
+ 
+Buku
+NO Judul Buku Tahun Penerbitan ISBN Penerbit
+
+=== PAGE 26 ===
+
+
+=== PAGE 27 ===
+Tanggal
+Pengiriman
+Tanggal
+Persetujuan
+Nama Pimpinan
+Pemberi
+Persetujuan
+Sebutan
+Jabatan Unit
+Nama Unit Lembaga
+Pengusul
+23/12/2024 Fakultas Sains dan
+Teknologi
+Powered by TCPDF (www.tcpdf.org)
+

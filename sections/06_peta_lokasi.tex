@@ -1,0 +1,77 @@
+\subsection*{F. Peta Lokasi Mitra Sasaran}
+\noindent
+\textit{\small Peta lokasi mitra sasaran berisikan visualisasi skematis posisi geografis mitra yang dilengkapi dengan penjelasan jarak mitra sasaran terhadap perguruan tinggi pengusul, aksesibilitas logistik, dan karakteristik tapak instalasi.}\\[0.2cm]
+Pelaksanaan program pengabdian kepada masyarakat ini difokuskan pada kawasan lahan pertanian persawahan terbuka di wilayah Jawa Timur yang belum terlayani oleh jaringan distribusi listrik PLN. Institusi pengusul bertempat di Kampus C Universitas Airlangga, Mulyorejo, Surabaya, yang berfungsi sebagai basis rekayasa teknologi, pengujian instrumen laboratorium, kalibrasi sensor, serta perakitan sirkuit kendali sebelum pengiriman ke lapangan.
+
+\vspace{0.3cm}
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\linewidth}{!}{
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.2cm,
+    sitebox/.style={
+        rectangle, 
+        draw=blue!80!black, 
+        fill=blue!8, 
+        thick, 
+        rounded corners=4pt, 
+        text centered, 
+        minimum height=1.5cm, 
+        font=\small
+    },
+    routebox/.style={
+        rectangle, 
+        draw=gray!60, 
+        fill=gray!5, 
+        dashed, 
+        text centered, 
+        font=\footnotesize
+    }
+]
+
+    % Node Pengusul
+    \node[sitebox, text width=5.2cm] (unair) {
+        \textbf{UNIVERSITAS AIRLANGGA}\\
+        \textbf{Kampus C Mulyorejo, Surabaya}\\
+        \textit{Fakultas Sains dan Teknologi}\\
+        $\bullet$ Basis Desain Rekayasa \& Kalibrasi\\
+        $\bullet$ Perakitan Sistem Elektronika \& IoT
+    };
+
+    % Node Mitra Sasaran
+    \node[sitebox, right=3.5cm of unair, text width=5.6cm, draw=green!60!black, fill=green!8] (mitra) {
+        \textbf{LOKASI MITRA SASARAN*}\\
+        \textbf{[Kawasan Persawahan Kelompok Tani]}\\
+        \textit{[Kecamatan], [Kabupaten/Kota], Jawa Timur}\\
+        $\bullet$ Lahan Terbuka Non-PLN ($>500\text{ m}$ dari tiang)\\
+        $\bullet$ Tapak Pompa \& 2 Pole Bug Preventer
+    };
+
+    % Logistics Path
+    \draw[line width=1.8pt, color=orange!80!black, ->] (unair.east) -- node[above=2pt, font=\small\bfseries, text=black] {Jalur Distribusi Logistik Perangkat} node[below=2pt, font=\footnotesize, text=gray!80!black] {Akses Jalan Arteri \& Jalan Usaha Tani} (mitra.west);
+
+    % Distance & Specs Annotation
+    \node[routebox, below=0.7cm of unair, text width=5.0cm] (info_unair) {
+        \textbf{Titik Awal Logistik:}\\
+        Pusat fabrikasi, pengujian keselamatan, dan penyiapan modul surya.
+    };
+    
+    \node[routebox, below=0.7cm of mitra, text width=5.4cm] (info_mitra) {
+        \textbf{Karakteristik Tapak Lapangan:}\\
+        $\bullet$ Iradiasi Surya Rata-rata: $\sim 4,5\text{ PSH/hari}$\\
+        $\bullet$ Bebas bayangan (\textit{unshaded})\\
+        $\bullet$ Akses kendaraan bak terbuka (\textit{pickup})
+    };
+
+    \draw[color=gray!50, line width=0.8pt] (unair.south) -- (info_unair.north);
+    \draw[color=gray!50, line width=0.8pt] (mitra.south) -- (info_mitra.north);
+
+\end{tikzpicture}
+}
+\caption{Skema Hubungan Logistik Geografis Institusi Pengusul dan Lokasi Mitra Sasaran}
+\label{fig:peta_lokasi}
+\end{figure}
+
+\vspace{0.2cm}
+\noindent\textit{\footnotesize *Catatan Penegasan: Penetapan desa/kelurahan definitif, nama kelompok tani terdaftar, dan titik koordinat GPS presisi diselaraskan dengan kesepakatan formal penandatanganan Surat Perjanjian Kerja Sama (SPKS) kemitraan sebelum mobilisasi alat ke lapangan. Data di atas merupakan acuan kriteria teknis kelayakan tapak pemasangan.}

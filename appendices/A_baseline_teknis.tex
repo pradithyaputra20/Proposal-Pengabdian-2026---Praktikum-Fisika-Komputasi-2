@@ -1,0 +1,102 @@
+\section{Lampiran A: Ringkasan Spesifikasi Teknis (Engineering Baseline)}
+\label{app:baseline_teknis}
+
+Lampiran ini menyajikan spesifikasi teknis komponen utama sistem \textit{Smart Integrated Power Grid dan Bug Preventer} yang dirangkum dari dokumen kebutuhan produk (PRD) revisi per 26 November 2026. Seluruh data menjadi acuan dasar rekayasa awal dan wajib diverifikasi terhadap lembar data resmi pabrikan serta label fisik perangkat sebelum pengadaan.
+
+\subsection*{A.1 Modul Fotovoltaik (PV)}
+Sistem pembangkitan tenaga surya menggunakan dua unit modul fotovoltaik monokristalin tipe-N berteknologi \textit{bifacial} merek LESSO. Modul ini dirangkai dalam konfigurasi dua modul seri (2S) atau string terverifikasi dengan karakteristik elektrikal pada kondisi uji standar (\textit{Standard Test Conditions} / STC: iradiasi $1.000\text{ W/m}^2$, suhu sel $25^\circ\text{C}$, AM 1,5) tercantum pada Tabel~\ref{tab:spec_pv}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Data Nameplate Modul Fotovoltaik LESSO N-Type Bifacial 580 Wp}
+\label{tab:spec_pv}
+\begin{tabularx}{\linewidth}{|p{5.2cm}|p{2.6cm}|X|}
+\hline
+\textbf{Parameter Elektrikal (STC)} & \textbf{Nilai Spesifikasi} & \textbf{Catatan Verifikasi Desain} \\
+\hline
+Daya Maksimum ($P_{\mathrm{max}}$) & 580 Wp & Toleransi daya positif 0--+5 W \\
+\hline
+Tegangan Daya Maksimum ($V_{\mathrm{mp}}$) & 42,75 V & Tegangan kerja nominal modul \\
+\hline
+Arus Daya Maksimum ($I_{\mathrm{mp}}$) & 13,57 A & Arus kerja optimal satu string \\
+\hline
+Tegangan Rangkaian Terbuka ($V_{\mathrm{oc}}$) & 51,43 V & Basis kalkulasi tegangan string maksimum \\
+\hline
+Arus Hubung Singkat ($I_{\mathrm{sc}}$) & 14,33 A & Basis rating arus sekering proteksi \\
+\hline
+Efisiensi Modul Tercantum & 22,45\% & Efisiensi sel monokristalin tipe-N \\
+\hline
+Jumlah Baseline Sistem & 2 Unit & Konfigurasi string dua modul seri (2S) \\
+\hline
+Kapasitas Daya Total Array & 1.160 Wp & $P_{\mathrm{PV}} = 2 \times 580\text{ Wp}$ \\
+\hline
+Alokasi Anggaran Acuan & Rp 2.170.000 / unit & Total alokasi 2 panel: Rp 4.340.000 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{A.2 Bank Penyimpan Energi Baterai GEL (Lead-Acid)}
+Penyimpanan energi dirancang menggunakan empat unit baterai SMT Power tipe GEL 12 V 120 Ah yang dihubungkan secara seri membentuk bank 48 V 120 Ah (energi nominal 5,76 kWh). Berbeda dengan baterai litium modern, baterai GEL tidak memiliki sistem manajemen baterai (\textit{Battery Management System} / BMS) digital dengan antarmuka komunikasi data. Oleh karena itu, pemantauan kondisi baterai dilakukan secara eksternal melalui \textit{battery shunt monitor} pada terminal negatif utama.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Spesifikasi Bank Baterai GEL 48 V 120 Ah dan Batasan Teknis}
+\label{tab:spec_baterai}
+\begin{tabularx}{\linewidth}{|p{5.2cm}|X|}
+\hline
+\textbf{Parameter Baterai} & \textbf{Spesifikasi Target dan Catatan Verifikasi} \\
+\hline
+Tipe dan Model & Baterai SMT Power VRLA / GEL 12 V 120 Ah (4 unit). \\
+\hline
+Konfigurasi Bank & 4 unit terhubung seri (tegangan nominal 48 V / kapasitas 120 Ah). \\
+\hline
+Kapasitas Energi Nominal & $48\text{ V} \times 120\text{ Ah} = 5.760\text{ Wh} = 5,76\text{ kWh}$ nominal. \\
+\hline
+Energi Rencana (50\% DoD) & $5,76\text{ kWh} \times 0,50 = 2,88\text{ kWh}$ DC (batas konservatif keawetan siklus). \\
+\hline
+Metode Pemantauan & Eksternal melalui \textit{battery shunt monitor} 50 A/100 A pada jalur negatif. \\
+\hline
+Total Alokasi Anggaran & $4 \times \text{Rp } 2.600.000 = \text{Rp } 10.400.000$. \\
+\hline
+Persyaratan Perakitan Seri & Baterai harus berasal dari pabrikan, tipe, kapasitas, dan nomor batch yang identik. Panjang konduktor interkoneksi harus seragam dengan penampang minimal 25--35 $\text{mm}^2$. \\
+\hline
+Profil Pengisian Daya & Profil pengisian harus diatur pada MPPT: tegangan \textit{absorption} 56,4--57,6 V dan tegangan \textit{float} 54,0--54,4 V. Menghindari proses \textit{equalization} tegangan tinggi kecuali direkomendasikan pabrikan. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{A.3 Pengatur Pengisian MPPT dan Inverter AC}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=1pt]
+    \item \textbf{Solar Charge Controller MPPT:} Unit pengatur pengisian dengan rating masukan maksimum 250 V DC, arus pengisian keluaran 30 A, kompatibilitas bank 48 V, dan dukungan profil pengisian baterai GEL. Efisiensi konversi daya ditargetkan $\ge 95\%$.
+    \item \textbf{Inverter Pure Sine Wave 48 V DC:} Pengubah daya 48 V DC ke 220 V AC 50 Hz dengan kapasitas kontinu nominal 1.000 W (efisiensi konversi $\approx 90\%$). Dilengkapi proteksi tegangan rendah (\textit{low-voltage cut-off}), proteksi beban lebih, suhu berlebih, dan toleransi daya kejut (\textit{surge}) sesaat untuk start motor listrik.
+\end{itemize}
+
+\subsection*{A.4 Beban Pompa Air Shimizu PS-135 E}
+Sistem daya memasok pompa air permukaan Shimizu PS-135 E untuk menunjang kegiatan pengairan dan distribusi air di lahan sawah mitra:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=1pt]
+    \item \textbf{Tegangan Kerja:} 220 V AC, 50 Hz, satu fasa.
+    \item \textbf{Daya Masukan Nominal:} Sekitar 330 W (daya keluaran mekanis motor sekitar 125 W).
+    \item \textbf{Karakteristik Arus Start:} Sebagai beban motor induksi, arus mula (\textit{inrush current}) dapat mencapai 3--5 kali arus nominal selama beberapa detik pertama. Kemampuan start motor ini diuji secara terukur terhadap toleransi \textit{surge} inverter 1.000 W.
+    \item \textbf{Otomasi Kontrol:} Dilengkapi \textit{float switch} dan relai pengendali untuk mencegah kondisi pompa beroperasi tanpa air (\textit{dry-run}).
+\end{itemize}
+
+\subsection*{A.5 IoT dan Central Monitoring}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=1pt]
+    \item \textbf{ESP32 Master:} Mikrokontroler utama dual-core 240 MHz yang mengelola akuisisi sensor kelistrikan dan mengoordinasikan komunikasi data.
+    \item \textbf{Instrumen Sensor:} \textit{Battery shunt monitor} presisi pada kutub negatif baterai, sensor pembagi tegangan DC terisolasi, dua unit sensor arus DC, dan dua probe sensor temperatur tahan air DS18B20 untuk memantau suhu baterai dan kotak kontrol.
+    \item \textbf{Visualisasi dan Jaringan:} Layar TFT LCD terpusat untuk menampilkan status daya di lokasi pos jaga, satu unit router Wi-Fi utama, dan dua unit \textit{outdoor access point} (AP) untuk menjangkau dua titik pole di lahan.
+\end{itemize}
+
+\subsection*{A.6 Dua Unit Pole Lapangan dan Bug Preventer}
+Dua tiang pemantau lapangan (Pole 1 dan Pole 2) beroperasi secara mandiri di lahan sawah:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=1pt]
+    \item \textbf{Catu Daya Mandiri:} Masing-masing pole dilengkapi modul surya 100 Wp, baterai 12 V 30 Ah, dan solar controller MPPT 10 A.
+    \item \textbf{ESP32 Remote:} Mengakuisisi sensor lingkungan (suhu, kelembapan, objek ultrasonik) dan mengirimkan data secara nirkabel ke stasiun pusat melalui Wi-Fi lokal.
+    \item \textbf{Buzzer 12 V:} Komponen penghasil bunyi nada sebagai penanda alarm lokal (dipisahkan secara tegas dari fungsi pengusir hama).
+    \item \textbf{Prototipe Bug Preventer:} Modul pengujian pengendalian hama berbasis transduser piezoelektrik ultrasonik dan rangkaian driver penggerak frekuensi variabel. Frekuensi kerja, \textit{duty cycle}, dan tingkat tekanan suara (SPL) diuji di laboratorium sebelum penerapan lapangan untuk membandingkan respons populasi hama pada petak perlakuan terhadap petak kontrol.
+\end{itemize}
+
+\subsection*{A.7 Penataan Kotak Panel Kontrol dan Tata Letak Mekanik}
+Kotak panel kontrol luar ruangan berstandar IP65 berukuran 50 $\times$ 60 $\times$ 30 cm dialokasikan khusus untuk perakitan rel DIN, pemutus sirkuit DC/AC, penangkal surja, busbar terminal, relai, konverter DC-DC, dan mikrokontroler ESP32 Master. Bank baterai empat unit GEL dan inverter daya 1.000 W ditempatkan di luar kotak kontrol pada rak berventilasi tersendiri yang terlindung dari tampias air hujan guna menjaga sirkulasi udara dan mencegah akumulasi panas.

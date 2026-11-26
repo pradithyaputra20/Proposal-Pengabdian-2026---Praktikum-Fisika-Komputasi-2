@@ -1,0 +1,117 @@
+\section{Lampiran B: Perhitungan Sistem Energi dan Konfigurasi PV}
+\label{app:perhitungan_energi}
+
+Lampiran ini menguraikan penurunan matematis dan kalkulasi rekayasa sistem pembangkitan surya, penyimpanan baterai GEL, kapasitas konversi daya, neraca energi beban pompa air, serta evaluasi penurunan tegangan kabel sesuai dokumen acuan rekayasa revisi.
+
+\subsection*{B.1 Kapasitas Array Fotovoltaik dan Tegangan String}
+Kapasitas daya puncak array fotovoltaik ($P_{\mathrm{PV}}$) dihitung berdasarkan jumlah modul surya terpasang ($N_{\mathrm{mod}}$) dan daya nominal per modul ($P_{\mathrm{mod}}$):
+\begin{equation}
+P_{\mathrm{PV}} = N_{\mathrm{mod}} \times P_{\mathrm{mod}} = 2 \times 580\text{ Wp} = 1.160\text{ Wp}
+\end{equation}
+Konfigurasi array yang dipilih adalah satu string tersusun dari dua modul yang dihubungkan secara seri (2S). Tegangan kerja daya maksimum string ($V_{\mathrm{mp,string}}$) dan tegangan rangkaian terbuka string ($V_{\mathrm{oc,string}}$) pada kondisi standar STC dihitung sebagai berikut:
+\begin{equation}
+V_{\mathrm{mp,string}} = 2 \times V_{\mathrm{mp}} = 2 \times 42,75\text{ V} = 85,50\text{ V}
+\end{equation}
+\begin{equation}
+V_{\mathrm{oc,string}} = 2 \times V_{\mathrm{oc}} = 2 \times 51,43\text{ V} = 102,86\text{ V}
+\end{equation}
+Arus daya maksimum string ($I_{\mathrm{mp,string}}$) sama dengan arus satu modul, yaitu $13,57\text{ A}$, dan arus hubung singkat string ($I_{\mathrm{sc,string}}$) adalah $14,33\text{ A}$.
+
+\subsection*{B.2 Pemeriksaan Tegangan Terbuka pada Temperatur Rendah ($V_{\mathrm{oc,cold}}$)}
+Tegangan rangkaian terbuka sel fotovoltaik meningkat secara linear saat temperatur sel turun di bawah temperatur acuan STC ($25^\circ\text{C}$). Untuk memastikan keselamatan komponen elektronika daya MPPT, batas tegangan terbuka pada temperatur minimum desain lokasi ($T_{\min} = 15^\circ\text{C}$) dihitung menggunakan persamaan:
+\begin{equation}
+V_{\mathrm{oc,cold}} = N_s \times V_{\mathrm{oc,STC}} \times \left[ 1 + |\beta_{Voc}| \times (25 - T_{\min}) \right]
+\end{equation}
+di mana $N_s = 2$ adalah jumlah modul seri, dan $\beta_{Voc}$ adalah koefisien temperatur tegangan modul (sekitar $-0,26\%/^\circ\text{C}$ atau $0,0026/^\circ\text{C}$ dalam nilai absolut):
+\begin{equation}
+V_{\mathrm{oc,cold}} = 102,86\text{ V} \times \left[ 1 + 0,0026 \times (25 - 15) \right] = 102,86\text{ V} \times 1,026 = 105,53\text{ V}
+\end{equation}
+Nilai tegangan $105,53\text{ V}$ berada jauh di bawah batas tegangan masukan maksimum MPPT (250 V DC). Hal ini memberikan batas keselamatan tegangan yang memadai terhadap risiko lonjakan tegangan terbuka pada fajar hari.
+
+\subsection*{B.3 Estimasi Produksi Energi Harian ($E_{\mathrm{PV}}$)}
+Estimasi produksi energi listrik harian yang dihasilkan oleh array fotovoltaik 1.160 Wp dihitung menggunakan pendekatan jam puncak penyinaran matahari (\textit{Peak Sun Hours} / PSH) dan rasio performa sistem (\textit{Performance Ratio} / PR):
+\begin{equation}
+E_{\mathrm{PV}} = P_{\mathrm{PV}} \times \mathrm{PSH} \times \mathrm{PR}
+\end{equation}
+Dengan asumsi nilai PSH rata-rata 4,5 jam per hari dan rasio performa sistem 0,75 untuk kawasan Jawa Timur:
+\begin{equation}
+E_{\mathrm{PV}} = 1,160\text{ kWp} \times 4,5\text{ jam/hari} \times 0,75 \approx 3,915\text{ kWh/hari}
+\end{equation}
+Nilai ini merupakan estimasi perencanaan awal. Produksi energi riil dapat berfluktuasi bergantung pada kondisi cuaca harian, kebersihan permukaan kaca panel, dan variasi temperatur lingkungan.
+
+\subsection*{B.4 Kapasitas Bank Baterai GEL, Energi Usable, dan Otonomi}
+Bank baterai tersusun atas empat unit baterai SMT Power GEL 12 V 120 Ah yang dirangkai secara seri:
+\begin{equation}
+V_{\mathrm{bank}} = 4 \times 12\text{ V} = 48\text{ V}
+\end{equation}
+\begin{equation}
+E_{\mathrm{nom}} = V_{\mathrm{bank}} \times C_{\mathrm{bank}} = 48\text{ V} \times 120\text{ Ah} = 5.760\text{ Wh} = 5,76\text{ kWh}
+\end{equation}
+Untuk menjaga masa pakai siklus baterai GEL agar tetap optimal, batas kedalaman pengosongan (\textit{Depth of Discharge} / DoD) ditetapkan secara konservatif maksimal 50\%:
+\begin{equation}
+E_{\mathrm{DC,usable}} = E_{\mathrm{nom}} \times \mathrm{DoD} = 5,76\text{ kWh} \times 0,50 = 2,88\text{ kWh}
+\end{equation}
+Dengan memperhitungkan efisiensi konversi daya inverter sebesar 90\% ($\eta_{\mathrm{inv}} = 0,90$), energi listrik arus bolak-balik (AC) efektif yang tersedia untuk menyuplai beban ($E_{\mathrm{AC,usable}}$) adalah:
+\begin{equation}
+E_{\mathrm{AC,usable}} = E_{\mathrm{DC,usable}} \times \eta_{\mathrm{inv}} = 2,88\text{ kWh} \times 0,90 = 2,592\text{ kWh}
+\end{equation}
+
+\subsection*{B.5 Arus Sisi Baterai Inverter dan Arus Pengisian MPPT}
+Besaran arus DC kontinu yang ditarik dari baterai menuju inverter pada daya keluaran nominal penuh 1.000 W dihitung melalui persamaan:
+\begin{equation}
+I_{\mathrm{DC,inverter}} = \frac{P_{\mathrm{AC}}}{V_{\mathrm{DC}} \times \eta_{\mathrm{inv}}} = \frac{1.000\text{ W}}{48\text{ V} \times 0,90} \approx 23,15\text{ A}
+\end{equation}
+Arus kontinu nominal sekitar 23,15 A ini menjadi acuan dalam menentukan penampang kabel DC utama baterai (35 $\text{mm}^2$) dan rating sekering baterai.
+
+Sementara itu, arus pengisian maksimum yang dialirkan oleh MPPT menuju bank baterai 48 V saat modul fotovoltaik menghasilkan daya puncak STC dengan efisiensi pengatur 95\% pada tegangan serap (\textit{absorption voltage}) 57,6 V dihitung sebagai berikut:
+\begin{equation}
+I_{\mathrm{charge}} \approx \frac{P_{\mathrm{PV}} \times \eta_{\mathrm{MPPT}}}{V_{\mathrm{charge}}} = \frac{1.160\text{ W} \times 0,95}{57,6\text{ V}} \approx 19,13\text{ A}
+\end{equation}
+Kandidat solar charge controller MPPT dengan rating arus keluaran 30 A memiliki margin aman sekitar 36\% terhadap arus pengisian puncak ($19,13\text{ A} < 30\text{ A}$).
+
+\subsection*{B.6 Neraca Energi Beban Pompa Air dan Beban Penunjang}
+Pompa air Shimizu PS-135 E memiliki daya masukan listrik acuan sekitar 330 W. Apabila pompa dioperasikan untuk pengisian tandon atau irigasi selama 2 jam per hari, konsumsi energi harian pompa ($E_{\mathrm{pump}}$) adalah:
+\begin{equation}
+E_{\mathrm{pump}} = P_{\mathrm{pump}} \times t_{\mathrm{operasional}} = 330\text{ W} \times 2\text{ jam} = 660\text{ Wh} = 0,66\text{ kWh}
+\end{equation}
+Kebutuhan beban penunjang lainnya di pos jaga mencakup:
+\begin{itemize}[noitemsep]
+    \item Lampu penerangan LED pos jaga: $50\text{ W} \times 10\text{ jam} = 500\text{ Wh} = 0,50\text{ kWh}$.
+    \item Sistem monitoring ESP32 Master, display TFT, router Wi-Fi, dan dua AP: $20\text{ W} \times 24\text{ jam} = 480\text{ Wh} = 0,48\text{ kWh}$.
+    \item Pengisian daya gawai komunikasi dan baterai alat semprot: $300\text{ Wh} = 0,30\text{ kWh}$.
+\end{itemize}
+Total kebutuhan energi harian seluruh beban adalah:
+\begin{equation}
+E_{\mathrm{load,total}} = 0,66 + 0,50 + 0,48 + 0,30 = 1,94\text{ kWh/hari}
+\end{equation}
+Total kebutuhan energi $1,94\text{ kWh/hari}$ berada di bawah kapasitas energi harian terbarukan yang dihasilkan oleh panel surya ($3,915\text{ kWh/hari}$) maupun kapasitas energi simpan aman baterai ($2,592\text{ kWh}$ AC), sehingga sistem memiliki keandalan pasokan yang memadai pada siklus harian normal.
+
+\subsection*{B.7 Penurunan Tegangan (\textit{Voltage Drop}) pada Konduktor DC}
+Evaluasi penurunan tegangan ($\Delta V$) dilakukan pada jalur kabel baterai ke inverter dengan panjang konduktor satu arah $L = 1,5\text{ m}$ (panjang loop bolak-balik $2L = 3,0\text{ m}$), luas penampang kabel tembaga fleksibel $A = 35\text{ mm}^2$, dan resistivitas tembaga $\rho = 0,0175\ \Omega\cdot\text{mm}^2/\text{m}$:
+\begin{equation}
+\Delta V = I_{\mathrm{DC}} \times \frac{2 \rho L}{A} = 23,15\text{ A} \times \frac{2 \times 0,0175\ \Omega\cdot\text{mm}^2/\text{m} \times 1,5\text{ m}}{35\text{ mm}^2} \approx 0,0347\text{ V}
+\end{equation}
+Persentase penurunan tegangan terhadap tegangan kerja nominal 48 V adalah:
+\begin{equation}
+\% \Delta V = \frac{0,0347\text{ V}}{48\text{ V}} \times 100\% \approx 0,07\%
+\end{equation}
+Nilai penurunan tegangan 0,07\% berada jauh di bawah batas standar profesional ($<1\%$), sehingga transfer daya berlangsung efisien tanpa menimbulkan panas berlebih pada kabel.
+
+\subsection*{B.8 Perhitungan Keseimbangan Energi Dua Unit Pole Lapangan}
+Setiap pole lapangan dirancang beroperasi mandiri dengan spesifikasi catu daya:
+\begin{itemize}[noitemsep]
+    \item Modul fotovoltaik 100 Wp dengan estimasi produksi harian:
+    \begin{equation}
+    E_{\mathrm{PV,pole}} = 0,100\text{ kWp} \times 4,5\text{ jam/hari} \times 0,75 \approx 0,3375\text{ kWh/hari} = 337,5\text{ Wh/hari}
+    \end{equation}
+    \item Baterai 12 V 30 Ah dengan energi nominal $360\text{ Wh}$. Pada batas 50\% DoD, energi usable DC adalah:
+    \begin{equation}
+    E_{\mathrm{usable,pole}} = 360\text{ Wh} \times 0,50 = 180\text{ Wh}
+    \end{equation}
+\end{itemize}
+Konsumsi beban harian tiap pole meliputi mikrokontroler ESP32 Remote ($\approx 1,5\text{ W} \times 24\text{ jam} = 36\text{ Wh}$), sensor lingkungan ($\approx 0,5\text{ W} \times 24\text{ jam} = 12\text{ Wh}$), dan modul pengusir hama ultrasonik terjadwal ($\approx 5\text{ W}$ pada \textit{duty cycle} 25\% selama 24 jam $= 30\text{ Wh}$), dengan total konsumsi sekitar $78\text{ Wh/hari}$.
+Otonomi operasi mandiri tanpa sinar matahari mencapai:
+\begin{equation}
+t_{\mathrm{otonomi,pole}} = \frac{180\text{ Wh}}{78\text{ Wh/hari}} \approx 2,3\text{ hari}
+\end{equation}
+Otonomi lebih dari 55 jam ini menjamin kelangsungan akuisisi data dan pengujian lapangan pada dua titik pole saat kondisi cuaca mendung berurutan.

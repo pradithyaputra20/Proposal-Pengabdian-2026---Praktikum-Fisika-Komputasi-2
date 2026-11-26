@@ -1,0 +1,646 @@
+=== PAGE 1 ===
+DOKUMEN ENGINEERING
+TECHNICAL SHEET
+Smart Integrated Power Grid
+dan Bug Preventer
+Solar PV
+Array
+MPPT
+Controller
+LiFePO4
+Battery Bank
+Inverter
+AC Distribution
+ESP32 + Sensors
+Web Dashboard
+Sistem energi surya off-grid, monitoring IoT, distribusi daya,
+dan pengusir hama berbasis ultrasonik untuk aplikasi persawahan
+Dokumen Technical Sheet / Engineering Baseline
+Revisi 0 (Konsep awal)
+Tanggal 12 November 2026
+Batas anggaran perangkat Maksimal Rp25.000.000
+Biaya terpisah Transportasi, mobilisasi, dan SDM
+Status Untuk review dan verifikasi datasheet
+Catatan status dokumen.Dokumen ini merupakan baseline rekayasa awal berdasarkan spesifikasi
+produk yang ditampilkan pengguna dan asumsi desain yang dinyatakan secara eksplisit. Dokumen
+ini bukan gambar kerja konstruksi final, sertifikat keselamatan, atau persetujuan instalasi. Pembelian
+dan pemasangan hanya dilakukan setelah datasheet pabrikan, kompatibilitas BMS, proteksi, kabel,
+serta kondisi lokasi diverifikasi oleh personel kompeten.
+
+=== PAGE 2 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+Daftar Isi
+1 Ringkasan Eksekutif 2
+2 Tujuan dan Ruang Lingkup 2
+2.1 Tujuan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+2.2 Batas ruang lingkup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3 Spesifikasi Komponen Utama 2
+3.1 Modul fotovoltaik . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.2 Baterai . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.3 Inverter dan MPPT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+4 Perhitungan Sistem Energi 3
+4.1 Kapasitas array PV . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+4.2 Pemeriksaan Voc pada temperatur rendah . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4.3 Estimasi produksi energi harian . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4.4 Battery bank dan energi yang dapat digunakan . . . . . . . . . . . . . . . . . . . . . . . . 4
+4.5 Arus sisi baterai inverter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4.6 Kapasitas MPPT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+5 Arsitektur Sistem dan Single Line Diagram 5
+5.1 Pembagian distribusi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6 Proteksi, Kabel, dan Pembumian 5
+6.1 Filosofi proteksi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6.2 Contoh awal perhitungan kabel baterai . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+6.3 Pembumian dan perlindungan lingkungan . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+7 Arsitektur IoT dan Sistem Kendali 6
+7.1 Pembagian controller . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+7.2 Daftar sensor dan interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+7.3 Komunikasi dan dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+7.4 Kendali fail-safe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+8 Ultrasonic Bug Preventer 8
+8.1 Konsep mekanik . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+8.2 Pemilihan transduser dan driver . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+8.3 Rancangan uji efektivitas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+9 Desain Mekanik dan Enclosure 9
+9.1 Panel box . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+9.2 Struktur PV dan pole . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+10 Bill of Materials dan Rencana Anggaran 9
+11 Rencana Pengujian dan Commissioning 10
+12 Analisis Risiko Awal (FMEA) 10
+13 Operasi dan Pemeliharaan 11
+14 Standar dan Referensi Desain 11
+15 Daftar Data Terbuka dan Keputusan Sebelum Fabrikasi 11
+1
+
+=== PAGE 3 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+16 Kesimpulan Desain 12
+2
+
+=== PAGE 4 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+1 Ringkasan Eksekutif
+Smart Integrated Power Grid dan Bug Preventer dirancang sebagai platform energi surya mandiri untuk
+mendukung kegiatan pertanian. Sistem mengintegrasikan pembangkit PV, penyimpanan baterai LiFePO4,
+inverter AC, monitoring energi berbasis ESP32, dashboard lokal, serta tiga titik pemancar ultrasonik.
+Pompa pertanian diposisikan sebagai beban pengembangan/opsional dan tidak termasuk dalam baseline
+anggaran perangkat pada dokumen ini.
+Tabel 1: Baseline desain sementara
+Parameter Baseline konsep
+Modul PV LESSO N-Type bifacial, 580 Wp, 3 unit
+Kapasitas array 1.740 Wp (konfigurasi 3S, satu string)
+Battery bank Target 51,2 V; 100 Ah; 5,12 kWh nominal
+Baterai pembentuk bank 4 pack LiFePO4 12 V 100 Ah, hanya jika produsen mengizinkan 4 unit seri
+MPPT Kandidat 250 V input / 40 A output; wajib verifikasi rating daya PV pada
+48 V
+Inverter 48 V DC, pure sine wave, 2.000 W kontinu sebagai target
+Kontrol ESP32 master + ESP32 remote node (opsional sesuai jarak)
+Komunikasi pole RS485 kabel untuk node lapangan
+Bug preventer 3 pole, frekuensi dan daya transduser ditentukan lewat uji
+Beban IoT, ultrasonic, penerangan, stop kontak terbatas; pompa tidak termasuk
+Anggaran perangkat Maksimal Rp25 juta; transportasi dan SDM terpisah
+PERHATIAN:Konfigurasi baterai 4 unit seri belum boleh dirakit sebelum penjual/pabrikan menya-
+takan secara tertulis bahwa pack 12 V tersebut mendukung koneksi seri empat unit. BMS 120 A pada
+satu pack tidak otomatis menjamin kompatibilitas operasi seri. Bila tidak didukung, gunakan battery
+pack 51,2 V dengan BMS 16S terintegrasi yang dirancang sebagai satu kesatuan.
+2 Tujuan dan Ruang Lingkup
+2.1 Tujuan
+1. Menyediakan sumber energi listrik terbarukan untuk beban pertanian skala demonstrasi.
+2. Memantau tegangan, arus, daya, energi, dan status baterai.
+3. Menyediakan kendali lokal dan dashboard melalui jaringan Wi-Fi lokal.
+4. Menguji sistem pemancar ultrasonik pada beberapa titik di lahan.
+5. Menyediakan landasan pengembangan menuju irigasi cerdas dan analitik pertanian.
+2.2 Batas ruang lingkup
+• Sistem dirancang sebagai off-grid demonstrator; tidak ada koneksi paralel ke jaringan PLN pada
+baseline ini.
+• Pompa belum termasuk dalam sizing energi dan RAB inti.
+• Efektivitas biologis ultrasonik belum dianggap terbukti.
+• Sistem tidak menggantikan pengendalian hama terpadu (PHT), pemantauan agronomis, atau reko-
+mendasi penyuluh pertanian.
+• Daya inverter 2 kW adalah rating keluaran target, bukan jaminan energi 2 kW tersedia sepanjang
+hari.
+3 Spesifikasi Komponen Utama
+3
+
+=== PAGE 5 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+3.1 Modul fotovoltaik
+Data dari listing panel LESSO yang diberikan:
+Tabel 2: Data nameplate panel LESSO N-Type bifacial
+Parameter Nilai
+Maximum power (Pmax) 580 Wp
+Maximum power voltage (Vmp) 42,75 V
+Maximum power current (Imp) 13,57 A
+Open-circuit voltage (Voc) 51,43 V
+Short-circuit current (Isc) 14,33 A
+Efisiensi tercantum 22,45%
+Jumlah baseline 3 unit
+Harga listing yang ditampilkan Rp2.085.000/unit
+Data tersebut harus dicocokkan kembali dengan datasheet resmi dan label fisik modul yang dikirim.
+Pastikan tipe, dimensi, toleransi daya, koefisien temperatur Voc, arus maksimum seri fuse, serta sertifikasi
+produk.
+3.2 Baterai
+Listing RB Power yang diberikan menunjukkan LiFePO4 12 V 100 Ah, energi yang ditampilkan 1.200
+Wh, dimensi sekitar 22× 17× 15 cm, dan harga Rp2.172.800/unit. Tegangan nominal pack LiFePO4
+empat sel lazimnya sekitar 12,8 V; karena itu energi nominal aritmetisnya dapat menjadi 1,28 kWh pada
+12,8 V dan 100 Ah. Nilai final harus mengikuti datasheet pack.
+• Opsi target: empat pack 12 V 100 Ah seri, menghasilkan sekitar 51,2 V 100 Ah hanya bila dukungan
+seri disahkan produsen.
+• Energi nominal target:51, 2× 100 = 5, 12 kWh.
+• BMS harus memiliki proteksi tegangan sel, arus, temperatur, dan balancing yang sesuai.
+• Verifikasi batas arus kontinu, arus puncak, suhu pengisian, metode komunikasi, dan konfigurasi seri.
+3.3 Inverter dan MPPT
+Inverter dipilih berdasarkan tegangan baterai nominal, tegangan cut-off, daya kontinu, surge rating,
+faktor daya, efisiensi, proteksi internal, serta kemampuan menangani karakteristik beban induktif. MPPT
+harus sesuai dengan rentang tegangan PV, Voc terkoreksi temperatur, Isc, daya PV maksimum pada
+sistem baterai 48 V, dan arus pengisian maksimum baterai.
+4 Perhitungan Sistem Energi
+4.1 Kapasitas array PV
+Dengan tiga modul 580 Wp:
+PPV =NP module = 3(580) = 1.740 Wp.
+Konfigurasi baseline adalah satu string tiga modul seri (3S):
+Vmp,string = 3(42, 75) = 128, 25 V,
+Voc,string = 3(51, 43) = 154, 29 V, I mp,string = 13, 57 A.
+Arus hubung singkat string pada kondisi STC adalah 14,33 A. Nilai desain untuk proteksi dan rating
+input harus mengikuti standar desain PV dan datasheet modul, bukan hanya arus operasi.
+4
+
+=== PAGE 6 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+4.2 Pemeriksaan Voc pada temperatur rendah
+Voc meningkat ketika temperatur sel turun. Pemeriksaan akhir memerlukan koefisien temperatur Voc
+dari datasheet dan temperatur sel minimum desain lokasi:
+Voc,cold =NsVoc,STC [1 +|βV oc| (25−Tmin)],
+dengan βV oc dinyatakan per◦C dalam bentuk desimal. Sebagai pemeriksaan ilustratif saja, jika kenaikan
+koreksi diasumsikan 10%:
+Voc,cold,illustrative = 154, 29(1, 10) = 169, 72 V.
+Angka 10% bukan pengganti koefisien pabrikan. MPPT dengan batas input 250 V dapat menjadi
+kandidat, tetapi tetap harus diverifikasi terhadap temperatur minimum, toleransi modul, dan batas
+tegangan absolut perangkat.
+4.3 Estimasi produksi energi harian
+Asumsi awal: peak sun hours (PSH) 4,5 jam/hari dan performance ratio keseluruhan 0,75. Asumsi ini
+untuk perencanaan awal, bukan hasil pengukuran lokasi.
+EPV =PPV×PSH ×PR = 1, 740× 4, 5× 0, 75 = 5, 8725 kWh/day.
+Estimasi sekitar 5,87 kWh/hari perlu dikoreksi menggunakan data iradiasi, orientasi, kemiringan, shading,
+temperatur modul, rugi kabel, efisiensi MPPT, serta pola cuaca lokasi.
+4.4 Battery bank dan energi yang dapat digunakan
+Dengan asumsi empat pack 12,8 V 100 Ah dapat diseri:
+Vbank = 4(12, 8) = 51, 2 V, C = 100 Ah,
+Enominal = 51, 2(100) = 5, 12 kWh.
+Jika DoD desain 80%:
+EDC,usable = 5, 12(0, 80) = 4, 096 kWh.
+Dengan efisiensi inverter asumsi 90%:
+EAC,usable≈ 4, 096(0, 90) = 3, 686 kWh.
+Perkiraan runtime pada beban konstan 2 kW:
+t≈ 3, 686
+2 = 1, 84 jam.
+Perkiraan ini mengabaikan pengaruh suhu, aging, batas BMS, tegangan cut-off, laju pelepasan, dan
+konsumsi idle inverter. Runtime aktual dapat lebih rendah.
+4.5 Arus sisi baterai inverter
+Untuk keluaran 2.000 W, tegangan bank 51,2 V, dan efisiensi 90%:
+IDC = PAC
+VDCη = 2.000
+51, 2(0, 90)≈ 43, 4 A.
+Arus desain kabel dan proteksi harus mempertimbangkan arus kontinu, surge, temperatur, metode
+pemasangan, panjang kabel, dan rekomendasi produsen inverter. Jangan memilih fuse hanya berdasarkan
+hasil aritmetika arus nominal.
+5
+
+=== PAGE 7 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+4.6 Kapasitas MPPT
+Estimasi arus pengisian pada sisi baterai saat PV menghasilkan daya puncak:
+Icharge≈ PPVηMPPT
+Vcharge
+= 1.740(0, 95)
+57, 6 ≈ 28, 7 A.
+MPPT 40 A merupakan kandidat awal. Verifikasi bahwa produsen mengizinkan sekurang-kurangnya
+1.740 W PV pada baterai 48 V, mendukung tegangan Voc terkoreksi temperatur, dan memiliki rating
+arus PV yang sesuai.
+5 Arsitektur Sistem dan Single Line Diagram
+PV array
+3S, 1.740 Wp
+PV isolator / SPD
+Fuse sesuai desain
+MPPT
+250 V / 40 A*
+Battery fuse
+Disconnect
+LiFePO4 bank
+51,2 V / 100 Ah*
+Inverter
+48 V / 2 kW
+AC DB
+MCB + RCBO
+Beban AC
+Socket / lampu
+DC-DC converter
+suplai kontrol
+ESP32 master
+sensor / display
+Wi-Fi lokal
+dashboard
+RS485 node
+3 pole ultrasonic
+Gambar 1: Single line diagram konseptual. *Spesifikasi dan kompatibilitas harus diverifikasi. Jalur DC
+kontrol diturunkan melalui DC-DC converter terproteksi.
+5.1 Pembagian distribusi
+• PV ke MPPT: DC isolator, proteksi arus lebih, dan SPD sesuai hasil desain.
+• MPPT ke baterai: proteksi sesuai arus keluaran maksimum MPPT dan rekomendasi pabrikan.
+• Baterai ke inverter: fuse utama sedekat mungkin dengan terminal baterai, battery disconnect, dan
+kabel DC berukuran sesuai.
+• Inverter ke beban: panel distribusi AC dengan MCB dan RCD/RCBO yang sesuai sistem pembumian.
+• Baterai ke kontrol: DC-DC converter dengan proteksi input dan output; kontrol tetap dapat aktif
+saat inverter AC dimatikan.
+6 Proteksi, Kabel, dan Pembumian
+6.1 Filosofi proteksi
+Perangkat proteksi harus dipilih berdasarkan tegangan kerja AC/DC, arus kontinu, kurva trip, breaking
+capacity, polaritas, temperatur, koordinasi proteksi, dan arus gangguan prospektif. MCB AC tidak boleh
+digunakan untuk memutus DC kecuali perangkat tersebut secara eksplisit memiliki rating DC yang
+sesuai.
+Tabel 3: Daftar proteksi yang perlu dirancang
+Lokasi Perangkat Kriteria pemilihan
+PV string Fuse/MCB DC bila di-
+perlukan
+Berdasarkan Isc, maximum series fuse ra-
+tingmodul, jumlahstringparalel, danstan-
+dar PV. Satu string tidak otomatis memer-
+lukan string fuse; evaluasi desain.
+6
+
+=== PAGE 8 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+Lokasi Perangkat Kriteria pemilihan
+PV input DC isolator Tegangan DC di atas Voc terkoreksi tem-
+peratur dan arus sesuai string; perangkat
+khusus PV/DC.
+PV input DC SPD Tipe dan rating berdasarkan risiko petir,
+konfigurasi sistem, dan standar instalasi.
+MPPT output Fuse/breaker DC Berdasarkan arus maksimum keluaran
+MPPT dan rekomendasi pabrikan.
+Battery bank Main fuse Dekat terminal positif; DC rated, breaking
+capacity memadai untuk arus gangguan
+baterai.
+Battery bank Disconnect Memungkinkan isolasi aman untuk peme-
+liharaan.
+Inverter AC output MCB Berdasarkan arus keluaran, kabel, dan ka-
+rakteristik inverter.
+AC distribution RCD/RCBO Sensitivitas dan tipe sesuai inverter, sistem
+netral-ground, serta aturan instalasi.
+Enclosure Grounding/bonding Ikat rangka PV, panel box, enclosure lo-
+gam, dan bagian konduktif terbuka sesuai
+desain.
+6.2 Contoh awal perhitungan kabel baterai
+Arus nominal hasil hitung sekitar 43,4 A. Sebagai ilustrasi penurunan tegangan, misalkan panjang satu
+arah kabel baterai 1,5 m, panjang loop 3 m, resistivitas tembaga pada 20◦C sekitar 0, 0175 Ωmm2/m,
+dan luas penampang 16 mm2:
+∆V =I 2ρL
+A = 43, 42(0, 0175)(1, 5)
+16 ≈ 0, 142 V.
+Persentase terhadap 51,2 V sekitar 0,28%. Contoh ini hanya pemeriksaan voltage drop. Penampang final
+harus diperiksa terhadap ampacity setelah faktor koreksi temperatur, bundling, jenis isolasi, metode
+pemasangan, panjang, surge inverter, dan ketentuan pabrikan. Kabel baterai dapat memerlukan ukuran
+lebih besar dari hasil voltage-drop minimum.
+6.3 Pembumian dan perlindungan lingkungan
+• Rangka modul dan enclosure logam dibonding ke sistem grounding.
+• Elektroda bumi, konduktor proteksi, dan hubungan netral-ground ditentukan berdasarkan sistem
+inverter dan desain instalasi; jangan membuat bonding netral-ground sembarangan.
+• Gunakan enclosure outdoor yang sesuai (target IP65 atau lebih baik untuk titik terpapar), cable
+gland, drip loop, konektor yang kompatibel, dan proteksi korosi.
+• Panel box ditempatkan di lokasi tidak tergenang, memiliki ventilasi sesuai kebutuhan termal, dan
+akses terbatas bagi anak-anak/pengguna tidak terlatih.
+7 Arsitektur IoT dan Sistem Kendali
+7.1 Pembagian controller
+ESP32 memadai untuk akuisisi sensor, kendali aktuator, komunikasi Wi-Fi, dan tampilan lokal pada
+skala ini. Arsitektur modular lebih disarankan daripada mengganti seluruh sistem dengan Raspberry Pi
+atau STM32.
+7
+
+=== PAGE 9 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+Sensor PV / baterai
+suhu / kelembapan
+ESP32 Master
+monitoring + logic
+TFT/OLED
+tombol lokal
+RS485 / Modbus RTU
+ESP32 Remote Node
+pole actuator
+Driver MOSFET
+ultrasonic
+Wi-Fi lokal
+web dashboard
+Gambar 2: Arsitektur IoT konseptual. Komunikasi remote node dapat menggunakan RS485; dashboard
+mengakses master melalui Wi-Fi lokal.
+7.2 Daftar sensor dan interface
+Tabel 4: Sensor dan metode akuisisi yang disarankan
+Parameter Sensor/interface Catatan desain
+Tegangan PV Divider/transducer teri-
+solasi sesuai rentang
+Rentang ukur harus mencakup Voc maksi-
+mum; gunakan proteksi input dan kalibrasi.
+Arus PV Hall sensor atau shunt +
+monitor
+Pilih rentang di atas Isc dan pertimbangkan
+isolasi.
+Tegangan baterai BMS telemetry atau
+transducer
+Jangan menentukan SOC hanya dari tegang-
+an terminal.
+Arus baterai Shunt/Hall atau data
+BMS
+Pastikan arah charge/discharge dapat dibe-
+dakan.
+SOC dan alarm ba-
+terai
+BMS via RS485/CAN
+bila tersedia
+Gunakan protokol yang didukung produsen.
+Suhu DS18B20/SHT31 Sensor suhu baterai dan suhu lingkungan
+adalah dua titik ukur berbeda.
+Kelembapan udara SHT31 atau setara Tempatkan terlindung dari hujan langsung
+dan radiasi matahari.
+Kelembapan tanah Capacitive soil moisture Perlu kalibrasi untuk jenis tanah dan keda-
+laman pemasangan.
+7.3 Komunikasi dan dashboard
+Baseline komunikasi:
+• ESP32 Master membaca sensor, menjalankan interlock, dan menyimpan buffer data lokal.
+• RS485 digunakan untuk komunikasi kabel ke remote node; protokol Modbus RTU dapat dipakai bila
+register map didefinisikan.
+• Wi-Fi lokal menyediakan dashboard tanpa ketergantungan internet.
+• MQTT/HTTP ke cloud dapat ditambahkan sebagai pengembangan; fungsi keselamatan tidak boleh
+bergantung pada cloud.
+• Dashboard menampilkan PV voltage/current/power, battery voltage/current/SOC dari BMS, suhu,
+status buzzer, alarm, dan histori.
+7.4 Kendali fail-safe
+1. Saat boot, seluruh output aktuator berada pada kondisi OFF.
+2. Perintah buzzer harus lolos validasi mode, jadwal, batas suhu, dan status sistem.
+8
+
+=== PAGE 10 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+3. Jika komunikasi remote terputus, remote node menghentikan output sesuai kebijakan fail-safe yang
+ditetapkan.
+4. Watchdog dan timeout komunikasi diterapkan.
+5. Emergency stop fisik memutus energi aktuator/beban yang ditentukan melalui rangkaian hardware;
+jangan hanya mengandalkan perintah software.
+6. BMS, fuse, isolator, dan proteksi listrik tetap bekerja independen dari ESP32.
+8 Ultrasonic Bug Preventer
+8.1 Konsep mekanik
+Sistem awal terdiri atas tiga pole yang ditempatkan mengelilingi area uji dengan pola segitiga. Setiap
+pole membawa transduser, driver, enclosure, dan kabel suplai/komunikasi. Tinggi, sudut, jarak antarpole,
+dan orientasi transduser harus dapat disetel saat uji lapangan.
+Pole 1 Pole 2
+Pole 3
+Area uji
+Skema penempatan konseptual
+Gambar 3: Pola segitiga merupakan geometri penempatan awal, bukan bukti coverage akustik yang
+merata.
+Luas geometri segitiga sama sisi dengan sisis:
+A△ =
+√
+3
+4 s2.
+Persamaan tersebut hanya menghitung luas geometris. Luas efektif akustik harus ditentukan melalui
+pengukuran level tekanan suara/frekuensi di beberapa titik dan uji respons organisme target.
+8.2 Pemilihan transduser dan driver
+• Tentukan spesies target terlebih dahulu bersama penyuluh/ahli proteksi tanaman.
+• Pilih transduser berdasarkan frekuensi resonansi, bandwidth, SPL, sudut pancaran, daya, tegangan
+penggerak, dan duty cycle.
+• Gunakan driver yang sesuai; GPIO ESP32 tidak boleh menggerakkan transduser secara langsung.
+• Driver MOSFET atau driver resonan dipilih berdasarkan topologi transduser dan bentuk gelombang
+yang diperlukan.
+• Relay hanya untuk switching suplai jika diperlukan, bukan untuk membangkitkan sinyal ultrasonik
+berfrekuensi tinggi.
+• Lakukan pengukuran output akustik menggunakan alat ukur yang sesuai; mikrofon ponsel biasa tidak
+dapat memvalidasi ultrasound.
+PERHATIAN: Jangan mengasumsikan ultrasonik efektif terhadap semua serangga atau burung.
+Rentang pendengaran, perilaku, dan respons berbeda antarspesies. Burung umumnya tidak dapat
+diasumsikan merespons frekuensi ultrasonik. Sistem ini harus disebut prototipe pengujian deterrent
+sampai efektivitasnya dibuktikan melalui percobaan terkontrol.
+9
+
+=== PAGE 11 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+8.3 Rancangan uji efektivitas
+1. Tetapkan satu atau lebih spesies target yang benar-benar ditemukan di lokasi.
+2. Siapkan petak perlakuan dan petak kontrol tanpa aktivasi.
+3. Catat frekuensi, SPL, jarak, tinggi, orientasi, waktu aktif, cuaca, dan kondisi tanaman.
+4. Lakukan pengamatan jumlah/aktivitas hama sebelum dan sesudah perlakuan.
+5. Ulangi pengujian pada beberapa hari dan kondisi; analisis perbedaan perlakuan terhadap kontrol.
+6. Dokumentasikan potensi habituasi dan dampak terhadap organisme non-target.
+9 Desain Mekanik dan Enclosure
+9.1 Panel box
+Panel box menampung MPPT, inverter (jika dimensi dan ventilasi memungkinkan), proteksi, terminal,
+DC-DC, ESP32, dan display. Penempatan harus mengikuti jarak bebas, ventilasi, radius tekuk kabel,
+akses servis, dan rekomendasi termal masing-masing perangkat. Baterai sebaiknya ditempatkan pada
+kompartemen yang kokoh, terlindung dari air, panas langsung, dan benturan; jangan menutup ventilasi
+perangkat.
+9.2 Struktur PV dan pole
+• Rangka PV harus dihitung terhadap berat modul, beban angin, korosi, dan kondisi tanah.
+• Pondasi pole dan rangka disesuaikan dengan daya dukung tanah serta risiko roboh/tertabrak alat
+pertanian.
+• Semua tepi logam, sambungan baut, dan bagian bergerak harus aman bagi pengguna.
+• Sediakan strain relief, cable gland, konektor outdoor, dan label jalur kabel.
+Dimensi final belum ditetapkan karena ukuran modul, orientasi, lokasi, kecepatan angin desain, dan
+kondisi tanah belum tersedia.
+10 Bill of Materials dan Rencana Anggaran
+Tabel berikut merupakan target alokasi awal agar total perangkat tidak melampaui Rp25 juta. Harga
+selain dua listing yang diberikan pengguna adalah allowance perencanaan dan harus diganti dengan
+quotation pemasok. Harga panel menggunakan Rp2.085.000/unit dan baterai Rp2.172.800/unit dari
+screenshot pengguna.
+Tabel 5: RAB target perangkat (belum termasuk transportasi dan SDM)
+No. Komponen Qty Target biaya (Rp)
+1 LESSO N-Type bifacial 580 Wp 3 6.255.000
+2 RB Power LiFePO4 12 V 100 Ah (opsi seri
+hanya jika disetujui produsen)
+4 8.691.200
+3 Inverter pure sine wave 48 V, 2 kW kontinu1 2.200.000
+4 MPPT kandidat 250 V / 40 A, sesuai data-
+sheet
+1 1.800.000
+5 Proteksi PV/baterai/AC, SPD, RCBO, di-
+sconnect
+1 set 1.200.000
+6 Kabel PV, kabel baterai, kabel AC, konek-
+tor
+1 set 800.000
+7 Rangka dan mounting PV 1 set 800.000
+8 ESP32, sensor, PCB, DC-DC, display 1 set 800.000
+9 Transduser ultrasonik dan driver 3 set 600.000
+10 Pole/enclosure dan material outdoor 1 set 400.000
+10
+
+=== PAGE 12 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+No. Komponen Qty Target biaya (Rp)
+11 Panel box dan terminal distribusi 1 set 400.000
+12 Fabrikasi dan perakitan 1 lot 400.000
+Subtotal target 24.346.200
+Sisa terhadap plafon Rp25.000.000 653.800
+PERHATIAN: RAB di atas adalah alokasi target yang sangat ketat, bukan bukti bahwa seluruh
+komponen berkualitas dan bersertifikat tersedia pada harga tersebut. Biaya proteksi, inverter, MPPT,
+transduser, enclosure, serta fabrikasi berisiko lebih tinggi daripada allowance. Bila quotation aktual
+melampaui plafon, kurangi jumlah panel atau tunda fitur tambahan; jangan mengurangi proteksi
+keselamatan, kualitas kabel, atau persyaratan BMS.
+Tidak termasuk: transportasi/pickup, mobilisasi SDM, konsumsi/akomodasi, pompa pertanian,
+pekerjaan sipil besar, internet/cloud berbayar, serta biaya uji laboratorium eksternal.
+11 Rencana Pengujian dan Commissioning
+Tabel 6: Checklist commissioning
+No. Pengujian Kriteria penerimaan awal
+1 Inspeksi visual Tidak ada kabel terkelupas, koneksi longgar, polari-
+tas terbalik, atau enclosure rusak.
+2 Verifikasi datasheet Seluruh tegangan/arus PV, MPPT, baterai, BMS,
+dan inverter kompatibel.
+3 Uji isolasi dan kontinui-
+tas
+Dilakukan personel kompeten dengan prosedur dan
+alat sesuai sistem.
+4 Uji PV tanpa beban Voc string sesuai ekspektasi dan tidak melampaui
+rating MPPT.
+5 Uji pengisian baterai Tegangan, arus, temperatur, dan profil pengisian
+sesuai batas pabrikan.
+6 Uji inverter Tegangan/frekuensi AC, fungsi proteksi, dan beban
+bertahap normal.
+7 Uji sensor Dibandingkan dengan alat referensi dan dicatat er-
+ror kalibrasinya.
+8 Uji komunikasi Wi-Fi lokal, RS485, timeout, dan pemulihan koneksi
+berfungsi.
+9 Uji emergency stop Aktuator/beban yang ditentukan berhenti melalui
+jalur hardware.
+10 Uji ultrasonic Frekuensi dan output terukur pada titik uji; tidak
+mengklaim efektivitas hama sebelum studi biologis.
+11 Uji beban berkelanjutan Suhu kabel, terminal, inverter, dan baterai tetap
+dalam batas datasheet.
+12 Analisis Risiko Awal (FMEA)
+Skala S (severity), O (occurrence), dan D (detection) menggunakan 1–10 untuk prioritisasi internal; RPN
+= S×O×D. Nilai harus diperbarui setelah desain rinci dan pengujian.
+11
+
+=== PAGE 13 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+Tabel 7: FMEA awal
+Kegagalan Dampak S O D RPN Mitigasi utama
+BMStidakmen-
+dukung seri
+Ketidakseimbangan
+pack, trip, kerusak-
+an
+9 4 7 252 Verifikasi tertulis; jangan me-
+rangkai sebelum disetujui; gu-
+nakan pack 48 V yang kompa-
+tibel.
+Fuse salah ra-
+ting
+Proteksi gagal atau
+nuisance trip
+10 3 7 210 Hitung arus gangguan, brea-
+king capacity, rating DC, dan
+koordinasi.
+Kabel DC un-
+dersized
+Panas berle-
+bih/kebakaran
+10 4 6 240 Ampacity dan voltage drop di-
+hitung; inspeksi termal.
+Air masuk en-
+closure
+Korosi/short circuit 8 5 5 200 Enclosure outdoor, gland, drip
+loop, inspeksi.
+ESP32
+hang/komunikasi
+putus
+Kendali tidak terse-
+dia
+5 4 3 60 Watchdog, timeout, default
+OFF, kontrol lokal.
+Transduser ti-
+dak efektif
+Tidak ada pengu-
+rangan hama
+6 6 7 252 Uji terkontrol, spesies target,
+kontrol pembanding.
+Pompa overlo-
+ad inverter
+Inverter
+trip/kerusakan
+8 4 5 160 Pompa dikeluarkan dari base-
+line; analisis starting current
+sebelum integrasi.
+13 Operasi dan Pemeliharaan
+• Harian: cek indikator inverter/MPPT/BMS, status alarm, kondisi fisik, dan kebersihan panel.
+• Mingguan: periksa konektor, kabel outdoor, pole, enclosure, dan catat energi PV serta SOC.
+• Bulanan: inspeksi kekencangan terminal oleh personel kompeten, korosi, kondisi grounding, dan
+histori alarm.
+• Berkala sesuai pabrikan: uji fungsi proteksi, kalibrasi sensor, pemeriksaan baterai, dan verifikasi
+performa.
+• Simpan log perubahan firmware, konfigurasi, setpoint, dan aktivitas maintenance.
+14 Standar dan Referensi Desain
+Standar berikut merupakan rujukan awal; edisi yang berlaku, adopsi nasional, dan relevansi setiap klausul
+harus diperiksa sebelum desain final:
+• IEC 62548-1: persyaratan desain array fotovoltaik.
+• IEC 62446-1: dokumentasi, inspeksi, dan pengujian sistem PV terhubung jaringan; bagian yang
+relevan untuk sistem yang diterapkan harus ditinjau.
+• IEC 60364: instalasi listrik tegangan rendah, termasuk pemilihan dan pemasangan peralatan proteksi.
+• IEC 61643-31/-32: perangkat proteksi surja untuk instalasi PV, sesuai ruang lingkup edisi yang
+berlaku.
+• IEC 62109-1/-2: keselamatan konverter daya untuk sistem PV.
+• PUIL dan ketentuan instalasi listrik Indonesia yang berlaku.
+• Manual resmi produsen panel, MPPT, inverter, baterai, BMS, dan transduser yang benar-benar dibeli.
+Dokumen ini tidak menggantikan standar, peraturan, inspeksi, atau persetujuan instalasi yang diwajibkan.
+15 Daftar Data Terbuka dan Keputusan Sebelum Fabrikasi
+12
+
+=== PAGE 14 ===
+Technical Sheet | Smart Integrated Power Grid Rev. 0 – Konsep
+Tabel 8: Open items wajib ditutup
+No. Data/keputusan yang belum tersedia Tindakan sebelum pembeli-
+an/fabrikasi
+1 Datasheet resmi panel dan koefisien tem-
+peratur Voc
+Minta datasheet resmi dan foto label
+modul.
+2 Apakah baterai 12 V mendukung empat
+unit seri
+Minta pernyataan tertulis penju-
+al/pabrikan; cek BMS, balancing,
+batas charge/discharge.
+3 Spesifikasi MPPT Verifikasi PV max power pada 48
+V, Voc max, input current, output
+current, dan profil LiFePO4.
+4 Spesifikasi inverter Verifikasi 48 V, 2 kW kontinu, surge,
+idle consumption, cut-off, efisiensi,
+grounding.
+5 Profil beban nyata Catat W, jam/hari, surge, prioritas,
+dan energi harian.
+6 Lokasi dan kondisi pemasangan Ukur shading, orientasi, kemiringan,
+angin, tanah, risiko banjir, dan jarak
+kabel.
+7 Spesies hama target Identifikasi bersama peta-
+ni/penyuluh dan susun protokol
+uji.
+8 Data transduser Tentukan frekuensi, SPL, bandwi-
+dth, daya, driver, dan hasil pengu-
+kuran.
+9 Dimensi display dan panel box Tentukan jenis interface, dimensi
+perangkat, ventilasi, dan akses se-
+rvis.
+10 Harga quotation Minta penawaran tertulis termasuk
+ongkir barang, garansi, sertifikasi,
+dan pajak.
+16 Kesimpulan Desain
+Baseline tiga panel LESSO 580 Wp menghasilkan array 1.740 Wp. Dengan asumsi empat pack baterai
+12,8 V 100 Ah yang diizinkan diseri, bank memiliki energi nominal sekitar 5,12 kWh. Inverter 48 V 2 kW
+dapat menjadi target, sementara MPPT 250 V/40 A merupakan kandidat yang harus diperiksa terhadap
+datasheet dan kondisi temperatur.
+Desain IoT berbasis ESP32 layak untuk monitoring dan kendali skala prototype. Komunikasi RS485
+direkomendasikan untuk node pole berkabel. Sistem ultrasonic harus diperlakukan sebagai perangkat
+eksperimental sampai respons spesies target terbukti melalui uji terkontrol.
+Plafon Rp25 juta dapat dijadikan target pengadaan perangkat, tetapi RAB masih memerlukan
+quotation dan validasi teknis. Jika biaya aktual melebihi plafon, prioritas pengurangan adalah jumlah
+modul PV atau fitur non-esensial, bukan proteksi, kualitas kabel, BMS, atau keselamatan instalasi.
+Disusun sebagai:dokumen baseline engineering untuk pengembangan proposal pengabdian masyarakat
+dan desain rinci.
+Status persetujuan: belum untuk konstruksi sebelum seluruh open items ditutup.
+13
+
