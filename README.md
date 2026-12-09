@@ -123,9 +123,9 @@ cd software
 python3 run_local.py
 ```
 
-Akses melalui browser lokal:
-- Engineering Simulator UI: `http://127.0.0.1:8080/`
-- Farmer App v2.5 Dashboard: `http://127.0.0.1:8080/dashboard`
+Akses melalui browser lokal (default port `8000`, otomatis mencari port kosong jika terpakai):
+- Engineering Simulator UI: `http://127.0.0.1:8000/`
+- Farmer App v2.5 Dashboard: `http://127.0.0.1:8000/dashboard`
 
 ### 3. Menjalankan Automated Test Suite (`31 Tests`)
 

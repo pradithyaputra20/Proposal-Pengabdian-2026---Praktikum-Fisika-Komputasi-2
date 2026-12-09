@@ -141,9 +141,9 @@ cd software
 python3 run_local.py
 ```
 
-Setelah server berjalan di `http://127.0.0.1:8080`:
-- **Engineering Simulator UI:** `http://127.0.0.1:8080/`
-- **Farmer App v2.5 Dashboard:** `http://127.0.0.1:8080/dashboard` (atau `/farmer`)
+Setelah server berjalan di `http://127.0.0.1:8000` (default port `8000`, otomatis mencari port kosong jika terpakai):
+- **Engineering Simulator UI:** `http://127.0.0.1:8000/`
+- **Farmer App v2.5 Dashboard:** `http://127.0.0.1:8000/dashboard` (atau `/farmer`)
 
 ---
 
@@ -175,4 +175,4 @@ bash android-app/build_apk.sh
 
 Skrip ini secara otomatis menyinkronkan edisi `demo` & `prod` dari `dashboard.html`, memperbarui `firmware/esp32_master/data/index.html` untuk ESP32 LittleFS, menandatangani APK (v1/v2/v3, tanpa berkas `.idsig`), dan memverifikasi hasil dengan `apksigner` serta `zipalign`.
 
-Untuk panduan flashing firmware ESP32, lihat [`firmware/README.md`](firmware/README.md).
+Untuk panduan flashing firmware ESP32, lihat [`firmware/README.md`](firmware/README.md). Sebelum pemasangan lapangan di Desa Sekarputih, ubah kata sandi default SoftAP `WIFI_AP_PASS` pada `firmware/esp32_master/esp32_master.ino` sesuai kebijakan operasional mitra.
