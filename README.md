@@ -2,7 +2,7 @@
 ### Praktikum Fisika Komputasi 2 — Universitas Airlangga
 
 [![CI](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml/badge.svg)](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml)
-[![Proposal PDF](https://img.shields.io/badge/Proposal-LaTeX%20(44%20Pages)-2e7d32.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf)
+[![Proposal PDF](https://img.shields.io/badge/Proposal-LaTeX%20(48%20Pages)-2e7d32.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf)
 [![Release](https://img.shields.io/badge/Android%20APK-v2.5-0288d1.svg)](software/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Institution](https://img.shields.io/badge/UNAIR-FST%20Fisika-14497F.svg)](#tim-pengusul)
@@ -14,8 +14,8 @@ Repositori terpadu untuk naskah akademik **Proposal Program Kemitraan Masyarakat
 ### Judul Program
 > **PENGEMBANGAN SMART INTEGRATED POWER GRID DAN BUG PREVENTER BERBASIS ENERGI SURYA DAN INTERNET OF THINGS UNTUK MENDUKUNG KEGIATAN PERTANIAN**
 
-### Lokasi Mitra Sasaran
-**Desa Sekarputih, Kec. Bagor, Kab. Nganjuk, Jawa Timur**
+### Lokasi & Luas Lahan Mitra Sasaran
+**Desa Sekarputih, Kec. Bagor, Kab. Nganjuk, Jawa Timur** — luas lahan sawah mitra sekitar **160 ru ($\approx 1/4$ hektar atau $\sim 2.250$–$2.500\text{ m}^2$)**
 
 ### Tim Pengusul
 1. **Pradithya Putra Galang Islami** (`182241014`)
@@ -41,6 +41,12 @@ Repositori terpadu untuk naskah akademik **Proposal Program Kemitraan Masyarakat
 - **B. Tiang Pole Lapangan:** Tiang galvanis 3,0 m berpondasi beton $0,3 \times 0,3\text{ m}$, PV mandiri 100 Wp, panel IP65 (MPPT 10 A, baterai 12 V 30 Ah, ESP32 Remote), sensor lingkungan, buzzer alarm, dan transduser ultrasonik.
 - **C. Kotak Panel Kontrol Utama ($50 \times 60 \times 30\text{ cm}$):** DC Isolator 2P, DC SPD Tipe 2, sekering MPPT & baterai, busbar tembaga, MPPT 30 A, MCB AC utama, RCCB 30 mA, MCB cabang pompa & stopkontak, serta ESP32 Master + display TFT.
 
+### Skema Pengkabelan Elektronika (*Wiring Diagram*)
+Tiga skema pengkabelan fungsional (Lampiran C.6 pada proposal) tersedia di `laporan/Images/`:
+- **Stasiun Pusat — Varian Relai 4-Kanal:** [`wiring_stasiun_pusat_relai.jpg`](laporan/Images/wiring_stasiun_pusat_relai.jpg)
+- **Stasiun Pusat — Varian Sensor SHT31 & Driver MOSFET Alarm:** [`wiring_stasiun_pusat_mosfet.jpg`](laporan/Images/wiring_stasiun_pusat_mosfet.jpg)
+- **Unit Tiang Lapangan (*Remote Pole Node*) Mandiri:** [`wiring_pole_node.jpg`](laporan/Images/wiring_pole_node.jpg)
+
 ---
 
 ## Arsitektur UI/UX Aplikasi (`Power Grid Sawah` v2.5)
@@ -57,7 +63,7 @@ Rincian lengkap *UI/UX Tree* untuk **Farmer App v2.5 (`dashboard.html`)** dan **
 
 | Parameter | Spesifikasi Rekayasa | Catatan Verifikasi |
 |---|---|---|
-| **Lokasi Mitra** | Desa Sekarputih, Kec. Bagor, Kab. Nganjuk | Lahan persawahan non-PLN ($\approx 120\text{ km}$ dari Kampus C UNAIR) |
+| **Lokasi & Luas Mitra** | Desa Sekarputih, Kec. Bagor, Kab. Nganjuk | Lahan sawah $\approx 160\text{ ru}$ ($\approx 1/4\text{ ha}$ / $\sim 2.250$–$2.500\text{ m}^2$), non-PLN ($\approx 120\text{ km}$ dari Kampus C UNAIR) |
 | **Array Modul PV** | 2 × LESSO N-Type Bifacial 580 Wp (`1.160 Wp`) | Konfigurasi 2S ($V_{\mathrm{mp}} = 85,5\text{ V}$, $V_{\mathrm{oc,cold}} \approx 105,5\text{ V}$) |
 | **Bank Baterai** | 4 × SMT Power GEL 12 V 120 Ah (`48 V 120 Ah`) | 5,76 kWh nominal, 2,88 kWh usable (50% DoD), shunt eksternal |
 | **Charge Controller** | MPPT 48 V, 250 V / 30 A | Efisiensi $\ge 95\%$, profil GEL (*absorption* 57,6 V, *float* 54 V) |

@@ -1,7 +1,7 @@
 \section{Lampiran C: Single-Line Diagram dan Arsitektur Sistem}
 \label{app:diagram_sistem}
 
-Lampiran ini memuat gambar teknik diagram satu garis (\textit{Single-Line Diagram} / SLD) kelistrikan lengkap, rancangan visual fisik 3D perangkat, koordinasi proteksi keselamatan, logika kendali \textit{fail-safe} sistem \textit{Bug Preventer}, geometri penempatan dua unit pole lapangan di lahan persawahan, serta arsitektur antarmuka pengguna (\textit{UI/UX Tree}) perangkat lunak aplikasi \textit{Power Grid Sawah}.
+Lampiran ini memuat gambar teknik diagram satu garis (\textit{Single-Line Diagram} / SLD) kelistrikan lengkap, rancangan visual fisik 3D perangkat, koordinasi proteksi keselamatan, logika kendali \textit{fail-safe} sistem \textit{Bug Preventer}, geometri penempatan dua unit pole lapangan di lahan persawahan mitra, arsitektur antarmuka pengguna (\textit{UI/UX Tree}) perangkat lunak aplikasi \textit{Power Grid Sawah}, serta skema pengkabelan elektronika dan instrumentasi (\textit{wiring diagram}).
 
 \subsection*{C.1 Single-Line Diagram (SLD) Kelistrikan Sistem}
 Diagram kelistrikan pada Gambar~\ref{fig:sld_kelistrikan} memperlihatkan jalur aliran daya mulai dari string fotovoltaik dua modul seri, pemutus isolasi DC, proteksi surja petir (SPD), pengatur pengisian MPPT 30 A, bank empat baterai GEL 48 V 120 Ah dengan \textit{battery shunt monitor} eksternal, inverter \textit{pure sine wave} 1.000 W, hingga panel distribusi AC 220 V (memasok pompa air Shimizu PS-135 E dan dua stopkontak luar ruangan) serta jalur telemetri monitoring nirkabel.
@@ -93,7 +93,7 @@ Untuk menjamin keselamatan instalasi dan mencegah kerusakan akibat malafungsi pe
 \end{enumerate}
 
 \subsection*{C.4 Geometri Penempatan Dua Pole Bug Preventer di Persawahan}
-Penempatan dua tiang pemantau lapangan (Pole 1 dan Pole 2) diatur secara terukur di lahan persawahan mitra. Kedua tiang ditempatkan pada petak perlakuan uji seluas $\sim 900\text{ m}^2$ ($30\text{ m} \times 30\text{ m}$) dengan jarak antartiang sekitar 15--20 meter agar pancaran gelombang ultrasonik saling melingkupi kanopi tanaman padi. Sebagai pembanding ilmiah, disiapkan petak kontrol tanpa radiasi ultrasonik dengan jarak penyangga akustik (\textit{buffer zone}) minimal 20 meter, sebagaimana digambarkan pada Gambar~\ref{fig:geometri_pole}.
+Penempatan dua tiang pemantau lapangan (Pole 1 dan Pole 2) diatur secara terukur pada hamparan lahan persawahan mitra di Desa Sekarputih, Kec. Bagor, Kab. Nganjuk yang memiliki luas sekitar 160 ru ($\approx 1/4$ hektar atau $\sim 2.250$--$2.500\text{ m}^2$, dengan konversi lokal Jawa Timur $1\text{ ru} = 14,0625\text{ m}^2$). Di dalam lahan tersebut ditempatkan pos jaga pembangkit utama serta petak perlakuan uji seluas $\sim 900\text{ m}^2$ ($30\text{ m} \times 30\text{ m}$) dengan jarak antartiang sekitar 15--20 meter agar pancaran gelombang ultrasonik saling melingkupi kanopi tanaman padi. Sebagai pembanding ilmiah, disiapkan petak kontrol tanpa radiasi ultrasonik pada hamparan sawah bersebelahan dengan jarak penyangga akustik (\textit{buffer zone}) minimal 20 meter, sebagaimana digambarkan pada Gambar~\ref{fig:geometri_pole}.
 
 \begin{figure}[H]
 \centering
@@ -254,3 +254,38 @@ Engineering Simulator & Commissioning UI (frontend/index.html | Python + SQLite)
 
 \vspace{0.15cm}
 \noindent\textit{\footnotesize Catatan Integrasi Perangkat Lunak: Prototipe perangkat lunak di atas dibangun mengacu pada kapasitas maksimum \textit{Technical Sheet Rev. 0} (hingga 3 node pole dan batas proteksi 2.000 W / 250 V) sehingga dapat langsung dikonfigurasi untuk implementasi 2 unit pole pada demonstrator PKM 2026 di Desa Sekarputih, Kec. Bagor, Kab. Nganjuk tanpa perubahan arsitektur antarmuka maupun logika \textit{fail-safe}.}
+
+\clearpage
+\subsection*{C.6 Skema Pengkabelan Elektronika dan Instrumentasi (Wiring Diagram)}
+Untuk melengkapi SLD kelistrikan pada Gambar~\ref{fig:sld_kelistrikan} dan tata letak fisik 3D pada Gambar~\ref{fig:desain_fisik_3d}, disusun tiga skema pengkabelan fungsional (\textit{wiring diagram}) tingkat modul guna memetakan interkoneksi antara pembangkit fotovoltaik, proteksi DC/AC, catu daya kontrol, mikrokontroler ESP32, layar TFT, sensor lingkungan, aktuator pompa air, dan modul \textit{Bug Preventer}:
+\begin{enumerate}[leftmargin=*,noitemsep]
+    \item \textbf{Stasiun Pusat -- Varian Modul Relai 4-Kanal (Gambar~\ref{fig:wiring_pusat_relai}):} Memperlihatkan integrasi jalur panel surya melalui pemutus sirkuit DC, pengatur MPPT, bank baterai, inverter, catu daya SMPS/DC-DC, proteksi AC (RCBO 30 mA, AC SPD, dan isolator 2P), tiga modul sensor tegangan \texttt{ZMPT101B}, dua sensor suhu \texttt{DS18B20} (dengan resistor \textit{pull-up} $4,7\text{ k}\Omega$), layar TFT LCD, modul komunikasi nirkabel, tombol pemutus darurat, serta modul relai 4-kanal (\texttt{SRD-05VDC-SL-C}) untuk pengendalian beban pompa air dan saluran distribusi.
+    \item \textbf{Stasiun Pusat -- Varian Sensor SHT31 dan Driver MOSFET Alarm (Gambar~\ref{fig:wiring_pusat_mosfet}):} Memperlihatkan konfigurasi stasiun pusat dengan penambahan sensor suhu dan kelembapan udara presisi \texttt{SHT31} serta modul penggerak MOSFET (\texttt{Keyes}) yang mengendalikan unit buzzer/alarm lokal pada pos jaga secara terisolasi dari pin GPIO ESP32.
+    \item \textbf{Unit Tiang Lapangan / \textit{Remote Pole Node} Mandiri (Gambar~\ref{fig:wiring_pole_node}):} Memperlihatkan rangkaian mandiri pada tiap tiang sawah yang terdiri atas modul PV 100 Wp, pengatur MPPT 10 A, baterai 12 V 30 Ah, dua konverter DC-DC penurun tegangan (jalur logika 5 V dan jalur aktuator 12 V), ESP32 Remote, modul transceiver nirkabel, sensor \texttt{SHT31}, sensor \texttt{DS18B20} ($4,7\text{ k}\Omega$), modul transduser ultrasonik ganda, antarmuka sensor/driver, serta driver MOSFET penggerak alarm 12 V.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth,keepaspectratio]{Images/wiring_stasiun_pusat_relai.jpg}
+\caption{Skema Pengkabelan Fungsional Stasiun Pusat (Power Generator Utama dan Kontrol) -- Varian Modul Relai 4-Kanal}
+\label{fig:wiring_pusat_relai}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth,keepaspectratio]{Images/wiring_stasiun_pusat_mosfet.jpg}
+\caption{Skema Pengkabelan Fungsional Stasiun Pusat -- Varian Integrasi Sensor Lingkungan SHT31 dan Driver MOSFET Alarm}
+\label{fig:wiring_pusat_mosfet}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth,keepaspectratio]{Images/wiring_pole_node.jpg}
+\caption{Skema Pengkabelan Fungsional Unit Tiang Lapangan (\textit{Remote Pole Node}) Bertenaga Surya Mandiri}
+\label{fig:wiring_pole_node}
+\end{figure}
+
+\vspace{0.15cm}
+\noindent\textit{\footnotesize Catatan Penyelarasan Rekayasa: Simbol grafis komponen pada Gambar~\ref{fig:wiring_pusat_relai}--\ref{fig:wiring_pole_node} dibuat menggunakan pustaka simulator rangkaian (\textit{Cirkit}) untuk merepresentasikan topologi pengkabelan fungsional dan pemetaan antarmuka pin mikrokontroler, sensor, serta proteksi. Spesifikasi kapasitas dan rating kelistrikan final (2$\times$580 Wp array 2S, 4$\times$12 V 120 Ah seri 48 V dengan \textit{battery shunt monitor}, inverter \textit{pure sine wave} 1.000 W kontinu, dan rating MCB/RCCB/SPD) tetap mengacu sepenuhnya pada \textit{engineering baseline} di Lampiran A, Lampiran B, dan Lampiran C.1 (SLD).}
