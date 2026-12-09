@@ -2,7 +2,7 @@
 ### Praktikum Fisika Komputasi 2 — Universitas Airlangga
 
 [![CI](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml/badge.svg)](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml)
-[![Proposal PDF](https://img.shields.io/badge/Proposal-LaTeX%20(48%20Pages)-2e7d32.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf)
+[![Proposal PDF](https://img.shields.io/badge/Proposal-LaTeX%20(49%20Pages)-2e7d32.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf)
 [![Release](https://img.shields.io/badge/Android%20APK-v2.5-0288d1.svg)](software/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Institution](https://img.shields.io/badge/UNAIR-FST%20Fisika-14497F.svg)](#tim-pengusul)
@@ -38,8 +38,8 @@ Repositori terpadu untuk naskah akademik **Proposal Program Kemitraan Masyarakat
 ![Desain Perangkat 3D](laporan/Images/desain_perangkat_3d.jpg)
 
 - **A. Power Generator Utama:** Rangka modul PV ($3,6 \times 2,0\text{ m}$), rak terbuka berventilasi untuk bank baterai GEL 48 V dan inverter 1.000 W (terpisah dari panel box), pompa Shimizu PS-135 E, dan stopkontak IP55/IP66.
-- **B. Tiang Pole Lapangan:** Tiang galvanis 3,0 m berpondasi beton $0,3 \times 0,3\text{ m}$, PV mandiri 100 Wp, panel IP65 (MPPT 10 A, baterai 12 V 30 Ah, ESP32 Remote), sensor lingkungan, buzzer alarm, dan transduser ultrasonik.
-- **C. Kotak Panel Kontrol Utama ($50 \times 60 \times 30\text{ cm}$):** DC Isolator 2P, DC SPD Tipe 2, sekering MPPT & baterai, busbar tembaga, MPPT 30 A, MCB AC utama, RCCB 30 mA, MCB cabang pompa & stopkontak, serta ESP32 Master + display TFT.
+- **B. Tiang Pole Lapangan:** Tiang galvanis 3,0 m berfondasi beton $0,3 \times 0,3\text{ m}$, PV mandiri 100 Wp, panel IP65 (MPPT 10 A, baterai 12 V 30 Ah, ESP32 Remote), sensor lingkungan, buzzer alarm, dan transduser ultrasonik.
+- **C. Kotak Panel Kontrol Utama ($50 \times 60 \times 30\text{ cm}$):** DC Isolator 2P, DC SPD Tipe 2, sekering MPPT & baterai, busbar tembaga, MPPT 30 A, MCB AC utama 2P 10 A, RCCB 30 mA, MCB cabang pompa & stopkontak, serta ESP32 Master + layar TFT.
 
 ### Skema Pengkabelan Elektronika (*Wiring Diagram*)
 Tiga skema pengkabelan fungsional (Lampiran C.6 pada proposal) tersedia di `laporan/Images/`:

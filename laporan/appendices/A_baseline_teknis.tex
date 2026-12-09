@@ -1,10 +1,10 @@
 \section{Lampiran A: Ringkasan Spesifikasi Teknis (Engineering Baseline)}
 \label{app:baseline_teknis}
 
-Lampiran ini menyajikan spesifikasi teknis komponen utama sistem \textit{Smart Integrated Power Grid dan Bug Preventer} yang dirangkum dari dokumen kebutuhan produk (PRD) revisi per 26 November 2026. Seluruh data menjadi acuan dasar rekayasa awal dan wajib diverifikasi terhadap lembar data resmi pabrikan serta label fisik perangkat sebelum pengadaan.
+Lampiran ini menyajikan spesifikasi teknis komponen utama sistem \textit{Smart Integrated Power Grid dan Bug Preventer} yang dirangkum dari dokumen acuan spesifikasi rekayasa awal sistem. Seluruh data menjadi acuan dasar perencanaan dan wajib diverifikasi terhadap lembar data resmi pabrikan serta label fisik perangkat sebelum pengadaan.
 
 \subsection*{A.1 Modul Fotovoltaik (PV)}
-Sistem pembangkitan tenaga surya menggunakan dua unit modul fotovoltaik monokristalin tipe-N berteknologi \textit{bifacial} merek LESSO. Modul ini dirangkai dalam konfigurasi dua modul seri (2S) atau string terverifikasi dengan karakteristik elektrikal pada kondisi uji standar (\textit{Standard Test Conditions} / STC: iradiasi $1.000\text{ W/m}^2$, suhu sel $25^\circ\text{C}$, AM 1,5) tercantum pada Tabel~\ref{tab:spec_pv}.
+Sistem pembangkitan tenaga surya menggunakan dua unit modul fotovoltaik monokristalin tipe-N berteknologi \textit{bifacial} merek LESSO. Modul ini dirangkai dalam konfigurasi dua modul seri (2S) dengan karakteristik elektrikal pada kondisi uji standar (\textit{Standard Test Conditions} / STC: iradiasi $1.000\text{ W/m}^2$, suhu sel $25^\circ\text{C}$, AM 1,5) sebagaimana tercantum pada Tabel~\ref{tab:spec_pv}.
 
 \begin{table}[H]
 \centering
@@ -93,7 +93,7 @@ Sistem daya memasok pompa air permukaan Shimizu PS-135 E untuk menunjang kegiata
 Dua tiang pemantau lapangan (Pole 1 dan Pole 2) beroperasi secara mandiri di lahan sawah:
 \begin{itemize}[leftmargin=*,noitemsep,topsep=1pt]
     \item \textbf{Catu Daya Mandiri:} Masing-masing pole dilengkapi modul surya 100 Wp, baterai 12 V 30 Ah, dan solar controller MPPT 10 A.
-    \item \textbf{ESP32 Remote:} Mengakuisisi sensor lingkungan (suhu, kelembapan, objek ultrasonik) dan mengirimkan data secara nirkabel ke stasiun pusat melalui Wi-Fi lokal.
+    \item \textbf{ESP32 Remote:} Membaca data sensor lingkungan (suhu, kelembapan udara, serta deteksi objek berbasis ultrasonik) dan mengirimkan data secara nirkabel ke stasiun pusat melalui Wi-Fi lokal.
     \item \textbf{Buzzer 12 V:} Komponen penghasil bunyi nada sebagai penanda alarm lokal (dipisahkan secara tegas dari fungsi pengusir hama).
     \item \textbf{Prototipe Bug Preventer:} Modul pengujian pengendalian hama berbasis transduser piezoelektrik ultrasonik dan rangkaian driver penggerak frekuensi variabel. Frekuensi kerja, \textit{duty cycle}, dan tingkat tekanan suara (SPL) diuji di laboratorium sebelum penerapan lapangan untuk membandingkan respons populasi hama pada petak perlakuan terhadap petak kontrol.
 \end{itemize}

@@ -4,7 +4,7 @@
 Lampiran ini merangkum daftar 15 butir data terbuka (\textit{open items}) yang wajib diverifikasi sebelum pengadaan komponen dan instalasi fisik, tahapan pencegahan kesalahan sistem (\textit{Bug Prevention Checklist}), serta instrumen verifikasi kesiapan kelompok tani mitra di lapangan.
 
 \subsection*{F.1 Daftar Tindakan Penutupan 15 Butir Data Terbuka (Open Items)}
-Tabel~\ref{tab:open_items} memuat parameter rekayasa dan administratif yang harus dikonfirmasikan sebelum realisasi pembelian material dan perakitan alat.
+Tabel~\ref{tab:open_items} memuat parameter rekayasa dan administratif yang harus dikonfirmasi sebelum realisasi pembelian material dan perakitan alat.
 
 \begin{table}[H]
 \centering
@@ -37,7 +37,7 @@ Tabel~\ref{tab:open_items} memuat parameter rekayasa dan administratif yang haru
 \hline
 11 & Spesifikasi modul Bug Preventer & Menguji frekuensi resonansi driver dan transduser ultrasonik di laboratorium, mengukur tingkat tekanan suara (SPL), dan mengunci harga komponen. \\
 \hline
-12 & Struktur mekanik dua tiang pole & Merancang bracket tiang galvanis, kedalaman angkur pondasi beton, dan memastikan ketahanan mekanik terhadap hembusan angin persawahan. \\
+12 & Struktur mekanik dua tiang pole & Merancang dudukan (\textit{bracket}) tiang galvanis, kedalaman angkur fondasi beton, dan memastikan ketahanan mekanik terhadap embusan angin persawahan. \\
 \hline
 13 & Kondisi tapak dan lingkungan mitra & Mengukur koordinat GPS lahan sawah mitra di Desa Sekarputih, Kec. Bagor, Kab. Nganjuk, orientasi hadap panel surya bebas bayangan (\textit{shading}), aksesibilitas jalan, dan riwayat genangan air. \\
 \hline
@@ -55,8 +55,8 @@ Prosedur pencegahan kesalahan (\textit{Bug Prevention Checklist}) diterapkan dal
     \item \textbf{Tahap B -- Validasi Rekayasa (Engineering Validation):} Parameter lembar data sesuai konfigurasi; tegangan $V_{\mathrm{oc,cold}}$ di bawah ambang MPPT; MPPT mendukung profil baterai GEL 48 V; produsen mengizinkan konfigurasi seri 4 unit baterai; kabel dihitung berdasarkan kuat hantar arus dan susut tegangan $<1\%$; pembumian dan penangkal surja SPD terkoordinasi.
     \item \textbf{Tahap C -- Validasi Pengadaan (Procurement Validation):} Tipe komponen diverifikasi melalui foto pelat nama (\textit{nameplate}) fisik; lembar data resmi tersedia; masa garansi dan kebijakan retur dikonfirmasi tertulis; spesifikasi transduser ultrasonik dikunci; kompatibilitas catu daya PoE access point dipastikan.
     \item \textbf{Tahap D -- Validasi Perakitan (Assembly Validation):} Polaritas setiap konduktor diuji sebelum penyambungan; baut terminal dikencangkan sesuai torsi rekomendasi; kabel diberi tanda label yang jelas; kotak panel luar ruangan memiliki kerapatan IP65; baterai dan inverter ditempatkan pada rak terpisah di luar panel kontrol.
-    \item \textbf{Tahap E -- Validasi Firmware dan IoT (Firmware \& IoT Validation):} Seluruh pin keluaran aktuator berstatus default OFF saat boot; pembacaan sensor memiliki batas validasi; transmisi nirkabel dilengkapi prosedur penanganan batas waktu (\textit{timeout}); pengawas perangkat keras (\textit{hardware watchdog}) aktif; tombol darurat bekerja mandiri tanpa perantara perangkat lunak.
-    \item \textbf{Tahap F -- Penerimaan Lapangan (Field Acceptance):} Berita acara pengujian (\textit{commissioning}) ditandatangani personel teknis; uji start pompa air berhasil dilakukan; uji otonomi daya pole diverifikasi; pengujian komparatif petak perlakuan vs petak kontrol berjalan sesuai protokol; kelompok tani mitra menerima buku modul panduan SOP.
+    \item \textbf{Tahap E -- Validasi Firmware dan IoT (Firmware \& IoT Validation):} Seluruh pin keluaran aktuator berstatus bawaan (\textit{default}) OFF saat penyalaan awal (\textit{boot}); pembacaan sensor memiliki batas validasi; transmisi nirkabel dilengkapi prosedur penanganan batas waktu (\textit{timeout}); pengawas perangkat keras (\textit{hardware watchdog}) aktif; tombol darurat bekerja mandiri tanpa perantara perangkat lunak.
+    \item \textbf{Tahap F -- Penerimaan Lapangan (Field Acceptance):} Berita acara pengujian (\textit{commissioning}) ditandatangani personel teknis; uji penyalaan awal (\textit{start}) pompa air berhasil dilakukan; uji otonomi daya pole diverifikasi; pengujian komparatif petak perlakuan terhadap petak kontrol berjalan sesuai protokol; kelompok tani mitra menerima buku modul panduan SOP.
 \end{enumerate}
 
 \subsection*{F.3 Format Instrumen Survei Lapangan dan Kesiapan Mitra}
@@ -88,11 +88,11 @@ Sebelum pemasangan instalasi di persawahan, tim pelaksana bersama perwakilan pen
 \hline
 \footnotesize Komoditas dan Siklus Musim Tanam & \footnotesize \textit{[Padi Varietas ..., Siklus Musim Tanam: MT 1 / MT 2 / MT 3]} \\
 \hline
-\footnotesize Hama Dominan yang Dikeluhkan & \footnotesize \textit{[1. Wereng Batang Coklat; 2. Burung Pipit; 3. Penggerek Batang; 4. Tikus Sawah]} \\
+\footnotesize Hama Dominan yang Dikeluhkan & \footnotesize \textit{[1. Wereng Batang Cokelat; 2. Burung Pipit; 3. Penggerek Batang; 4. Tikus Sawah]} \\
 \hline
 \footnotesize Ketersediaan Kader Perawatan & \footnotesize \textit{[Minimal 2 orang anggota kelompok tani ditunjuk sebagai penanggung jawab harian]} \\
 \hline
-\footnotesize Persetujuan Penempatan Alat & \footnotesize \textit{[Surat Pernyataan Kesediaan Kelompok Tani bermeterai ditandatangani saat rembug tani]} \\
+\footnotesize Persetujuan Penempatan Alat & \footnotesize \textit{[Surat Pernyataan Kesediaan Kelompok Tani bermeterai ditandatangani saat rembuk tani]} \\
 \hline
 \end{tabularx}
 

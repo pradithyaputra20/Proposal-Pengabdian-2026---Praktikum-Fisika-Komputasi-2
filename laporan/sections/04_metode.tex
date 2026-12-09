@@ -5,9 +5,9 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
 
 \begin{enumerate}[leftmargin=*,label=\textbf{Tahap \arabic* --},itemsep=0.3cm]
     \item \textbf{Survei Lapangan dan Identifikasi Kebutuhan Mitra}\\
-    Tahap awal berfokus pada pendekatan partisipatif melalui koordinasi rembug tani bersama pengurus dan anggota kelompok tani mitra di lokasi persawahan sasaran. Kegiatan meliputi:
+    Tahap awal berfokus pada pendekatan partisipatif melalui koordinasi rembuk tani bersama pengurus dan anggota kelompok tani mitra di lokasi persawahan sasaran. Kegiatan meliputi:
     \begin{itemize}[noitemsep]
-        \item Menentukan kelompok tani mitra definitif dan memvalidasi batas lahan sawah yang digunakan sebagai tapak instalasi.
+        \item Memverifikasi legalitas kelompok tani mitra serta batas lahan sawah seluas sekitar 160 ru ($\approx 1/4$ hektar) di Desa Sekarputih, Kec. Bagor, Kab. Nganjuk sebagai tapak instalasi.
         \item Mengidentifikasi profil kebutuhan beban listrik pertanian, meliputi penerangan pos jaga gubuk sawah, titik pengisian daya peralatan kerja, dan operasional pompa air irigasi skala kecil.
         \item Mendata jenis hama dominan yang menyerang tanaman padi dan palawija bersama mitra dan petugas penyuluh pertanian lapangan (PPL).
         \item Mengukur paparan radiasi surya harian, potensi bayangan (\textit{shading}), kondisi aksesibilitas jalan usaha tani untuk kendaraan bak terbuka (\textit{pickup}), jarak jangkauan radio nirkabel, serta elevasi tanah untuk menghindari risiko genangan air.
@@ -20,7 +20,7 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
         \item Memverifikasi lembar data teknis (\textit{datasheet}) resmi dari modul fotovoltaik LESSO N-Type 580 Wp, pengatur pengisian MPPT 250 V / 30 A, baterai SMT Power GEL 12 V 120 Ah, inverter 1.000 W, dan pompa air Shimizu PS-135 E.
         \item Menghitung konfigurasi string panel fotovoltaik, memeriksa tegangan rangkaian terbuka pada temperatur minimum desain lokasi ($V_{\mathrm{oc,cold}}$), dan memastikan kesesuaian rentang kerja MPPT.
         \item Mengonfirmasi parameter tegangan pengisian (\textit{bulk, absorption, float}) untuk baterai GEL serta memastikan izin tertulis produsen mengenai konfigurasi seri empat unit.
-        \item Menyusun gambar teknik \textit{Single-Line Diagram} (SLD), menghitung kuat hantar arus (KHA) kabel tembaga (kabel surya 6 mm², kabel MPPT 16 mm², kabel baterai ke inverter 35 mm², dan kabel AC 3 $\times$ 2,5 mm²), serta mengoordinasikan rating sekering DC, MCB, RCCB 30 mA, penangkal surja (SPD), dan pembumian.
+        \item Menyusun gambar teknik \textit{Single-Line Diagram} (SLD), menghitung kuat hantar arus (KHA) kabel tembaga (kabel surya $6\text{ mm}^2$, kabel MPPT $16\text{ mm}^2$, kabel baterai ke inverter $35\text{ mm}^2$, dan kabel AC $3 \times 2,5\text{ mm}^2$), serta mengoordinasikan rating sekering DC, MCB, RCCB 30 mA, penangkal surja (SPD), dan pembumian.
         \item Menghitung neraca energi harian dan menetapkan urutan prioritas pemadaman beban jika cadangan energi baterai menipis.
         \item Memfinalisasi rangkaian sistem pemantauan ESP32 Master, penempatan \textit{battery shunt monitor} pada jalur negatif baterai, layar tampilan TFT terpusat, serta konfigurasi jaringan router Wi-Fi lokal dan dua unit \textit{outdoor access point}.
         \item Menentukan spesifikasi penguat (\textit{driver}) dan transduser ultrasonik modul \textit{Bug Preventer} berdasarkan hasil pengujian laboratorium.
@@ -32,7 +32,7 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
         \item Pengadaan komponen material mengacu pada daftar \textit{Bill of Materials} (BOM) dengan pagu tetap perangkat keras sebesar Rp 35.000.000.
         \item Memfabrikasi struktur rangka penyangga (\textit{mounting frame}) modul surya yang kokoh terhadap beban angin dan tahan korosi, serta merakit struktur tiang untuk dua pole lapangan.
         \item Menata komponen proteksi kelistrikan, konverter DC-DC, terminal busbar, dan pengkabelan di dalam kotak panel luar ruangan berukuran 50 $\times$ 60 $\times$ 30 cm.
-        \item Merakit modul instrumen ESP32 Master, modul antarmuka sensor tegangan/arus/suhu, display TFT, dan perlengkapan jaringan.
+        \item Merakit modul instrumen ESP32 Master, modul antarmuka sensor tegangan/arus/suhu, layar TFT, dan perlengkapan jaringan.
         \item Merakit dua unit node pole bertenaga surya mandiri yang masing-masing dilengkapi panel surya 100 Wp, baterai 12 V 30 Ah, MPPT 10 A, ESP32 Remote, sensor, buzzer alarm lokal, dan modul prototipe \textit{Bug Preventer}.
         \item Menjalankan pengujian fungsional terpadu di laboratorium sebelum seluruh unit dimobilisasi ke lokasi mitra.
     \end{itemize}
@@ -40,9 +40,9 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
     \item \textbf{Instalasi Lapangan di Lahan Persawahan}\\
     Tahap keempat merupakan instalasi fisik di petak persawahan mitra:
     \begin{itemize}[noitemsep]
-        \item Memasang pondasi dan struktur penyangga dua modul surya 580 Wp dengan sudut kemiringan optimal untuk memaksimalkan penangkapan radiasi matahari.
+        \item Memasang fondasi dan struktur penyangga dua modul surya 580 Wp dengan sudut kemiringan optimal untuk memaksimalkan penangkapan radiasi matahari.
         \item Menempatkan bank baterai GEL 48 V pada rak terpisah yang berventilasi baik dan terlindung dari paparan hujan, serta memasang inverter pada dinding penyangga yang kering.
-        \item Memasang kotak panel distribusi luar ruangan (IP65) dan mengoneksikan jalur konduktor DC dari panel surya dan baterai melalui pemutus isolasi.
+        \item Memasang kotak panel distribusi luar ruangan (IP65) dan menghubungkan jalur konduktor DC dari panel surya serta baterai melalui pemutus isolasi.
         \item Memasang pompa air Shimizu PS-135 E pada dudukan tanah yang kokoh beserta jalur pemipaan PVC, saringan, \textit{check valve}, dan sakelar pelampung (\textit{float switch}).
         \item Memasang router Wi-Fi utama dan dua unit \textit{outdoor access point} pada tiang dengan ketinggian yang memadai untuk menjangkau area pole lapangan.
         \item Memasang dua unit pole lapangan pada batas petak perlakuan, lengkap dengan penangkal cuaca luar ruangan.
@@ -53,8 +53,8 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
     Tahap kelima adalah pengujian penerimaan sistem dan transfer keterampilan:
     \begin{itemize}[noitemsep]
         \item Menjalankan checklist \textit{commissioning} bertahap, mencakup inspeksi visual, verifikasi polaritas, pengukuran tegangan string fotovoltaik tanpa beban, regulasi pengisian MPPT, dan pembacaan \textit{battery shunt monitor}.
-        \item Menguji inverter AC tanpa beban dan dengan beban bertahap, dilanjutkan dengan pengujian start motor pompa air Shimizu PS-135 E untuk mengukur arus mula (\textit{inrush current}) dan memastikan tidak terjadi trip beban lebih.
-        \item Menguji transmisi data telemetri nirkabel dari Pole 1 dan Pole 2 ke ESP32 Master serta memverifikasi pembaruan data pada display TFT dan antarmuka web lokal.
+        \item Menguji inverter AC tanpa beban dan dengan beban bertahap, dilanjutkan dengan pengujian penyalaan awal (\textit{start}) motor pompa air Shimizu PS-135 E untuk mengukur arus mula (\textit{inrush current}) dan memastikan tidak terjadi pemutusan (\textit{trip}) akibat beban berlebih.
+        \item Menguji transmisi data telemetri nirkabel dari Pole 1 dan Pole 2 ke ESP32 Master serta memverifikasi pembaruan data pada layar TFT dan aplikasi luring \textit{Power Grid Sawah} (Android dan web lokal).
         \item Menguji fungsi kendali aman (\textit{fail-safe}) modul \textit{Bug Preventer}, mencakup kondisi \textit{timeout} komunikasi dan pemutusan fisik melalui tombol darurat mekanik.
         \item Menyelenggarakan pelatihan operasional bagi anggota kelompok tani mitra mengenai urutan penyalaan (\textit{startup}), pematian (\textit{shutdown}), pemantauan status baterai, pengoperasian pompa, dan prosedur keselamatan kelistrikan.
         \item Menyerahkan buku modul panduan SOP operasi dan pemeliharaan serta buku log pemeliharaan berkala (\textit{maintenance logbook}).
@@ -72,16 +72,16 @@ Pelaksanaan program pengabdian kepada masyarakat ini dirancang secara sistematis
 
 \vspace{0.2cm}
 \noindent\textbf{Partisipasi Mitra Sasaran}\\
-Partisipasi aktif kelompok tani mitra diterapkan sepanjang pelaksanaan program, meliputi: (1) penyediaan izin penggunaan lahan sawah untuk tapak instalasi pembangkit, dudukan pompa, dan dua pole lapangan; (2) kehadiran dalam forum rembug tani untuk menyampaikan kebutuhan operasional harian; (3) gotong royong mendampingi tim saat pemasangan struktur mekanik dan pemipaan pompa di sawah; (4) keterlibatan dalam sesi pengamatan berkala aktivitas hama di petak uji; serta (5) kesediaan mematuhi SOP operasional dan merawat kebersihan modul surya secara berkelanjutan.
+Partisipasi aktif kelompok tani mitra diterapkan sepanjang pelaksanaan program, meliputi: (1) penyediaan izin penggunaan lahan sawah untuk tapak instalasi pembangkit, dudukan pompa, dan dua pole lapangan; (2) kehadiran dalam forum rembuk tani untuk menyampaikan kebutuhan operasional harian; (3) gotong royong mendampingi tim saat pemasangan struktur mekanik dan pemipaan pompa di sawah; (4) keterlibatan dalam sesi pengamatan berkala aktivitas hama di petak uji; serta (5) kesediaan mematuhi SOP operasional dan merawat kebersihan modul surya secara berkelanjutan.
 
 \vspace{0.3cm}
 \noindent\textbf{Indikator Keberhasilan Program}\\
 Ketercapaian program dievaluasi berdasarkan tolok ukur kuantitatif dan kualitatif berikut:
 \begin{enumerate}[leftmargin=*,noitemsep]
-    \item \textbf{Koordinasi dan Komitmen Kemitraan:} Terlaksananya rembug tani bersama kelompok tani mitra dengan kehadiran sekurang-kurangnya 15 anggota dan tercapainya kesepakatan tertulis mengenai tapak instalasi dan petak uji.
+    \item \textbf{Koordinasi dan Komitmen Kemitraan:} Terlaksananya rembuk tani bersama kelompok tani mitra dengan kehadiran sekurang-kurangnya 15 anggota dan tercapainya kesepakatan tertulis mengenai tapak instalasi dan petak uji.
     \item \textbf{Kinerja Pembangkitan Energi:} Sistem fotovoltaik 1.160 Wp dan bank baterai GEL 48 V 120 Ah beroperasi normal, mampu menghasilkan energi harian rata-rata $\ge 3,5$ kWh pada kondisi cuaca cerah, serta menyuplai beban pos dan instrumentasi secara stabil.
-    \item \textbf{Kinerja Beban Pompa Air:} Pompa air Shimizu PS-135 E berhasil diuji start dan beroperasi menyalurkan air irigasi sesuai jadwal yang ditentukan tanpa memicu trip proteksi inverter.
-    \item \textbf{Kinerja Monitoring IoT dan Dua Pole:} Seluruh parameter kelistrikan, arus charge/discharge melalui shunt, dan estimasi SOC baterai terbaca pada display TFT dan dashboard lokal, serta kedua pole lapangan berhasil mengirimkan data telemetri ke pusat.
+    \item \textbf{Kinerja Beban Pompa Air:} Pompa air Shimizu PS-135 E berhasil diuji penyalaan awalnya (\textit{start}) dan beroperasi menyalurkan air irigasi sesuai jadwal yang ditentukan tanpa memicu pemutusan proteksi inverter.
+    \item \textbf{Kinerja Monitoring IoT dan Dua Pole:} Seluruh parameter kelistrikan, arus pengisian dan pengosongan melalui shunt, serta estimasi SOC baterai terbaca pada layar TFT dan aplikasi pemantau lokal, serta kedua pole lapangan berhasil mengirimkan data telemetri ke pusat.
     \item \textbf{Peningkatan Keterampilan Mitra:} Minimal 80\% peserta pelatihan mampu mempraktikkan prosedur penyalaan/pematian sistem serta memahami tindakan keselamatan kelistrikan dasar sesuai modul SOP.
 \end{enumerate}
 
@@ -90,5 +90,5 @@ Ketercapaian program dievaluasi berdasarkan tolok ukur kuantitatif dan kualitati
 Pelaksanaan program dikoordinasikan oleh tim pengusul Departemen Fisika FST Universitas Airlangga dengan pembagian tugas:
 \begin{enumerate}[leftmargin=*,noitemsep]
     \item \textbf{Pradithya Putra Galang Islami (Ketua Tim Pengusul / NIM 182241014):} Bertanggung jawab atas koordinasi keseluruhan kegiatan, komunikasi kemitraan dengan kelompok tani, perancangan sistem tenaga surya fotovoltaik 1.160 Wp, kalkulasi kapasitas bank baterai GEL 48 V, perancangan koordinasi proteksi kelistrikan DC/AC, pengujian integrasi beban pompa air, pengawasan fabrikasi mekanik, penyusunan rancangan anggaran biaya (RAB), serta penyusunan modul SOP operasi dan pemeliharaan.
-    \item \textbf{Hendra Maulana (Anggota Tim Pengusul / NIM 182241043):} Bertanggung jawab atas perancangan subsistem instrumentasi elektronika, pemrograman mikrokontroler ESP32 Master dan Remote, kalibrasi sensor tegangan/arus dan \textit{battery shunt monitor}, perancangan antarmuka display TFT dan jaringan Wi-Fi lokal, integrasi driver modul \textit{Bug Preventer}, pelaksanaan pengamatan hama lapangan pada petak perlakuan dan kontrol, serta dokumentasi dan publikasi kegiatan.
+    \item \textbf{Hendra Maulana (Anggota Tim Pengusul / NIM 182241043):} Bertanggung jawab atas perancangan subsistem instrumentasi elektronika, pemrograman mikrokontroler ESP32 Master dan Remote, kalibrasi sensor tegangan/arus dan \textit{battery shunt monitor}, perancangan layar TFT, jaringan Wi-Fi lokal, serta aplikasi luring \textit{Power Grid Sawah}, integrasi \textit{driver} modul \textit{Bug Preventer}, pelaksanaan pengamatan hama lapangan pada petak perlakuan dan kontrol, serta dokumentasi dan publikasi kegiatan.
 \end{enumerate}

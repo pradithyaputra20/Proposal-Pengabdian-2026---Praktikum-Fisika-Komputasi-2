@@ -22,7 +22,7 @@ Tegangan rangkaian terbuka sel fotovoltaik meningkat secara linear saat temperat
 \begin{equation}
 V_{\mathrm{oc,cold}} = N_s \times V_{\mathrm{oc,STC}} \times \left[ 1 + |\beta_{Voc}| \times (25 - T_{\min}) \right]
 \end{equation}
-di mana $N_s = 2$ adalah jumlah modul seri, dan $\beta_{Voc}$ adalah koefisien temperatur tegangan modul (sekitar $-0,26\%/^\circ\text{C}$ atau $0,0026/^\circ\text{C}$ dalam nilai absolut):
+dengan $N_s = 2$ merupakan jumlah modul seri dan $\beta_{Voc}$ adalah koefisien temperatur tegangan modul (sekitar $-0,26\%/^\circ\text{C}$ atau $0,0026/^\circ\text{C}$ dalam nilai absolut):
 \begin{equation}
 V_{\mathrm{oc,cold}} = 102,86\text{ V} \times \left[ 1 + 0,0026 \times (25 - 15) \right] = 102,86\text{ V} \times 1,026 = 105,53\text{ V}
 \end{equation}
@@ -77,7 +77,7 @@ E_{\mathrm{pump}} = P_{\mathrm{pump}} \times t_{\mathrm{operasional}} = 330\text
 Kebutuhan beban penunjang lainnya di pos jaga mencakup:
 \begin{itemize}[noitemsep]
     \item Lampu penerangan LED pos jaga: $50\text{ W} \times 10\text{ jam} = 500\text{ Wh} = 0,50\text{ kWh}$.
-    \item Sistem monitoring ESP32 Master, display TFT, router Wi-Fi, dan dua AP: $20\text{ W} \times 24\text{ jam} = 480\text{ Wh} = 0,48\text{ kWh}$.
+    \item Sistem pemantauan ESP32 Master, layar TFT, router Wi-Fi, dan dua \textit{access point}: $20\text{ W} \times 24\text{ jam} = 480\text{ Wh} = 0,48\text{ kWh}$.
     \item Pengisian daya gawai komunikasi dan baterai alat semprot: $300\text{ Wh} = 0,30\text{ kWh}$.
 \end{itemize}
 Total kebutuhan energi harian seluruh beban adalah:
@@ -95,7 +95,7 @@ Persentase penurunan tegangan terhadap tegangan kerja nominal 48 V adalah:
 \begin{equation}
 \% \Delta V = \frac{0,0347\text{ V}}{48\text{ V}} \times 100\% \approx 0,07\%
 \end{equation}
-Nilai penurunan tegangan 0,07\% berada jauh di bawah batas standar profesional ($<1\%$), sehingga transfer daya berlangsung efisien tanpa menimbulkan panas berlebih pada kabel.
+Nilai penurunan tegangan 0,07\% berada jauh di bawah batas rancangan standar ($<1\%$), sehingga transfer daya berlangsung efisien tanpa menimbulkan panas berlebih pada kabel.
 
 \subsection*{B.8 Perhitungan Keseimbangan Energi Dua Unit Pole Lapangan}
 Setiap pole lapangan dirancang beroperasi mandiri dengan spesifikasi catu daya:
@@ -104,7 +104,7 @@ Setiap pole lapangan dirancang beroperasi mandiri dengan spesifikasi catu daya:
     \begin{equation}
     E_{\mathrm{PV,pole}} = 0,100\text{ kWp} \times 4,5\text{ jam/hari} \times 0,75 \approx 0,3375\text{ kWh/hari} = 337,5\text{ Wh/hari}
     \end{equation}
-    \item Baterai 12 V 30 Ah dengan energi nominal $360\text{ Wh}$. Pada batas 50\% DoD, energi usable DC adalah:
+    \item Baterai 12 V 30 Ah dengan energi nominal $360\text{ Wh}$. Pada batas 50\% DoD, energi efektif (\textit{usable}) DC adalah:
     \begin{equation}
     E_{\mathrm{usable,pole}} = 360\text{ Wh} \times 0,50 = 180\text{ Wh}
     \end{equation}
