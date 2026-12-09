@@ -38,6 +38,7 @@ laporan/
 └── Images/
     ├── logo-unair.png
     ├── desain_perangkat_3d.jpg
+    ├── Smart Power Grid Device Design Infographic.png
     └── UI_UX_Tree_PowerGridSawah.png
 ```
 

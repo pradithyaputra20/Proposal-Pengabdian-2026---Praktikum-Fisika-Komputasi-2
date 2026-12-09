@@ -24,14 +24,15 @@ Power Grid Sawah v2.5 (dashboard.html | APK DEMO & Siap Pakai | ESP32 LittleFS)
 │
 ├── [1] Header Atas Persisten (.top-header, Kuning UNAIR #FFCB05)
 │   ├── Identitas Aplikasi ("Power Grid Sawah" / "Power Grid Sawah (Demo)")
-│   ├── Lencana Status Keselamatan ("SISTEM AMAN" / "PERINGATAN")
-│   └── Pil Koneksi Wi-Fi Lokal ("Data Contoh" / "Terhubung ke Alat" / "Koneksi Terputus")
+│   ├── Lencana Status Keselamatan ("SISTEM AMAN" / "PERINGATAN" / "MENUNGGU ALAT")
+│   └── Pil Koneksi Wi-Fi Lokal ("Data Contoh" / "Belum Terhubung" / "Terhubung ke Alat" / "Koneksi Terputus")
 │
 ├── [2] Banner Peringatan Global Auto-Alert Fail-Safe (#alarm-banner, lintas tab)
 │   ├── Aktif otomatis untuk 9 kondisi gangguan:
-│   │   baterai <= 35%, cut-off <= 20%, suhu baterai > 45°C, kotak > 55°C, E-Stop,
-│   │   timeout RS485 > 3 dtk, driver tiang > 65°C, overload > 2.000 W,
-│   │   overvoltage PV >= 250 V (+ putus Wi-Fi lokal pada mode Siap Pakai)
+│   │   (1) E-Stop aktif, (2) cut-off baterai <= 20%, (3) baterai menipis < 35%,
+│   │   (4) suhu baterai > 45°C / kotak > 55°C, (5) overload AC > 2.000 W,
+│   │   (6) overvoltage PV >= 250 V, (7) driver tiang > 65°C,
+│   │   (8) timeout RS485 > 3 dtk, (9) putus Wi-Fi lokal pada mode Siap Pakai
 │   └── Alarm Audio Web Audio API (singleton) + Getar + Tombol "Senyapkan"/"Bunyikan"
 │
 └── [3] Navigasi Bawah 3 Tab (.bottom-nav, animasi geser "1 Layar, 1 Fokus")
@@ -68,7 +69,7 @@ Power Grid Sawah v2.5 (dashboard.html | APK DEMO & Siap Pakai | ESP32 LittleFS)
 Engineering Simulator & Commissioning UI (frontend/index.html | Python + SQLite)
 ├── [Shell] Sidebar Kiri Collapsible (.app-sidebar) & Topbar (.app-topbar)
 │   ├── Sidebar Grup "Operasi Real-Time": Ringkasan Grid & SLD | Node 3-Pole (0/3)
-│   ├── Sidebar Grup "Pengujian & Kesiapan": Lab Simulasi | Uji Lapangan | Engineering
+│   ├── Sidebar Grup "Pengujian & Kesiapan": Lab Simulasi | Uji Lapangan | Kesiapan Engineering (0/21)
 │   ├── Indikator Stream Telemetri & Status "Boot Safe-OFF Terverifikasi"
 │   ├── Topbar: Breadcrumb, Palet Perintah (Ctrl+K), Drawer Skenario Cepat,
 │   │   Mode Segmen (LOCKED_OFF / MANUAL / SCHEDULED), Tema Terang/Gelap SCADA, E-STOP
@@ -89,7 +90,7 @@ Engineering Simulator & Commissioning UI (frontend/index.html | Python + SQLite)
 ├── [View 3] Lab Simulasi Fisika & Injeksi Gangguan (#view-simulator)
 │   ├── 5 Preset Skenario Instan (SUNNY_NOON, CLOUDY_DUSK, COLD_MORNING_VOC,
 │   │   PUMP_OVERLOAD > 2 kW, BATTERY_OVERTEMP > 45°C)
-│   ├── 6 Slider Parameter Fisika (Iradiasi, Suhu Sel, Cold Voc, Beban AC, Suhu, SOC)
+│   ├── 6 Slider Parameter Fisika (Iradiasi, Suhu Sel, Cold Voc, Beban AC, Suhu Baterai, SOC)
 │   └── Injeksi Putus Kabel RS485 (> 3 dtk Auto-OFF) & Verifikasi Seri Baterai
 │
 ├── [View 4] Log Uji Efektivitas Lapangan (#view-trials)
@@ -98,8 +99,8 @@ Engineering Simulator & Commissioning UI (frontend/index.html | Python + SQLite)
 │
 ├── [View 5] Kesiapan Engineering, RAB & FMEA (#view-engineering)
 │   ├── 4 Kartu Progres (Proyeksi RAB, Commissioning 11, Open Items 10, RPN FMEA)
-│   └── 4 Sub-Tab Progresif: Tabel RAB Interaktif | Checklist Commissioning |
-│       Checklist Open Items | Matriks Risiko FMEA terurut RPN
+│   └── 4 Sub-Tab Progresif: Tabel RAB Interaktif (12) | Checklist Commissioning (11) |
+│       Checklist Open Items (10) | Matriks Risiko FMEA terurut RPN (7)
 │
 └── [Overlays] 5 Dialog Native (<dialog>) & Live Toast (#toast-region)
     ├── #estop-dialog (Konfirmasi Reset E-Stop ke LOCKED_OFF)

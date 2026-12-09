@@ -37,6 +37,13 @@ for tool in "$JAVAC" "$KEYTOOL" "$AAPT2" "$D8" "$ZIPALIGN" "$APKSIGNER" "$PLATFO
   fi
 done
 
+KEYSTORE="${KEYSTORE_PATH:-$APP_DIR/powergrid-sawah.keystore}"
+KEY_ALIAS="${KEYSTORE_ALIAS:-powergridsawah}"
+KEYSTORE_PASS="${KEYSTORE_PASS:?Set KEYSTORE_PASS environment variable before building signed APKs (e.g. export KEYSTORE_PASS=...)}"
+KEY_PASS="${KEY_PASS:-$KEYSTORE_PASS}"
+KEYSTORE_DNAME="${KEYSTORE_DNAME:-CN=PKM Power Grid Sawah, OU=Fisika FST, O=Universitas Airlangga, L=Surabaya, S=Jawa Timur, C=ID}"
+export KEYSTORE_PASS KEY_PASS
+
 BUILD_OUT="$APP_DIR/build"
 rm -rf "$BUILD_OUT"
 mkdir -p "$BUILD_OUT/classes" "$BUILD_OUT/dex" "$BUILD_OUT/demo/assets" "$BUILD_OUT/prod/assets" "$APP_DIR/assets"
@@ -68,13 +75,6 @@ echo "[2/5] Compiling Java sources once to classes.dex..."
 
 mapfile -t CLASS_FILES < <(find "$BUILD_OUT/classes" -name "*.class")
 "$D8" --min-api 21 --lib "$PLATFORM_JAR" --output "$BUILD_OUT/dex" "${CLASS_FILES[@]}"
-
-KEYSTORE="${KEYSTORE_PATH:-$APP_DIR/powergrid-sawah.keystore}"
-KEY_ALIAS="${KEYSTORE_ALIAS:-powergridsawah}"
-KEYSTORE_PASS="${KEYSTORE_PASS:?Set KEYSTORE_PASS environment variable before building signed APKs (e.g. export KEYSTORE_PASS=...)}"
-KEY_PASS="${KEY_PASS:-$KEYSTORE_PASS}"
-KEYSTORE_DNAME="${KEYSTORE_DNAME:-CN=PKM Power Grid Sawah, OU=Fisika FST, O=Universitas Airlangga, L=Surabaya, S=Jawa Timur, C=ID}"
-export KEYSTORE_PASS KEY_PASS
 
 if [[ ! -f "$KEYSTORE" ]]; then
   echo "Generating signing keystore at $KEYSTORE..."

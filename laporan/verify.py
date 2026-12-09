@@ -1,8 +1,9 @@
+import argparse
 import os
 import re
 import sys
 
-def verify():
+def verify(require_log: bool = False):
     base_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(base_dir)
 
@@ -45,23 +46,49 @@ def verify():
     for v in violations:
         print('  -', v)
 
-    # 4. Check log for overfull / warnings
+    # 4. Check log for overfull boxes, undefined refs/citations, and LaTeX errors
+    log_issues = []
     log_path = os.path.join('Build', 'Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.log')
     if os.path.exists(log_path):
         with open(log_path, 'r', encoding='utf-8', errors='ignore') as f:
             log_text = f.read()
 
-        overfulls = [l for l in log_text.split('\n') if 'Overfull \\hbox' in l]
+        log_lines = log_text.split('\n')
+        overfulls = [l for l in log_lines if 'Overfull \\hbox' in l]
         print('Overfull \\hbox count:', len(overfulls))
         for o in overfulls[:10]:
             print('  -', o)
+        if overfulls:
+            log_issues.extend(overfulls)
+
+        ref_warnings = [
+            l for l in log_lines
+            if any(tok in l for tok in (
+                'Undefined reference',
+                'Undefined citation',
+                'Multiply defined',
+                'There were undefined references',
+                'LaTeX Error:',
+            ))
+        ]
+        print('LaTeX ref/error warnings count:', len(ref_warnings))
+        for w in ref_warnings[:10]:
+            print('  -', w)
+        if ref_warnings:
+            log_issues.extend(ref_warnings)
 
         pages_match = re.search(r'Output written on [^(]+\((\d+)\s+pages', log_text)
         if pages_match:
             print('Total PDF pages:', pages_match.group(1))
+    elif require_log:
+        log_issues.append(f'Required LaTeX log not found at {log_path}')
+        print(f'ERROR: Required LaTeX log not found at {log_path}')
 
-    if violations:
+    if violations or log_issues:
         sys.exit(1)
 
 if __name__ == '__main__':
-    verify()
+    parser = argparse.ArgumentParser(description='Verify proposal LaTeX style and compilation log.')
+    parser.add_argument('--require-log', action='store_true', help='Fail if Build/*.log does not exist.')
+    args = parser.parse_args()
+    verify(require_log=args.require_log)
