@@ -11,54 +11,158 @@ Diagram kelistrikan pada Gambar~\ref{fig:sld_kelistrikan} memperlihatkan jalur a
 \resizebox{\linewidth}{!}{
 \begin{tikzpicture}[
     >=Stealth,
-    scale=0.95,
-    font=\small,
-    boxstyle/.style={rectangle, draw=blue!80!black, fill=blue!5, thick, rounded corners=3pt, text centered, minimum height=1.0cm},
-    protstyle/.style={rectangle, draw=red!80!black, fill=red!8, thick, rounded corners=2pt, text centered, minimum height=0.9cm},
-    powerline/.style={draw=orange!90!black, line width=1.4pt, ->},
-    dataline/.style={draw=teal!80!black, line width=1.1pt, dashed, ->}
+    font=\footnotesize,
+    boxstyle/.style={
+        rectangle,
+        draw=blue!80!black,
+        fill=blue!6,
+        thick,
+        rounded corners=3pt,
+        align=center,
+        inner sep=6pt,
+        minimum height=1.65cm
+    },
+    protstyle/.style={
+        rectangle,
+        draw=red!80!black,
+        fill=red!8,
+        thick,
+        rounded corners=3pt,
+        align=center,
+        inner sep=6pt,
+        minimum height=1.65cm
+    },
+    iotstyle/.style={
+        rectangle,
+        draw=teal!80!black,
+        fill=teal!8,
+        thick,
+        rounded corners=3pt,
+        align=center,
+        inner sep=6pt,
+        minimum height=1.65cm
+    },
+    powerline/.style={draw=orange!90!black, line width=1.5pt, ->},
+    dataline/.style={draw=teal!85!black, line width=1.2pt, dashed, ->},
+    junc/.style={circle, fill=orange!90!black, inner sep=1.6pt}
 ]
 
-    % Row 1: PV to MPPT
-    \node[boxstyle, text width=2.8cm] (pv) at (0,0) {\textbf{Array PV 2S}\\\footnotesize 2$\times$LESSO 580Wp (1.160Wp)\\$V_{\mathrm{mp}}=85,5\text{V}, I_{\mathrm{mp}}=13,6\text{A}$};
-    \node[protstyle, text width=2.4cm] (dc_iso) at (4.2,0) {\textbf{DC Isolator 2P}\\\footnotesize 1000V DC / 25A\\Pemutus Beban Manual};
-    \node[protstyle, text width=2.2cm] (dc_spd) at (4.2,-1.7) {\textbf{DC SPD Tipe 2}\\\footnotesize $U_c \ge 600\text{V DC}$\\Penangkal Surja PV};
-    \node[boxstyle, text width=2.8cm] (mppt) at (8.6,0) {\textbf{MPPT 250V / 30A}\\\footnotesize Profil Baterai GEL 48V\\Efisiensi $\ge 95\%$};
+    % Row 1 (y = 0): PV Generation & DC Input Protection
+    \node[boxstyle, text width=4.2cm] (pv) at (0, 0) {
+        \textbf{Array PV 2S}\\
+        2$\times$LESSO 580~Wp (1.160~Wp)\\
+        $V_{\mathrm{mp}}=85,5\text{ V}\;\vert\;I_{\mathrm{mp}}=13,6\text{ A}$
+    };
+    \node[protstyle, text width=3.9cm] (dc_iso) at (5.8, 0) {
+        \textbf{DC Isolator 2P}\\
+        1.000~V DC / 25~A\\
+        Pemutus Beban Manual
+    };
+    \node[boxstyle, text width=4.2cm] (mppt) at (11.6, 0) {
+        \textbf{MPPT 250~V / 30~A}\\
+        Profil Baterai GEL 48~V\\
+        Efisiensi $\ge 95\%$
+    };
 
-    \draw[powerline] (pv) -- (dc_iso);
-    \draw[draw=orange!90!black, line width=1.2pt] (2.3,0) |- (dc_spd);
-    \draw[powerline] (dc_iso) -- (mppt);
+    % Row 2 (y = -3.1): PV Surge Protection & MPPT Output Fuse
+    \node[protstyle, text width=3.9cm] (dc_spd) at (5.8, -3.1) {
+        \textbf{DC SPD Tipe 2}\\
+        $U_c \ge 600\text{ V DC}$\\
+        Penangkal Surja PV
+    };
+    \node[protstyle, text width=4.2cm] (mppt_fuse) at (11.6, -3.1) {
+        \textbf{DC Fuse / Breaker}\\
+        2-Pole 40~A DC\\
+        Proteksi Keluar MPPT
+    };
 
-    % Row 2: Battery and Inverter
-    \node[protstyle, text width=2.4cm] (mppt_fuse) at (8.6,-2.6) {\textbf{DC Fuse / Breaker}\\\footnotesize 2-Pole 40A DC\\Proteksi Keluar MPPT};
-    \node[boxstyle, text width=3.4cm] (bat) at (8.6,-5.2) {\textbf{Bank Baterai GEL 48V}\\\footnotesize 4$\times$12V 120Ah Seri (5,76 kWh)\\Shunt Monitor Jalur Negatif};
-    \node[protstyle, text width=2.6cm] (bat_fuse) at (4.2,-5.2) {\textbf{Battery Fuse \& Switch}\\\footnotesize Fuse DC 60A / 80A\\Sakelar Putus Baterai};
-    \node[boxstyle, text width=2.8cm] (inverter) at (0,-5.2) {\textbf{Inverter Pure Sine}\\\footnotesize 48V DC $\to$ 220V AC\\1.000 W Kontinu};
+    % Row 3 (y = -6.3): Main 48 V DC Bus & Power Conversion
+    \node[boxstyle, text width=4.2cm] (inverter) at (0, -6.3) {
+        \textbf{Inverter Pure Sine}\\
+        48~V DC $\to$ 220~V AC\\
+        1.000~W Kontinu
+    };
+    \node[protstyle, text width=3.9cm] (bat_fuse) at (5.8, -6.3) {
+        \textbf{Battery Fuse \& Switch}\\
+        Fuse DC 60~A / 80~A\\
+        Sakelar Putus Baterai
+    };
+    \node[boxstyle, text width=4.2cm] (bat) at (11.6, -6.3) {
+        \textbf{Bank Baterai GEL 48~V}\\
+        4$\times$12~V 120~Ah Seri (5,76~kWh)\\
+        Shunt Monitor Jalur Negatif
+    };
+    \node[iotstyle, text width=4.2cm] (dcdc) at (17.6, -6.3) {
+        \textbf{DC-DC Converter}\\
+        48~V $\to$ 12~V / 5~V DC\\
+        Catu Daya Elektronika
+    };
 
-    \draw[powerline] (mppt) -- (mppt_fuse);
-    \draw[powerline] (mppt_fuse) -- (bat);
-    \draw[powerline] (bat) -- (bat_fuse);
-    \draw[powerline] (bat_fuse) -- (inverter);
+    % Row 4 (y = -9.6): AC Distribution, Pump & Central IoT
+    \node[protstyle, text width=4.2cm] (ac_dist) at (0, -9.6) {
+        \textbf{Panel Distribusi AC}\\
+        MCB Utama 10~A + RCCB 30~mA\\
+        AC SPD Tipe 2
+    };
+    \node[boxstyle, text width=3.9cm] (pump) at (5.8, -9.6) {
+        \textbf{Pompa Shimizu PS-135 E}\\
+        Masukan $\approx 330\text{ W}$ (MCB 6~A)\\
+        Relai \& Float Switch
+    };
+    \node[iotstyle, text width=4.2cm] (esp_master) at (17.6, -9.6) {
+        \textbf{ESP32 Master \& TFT}\\
+        Shunt, Tegangan, Arus, Suhu\\
+        Display LCD di Pos Jaga
+    };
 
-    % Row 3: AC Distribution
-    \node[protstyle, text width=2.8cm] (ac_dist) at (0,-8.0) {\textbf{Panel Distribusi AC}\\\footnotesize MCB Utama 10A + RCCB 30mA\\AC SPD Tipe 2};
-    \node[boxstyle, text width=3.2cm] (pump) at (4.4,-7.2) {\textbf{Pompa Shimizu PS-135 E}\\\footnotesize Masukan $\approx 330\text{ W}$ (MCB 6A)\\Relai \& Float Switch};
-    \node[boxstyle, text width=3.2cm] (socket) at (4.4,-8.8) {\textbf{2$\times$ Stopkontak Outdoor}\\\footnotesize IP55/IP66 (MCB 6A)\\Lampu Pos \& Charger};
+    % Row 5 (y = -12.9): Outdoor Sockets & Wireless Field Network
+    \node[boxstyle, text width=3.9cm] (socket) at (5.8, -12.9) {
+        \textbf{2$\times$ Stopkontak Outdoor}\\
+        IP55/IP66 (MCB 6~A)\\
+        Lampu Pos \& Charger
+    };
+    \node[iotstyle, text width=4.2cm] (poles) at (11.6, -12.9) {
+        \textbf{2 Unit Pole Lapangan}\\
+        Pole 1 \& Pole 2 (ESP32 Remote)\\
+        PV 100~Wp, Bat 30~Ah, Alarm\\
+        Prototipe Bug Preventer
+    };
+    \node[iotstyle, text width=4.2cm] (router) at (17.6, -12.9) {
+        \textbf{Router Wi-Fi Utama}\\
+        Jaringan Lokal Tanpa Cloud\\
+        Koneksi 2 Outdoor AP
+    };
 
-    \draw[powerline] (inverter) -- (ac_dist);
-    \draw[powerline] (ac_dist.east) |- (pump.west);
-    \draw[powerline] (ac_dist.east) |- (socket.west);
+    % Power Routing (Solid Orange)
+    \draw[powerline] (pv.east) -- (dc_iso.west);
+    \node[junc] (j_pv) at (3.0, 0) {};
+    \draw[powerline] (j_pv) |- (dc_spd.west);
+    \draw[powerline] (dc_iso.east) -- (mppt.west);
+    \draw[powerline] (mppt.south) -- (mppt_fuse.north);
+    \draw[powerline] (mppt_fuse.south) -- (bat.north);
+    \draw[powerline] (bat.west) -- (bat_fuse.east);
+    \draw[powerline] (bat_fuse.west) -- (inverter.east);
+    \draw[powerline] (bat.east) -- (dcdc.west);
+    \draw[powerline] (dcdc.south) -- (esp_master.north);
+    \draw[powerline] (inverter.south) -- (ac_dist.north);
+    \draw[powerline] (ac_dist.east) -- (pump.west);
+    \node[junc] (j_ac) at (3.0, -9.6) {};
+    \draw[powerline] (j_ac) |- (socket.west);
 
-    % Column 4: Monitoring and Communication
-    \node[boxstyle, text width=2.8cm] (dcdc) at (13.0,-2.6) {\textbf{DC-DC Converter}\\\footnotesize 48V $\to$ 12V / 5V DC\\Catu Daya Elektronika};
-    \node[boxstyle, text width=3.2cm] (esp_master) at (13.0,-5.2) {\textbf{ESP32 Master \& TFT}\\\footnotesize Shunt, Tegangan, Arus, Suhu\\Display LCD di Pos Jaga};
-    \node[boxstyle, text width=3.2cm] (router) at (13.0,-7.6) {\textbf{Router Wi-Fi Utama}\\\footnotesize Jaringan Lokal Tanpa Cloud\\Koneksi 2 Outdoor AP};
-    \node[boxstyle, text width=3.2cm] (poles) at (9.0,-8.8) {\textbf{2 Unit Pole Lapangan}\\\footnotesize Pole 1 \& Pole 2 (ESP32 Remote\\PV 100Wp, Baterai 30Ah, Alarm\\Prototipe Bug Preventer)};
+    % Telemetry & Communication Routing (Dashed Teal)
+    \draw[dataline] (bat.south) |- node[pos=0.73, above, font=\scriptsize, text=teal!80!black]{Telemetri Shunt} (esp_master.west);
+    \draw[dataline] (esp_master.south) -- (router.north);
+    \draw[dataline] (router.west) -- node[above, font=\scriptsize, text=teal!80!black]{Wi-Fi AP} (poles.east);
 
-    \draw[powerline] (bat.east) -| (dcdc.south);
-    \draw[powerline] (dcdc) -- (esp_master);
-    \draw[dataline] (esp_master) -- (router);
-    \draw[dataline] (router.south) |- (poles.east);
+    % Legend Box in Open Top-Right Space
+    \node[rectangle, draw=gray!60, fill=gray!5, rounded corners=3pt, inner sep=7pt, align=left, font=\scriptsize, text width=4.2cm] at (17.6, -1.55) {
+        \textbf{Keterangan Diagram:}\\[4pt]
+        \tikz[baseline=-0.5ex]{\draw[orange!90!black, line width=1.4pt, ->] (0,0) -- (0.65,0);} Jalur Daya DC / AC\\[3pt]
+        \tikz[baseline=-0.5ex]{\draw[teal!85!black, line width=1.1pt, dashed, ->] (0,0) -- (0.65,0);} Jalur Data / Telemetri\\[3pt]
+        \tikz[baseline=-0.5ex]{\draw[blue!80!black, fill=blue!6, thick, rounded corners=1pt] (0,-0.12) rectangle (0.38,0.12);} Pembangkit, Konversi \& Beban\\[3pt]
+        \tikz[baseline=-0.5ex]{\draw[red!80!black, fill=red!8, thick, rounded corners=1pt] (0,-0.12) rectangle (0.38,0.12);} Perangkat Proteksi Listrik\\[3pt]
+        \tikz[baseline=-0.5ex]{\draw[teal!80!black, fill=teal!8, thick, rounded corners=1pt] (0,-0.12) rectangle (0.38,0.12);} Instrumentasi IoT \& Pole
+    };
 
 \end{tikzpicture}
 }
