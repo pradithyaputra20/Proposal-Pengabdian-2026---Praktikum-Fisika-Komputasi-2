@@ -523,8 +523,12 @@ function bootEdition(edition, initialStorage = {{}}, failControl = false) {{
   }}
 
   globalThis.fetch = (url, opts = {{}}) => {{
-    if (failControl && String(url).includes("/api/control")) {{
+    const urlStr = String(url);
+    if (failControl && urlStr.includes("/api/control")) {{
       return Promise.reject(new Error("Simulated network drop"));
+    }}
+    if (!urlStr.startsWith("http://127.0.0.1") && !urlStr.startsWith("http://localhost")) {{
+      return new Promise(() => {{}});
     }}
     return origFetch(url, {{ ...opts, headers: {{ ...(opts.headers || {{}}), Connection: "close" }} }});
   }};
