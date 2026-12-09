@@ -1,0 +1,254 @@
+\section{Lampiran C: Single-Line Diagram dan Arsitektur Sistem}
+\label{app:diagram_sistem}
+
+Lampiran ini memuat gambar teknik diagram satu garis (\textit{Single-Line Diagram} / SLD) kelistrikan lengkap, rancangan visual fisik 3D perangkat, koordinasi proteksi keselamatan, logika kendali \textit{fail-safe} sistem \textit{Bug Preventer}, geometri penempatan dua unit pole lapangan di lahan persawahan, serta arsitektur antarmuka pengguna (\textit{UI/UX Tree}) perangkat lunak aplikasi \textit{Power Grid Sawah}.
+
+\subsection*{C.1 Single-Line Diagram (SLD) Kelistrikan Sistem}
+Diagram kelistrikan pada Gambar~\ref{fig:sld_kelistrikan} memperlihatkan jalur aliran daya mulai dari string fotovoltaik dua modul seri, pemutus isolasi DC, proteksi surja petir (SPD), pengatur pengisian MPPT 30 A, bank empat baterai GEL 48 V 120 Ah dengan \textit{battery shunt monitor} eksternal, inverter \textit{pure sine wave} 1.000 W, hingga panel distribusi AC 220 V (memasok pompa air Shimizu PS-135 E dan dua stopkontak luar ruangan) serta jalur telemetri monitoring nirkabel.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[
+    >=Stealth,
+    scale=0.95,
+    font=\small,
+    boxstyle/.style={rectangle, draw=blue!80!black, fill=blue!5, thick, rounded corners=3pt, text centered, minimum height=1.0cm},
+    protstyle/.style={rectangle, draw=red!80!black, fill=red!8, thick, rounded corners=2pt, text centered, minimum height=0.9cm},
+    powerline/.style={draw=orange!90!black, line width=1.4pt, ->},
+    dataline/.style={draw=teal!80!black, line width=1.1pt, dashed, ->}
+]
+
+    % Row 1: PV to MPPT
+    \node[boxstyle, text width=2.8cm] (pv) at (0,0) {\textbf{Array PV 2S}\\\footnotesize 2$\times$LESSO 580Wp (1.160Wp)\\$V_{\mathrm{mp}}=85,5\text{V}, I_{\mathrm{mp}}=13,6\text{A}$};
+    \node[protstyle, text width=2.4cm] (dc_iso) at (4.2,0) {\textbf{DC Isolator 2P}\\\footnotesize 1000V DC / 25A\\Pemutus Beban Manual};
+    \node[protstyle, text width=2.2cm] (dc_spd) at (4.2,-1.7) {\textbf{DC SPD Tipe 2}\\\footnotesize $U_c \ge 600\text{V DC}$\\Penangkal Surja PV};
+    \node[boxstyle, text width=2.8cm] (mppt) at (8.6,0) {\textbf{MPPT 250V / 30A}\\\footnotesize Profil Baterai GEL 48V\\Efisiensi $\ge 95\%$};
+
+    \draw[powerline] (pv) -- (dc_iso);
+    \draw[draw=orange!90!black, line width=1.2pt] (2.3,0) |- (dc_spd);
+    \draw[powerline] (dc_iso) -- (mppt);
+
+    % Row 2: Battery and Inverter
+    \node[protstyle, text width=2.4cm] (mppt_fuse) at (8.6,-2.6) {\textbf{DC Fuse / Breaker}\\\footnotesize 2-Pole 40A DC\\Proteksi Keluar MPPT};
+    \node[boxstyle, text width=3.4cm] (bat) at (8.6,-5.2) {\textbf{Bank Baterai GEL 48V}\\\footnotesize 4$\times$12V 120Ah Seri (5,76 kWh)\\Shunt Monitor Jalur Negatif};
+    \node[protstyle, text width=2.6cm] (bat_fuse) at (4.2,-5.2) {\textbf{Battery Fuse \& Switch}\\\footnotesize Fuse DC 60A / 80A\\Sakelar Putus Baterai};
+    \node[boxstyle, text width=2.8cm] (inverter) at (0,-5.2) {\textbf{Inverter Pure Sine}\\\footnotesize 48V DC $\to$ 220V AC\\1.000 W Kontinu};
+
+    \draw[powerline] (mppt) -- (mppt_fuse);
+    \draw[powerline] (mppt_fuse) -- (bat);
+    \draw[powerline] (bat) -- (bat_fuse);
+    \draw[powerline] (bat_fuse) -- (inverter);
+
+    % Row 3: AC Distribution
+    \node[protstyle, text width=2.8cm] (ac_dist) at (0,-8.0) {\textbf{Panel Distribusi AC}\\\footnotesize MCB Utama 10A + RCCB 30mA\\AC SPD Tipe 2};
+    \node[boxstyle, text width=3.2cm] (pump) at (4.4,-7.2) {\textbf{Pompa Shimizu PS-135 E}\\\footnotesize Masukan $\approx 330\text{ W}$ (MCB 6A)\\Relai \& Float Switch};
+    \node[boxstyle, text width=3.2cm] (socket) at (4.4,-8.8) {\textbf{2$\times$ Stopkontak Outdoor}\\\footnotesize IP55/IP66 (MCB 6A)\\Lampu Pos \& Charger};
+
+    \draw[powerline] (inverter) -- (ac_dist);
+    \draw[powerline] (ac_dist.east) |- (pump.west);
+    \draw[powerline] (ac_dist.east) |- (socket.west);
+
+    % Column 4: Monitoring and Communication
+    \node[boxstyle, text width=2.8cm] (dcdc) at (13.0,-2.6) {\textbf{DC-DC Converter}\\\footnotesize 48V $\to$ 12V / 5V DC\\Catu Daya Elektronika};
+    \node[boxstyle, text width=3.2cm] (esp_master) at (13.0,-5.2) {\textbf{ESP32 Master \& TFT}\\\footnotesize Shunt, Tegangan, Arus, Suhu\\Display LCD di Pos Jaga};
+    \node[boxstyle, text width=3.2cm] (router) at (13.0,-7.6) {\textbf{Router Wi-Fi Utama}\\\footnotesize Jaringan Lokal Tanpa Cloud\\Koneksi 2 Outdoor AP};
+    \node[boxstyle, text width=3.2cm] (poles) at (9.0,-8.8) {\textbf{2 Unit Pole Lapangan}\\\footnotesize Pole 1 \& Pole 2 (ESP32 Remote\\PV 100Wp, Baterai 30Ah, Alarm\\Prototipe Bug Preventer)};
+
+    \draw[powerline] (bat.east) -| (dcdc.south);
+    \draw[powerline] (dcdc) -- (esp_master);
+    \draw[dataline] (esp_master) -- (router);
+    \draw[dataline] (router.south) |- (poles.east);
+
+\end{tikzpicture}
+}
+\caption{Single-Line Diagram (SLD) Kelistrikan, Beban Pompa, dan Instrumentasi Sistem}
+\label{fig:sld_kelistrikan}
+\end{figure}
+
+\subsection*{C.2 Desain Visual dan Tata Letak Fisik Perangkat Keras}
+Rancangan fisik dan visualisasi 3D perangkat sistem \textit{Smart Integrated Power Grid dan Bug Preventer} disajikan pada Gambar~\ref{fig:desain_fisik_3d}. Gambar ini merinci tiga unit subsistem utama:
+\begin{enumerate}[label=(\Alph*),noitemsep]
+    \item \textbf{Power Generator Utama (Pembangkit \& Kontrol Pusat):} Konstruksi stasiun energi dengan atap pelindung, instalasi array panel surya dengan dimensi bentang $\approx 3,6\text{ m}$ dan tinggi $\approx 2,0\text{ m}$ pada sudut kemiringan $10^\circ$--$15^\circ$, rak terbuka berventilasi untuk empat unit baterai GEL 48 V 120 Ah dan inverter 1.000 W berjarak bebas dari kotak panel, pompa air permukaan Shimizu PS-135 E, serta dua titik stopkontak luar ruangan bertutup IP55/IP66.
+    \item \textbf{Unit Tiang Pole Lapangan (2 Unit Monitoring Wireless):} Konstruksi tiang galvanis dengan tinggi $\approx 3,0\text{ m}$ berpondasi beton tapak $0,3 \times 0,3\text{ m}$, dilengkapi panel surya mandiri 100 Wp ($1,0 \times 0,7\text{ m}$), kotak panel luar ruangan IP65 berisi pengatur MPPT 10 A, modul ESP32 Remote, dan baterai mandiri 12 V 30 Ah, serta terintegrasi dengan sensor ultrasonik kedap air, lampu indikator/alarm buzzer, dan antena pemancar Wi-Fi menuju stasiun pusat.
+    \item \textbf{Tata Letak Internal Kotak Panel Kontrol ($50 \times 60 \times 30\text{ cm}$):} Penataan modul proteksi pada rel DIN standar mencakup pemutus isolator DC 2P, penangkal surja DC SPD Tipe 2, sekering proteksi MPPT dan baterai, busbar DC tembaga, unit MPPT 30 A, MCB AC utama 2P 16 A, pengaman arus sisa RCCB 30 mA, MCB cabang pompa dan stopkontak, terminal blok pengkabelan, serta unit mikrokontroler ESP32 Master dan layar pemantau digital.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{Images/desain_perangkat_3d.jpg}
+\caption{Desain Visual Rekayasa Perangkat Keras: (A) Pembangkit dan Kontrol Pusat, (B) Tiang Pole Lapangan, dan (C) Tata Letak Internal Kotak Panel Kontrol}
+\label{fig:desain_fisik_3d}
+\end{figure}
+
+\subsection*{C.3 Logika Kendali Fail-Safe Sistem Bug Preventer dan Proteksi Perangkat Keras}
+Untuk menjamin keselamatan instalasi dan mencegah kerusakan akibat malafungsi perangkat lunak mikrokontroler, diterapkan filosofi kendali \textit{fail-safe} sebagai berikut:
+\begin{enumerate}[noitemsep]
+    \item \textbf{Status Awal Aman (Default OFF):} Saat mikrokontroler ESP32 Master atau ESP32 Remote melakukan penyalaan awal (\textit{booting}) maupun pemulihan (\textit{reboot}), seluruh pin keluaran penggerak aktuator dan driver ultrasonik terkunci pada kondisi mati (OFF) melalui resistor \textit{pull-down} perangkat keras.
+    \item \textbf{Pemisahan Fungsi Buzzer dan Transduser:} Buzzer 12 V difungsikan murni sebagai penghasil nada peringatan/alarm lokal saat terjadi anomali sistem (seperti baterai lemah atau temperatur berlebih). Transduser piezoelektrik frekuensi tinggi merupakan komponen terpisah yang digerakkan oleh driver pengusir hama (\textit{Bug Preventer}).
+    \item \textbf{Batas Kondisi Operasional Multi-Parameter:} Pengaktifan sinyal ultrasonik hanya diizinkan apabila memenuhi seluruh ambang batas aman: tegangan baterai berada dalam rentang normal ($>11,8\text{ V}$ pada pole), temperatur driver tidak melebihi batas desain ($<50^\circ\text{C}$), dan jadwal siklus kerja (\textit{duty cycle}) aktif.
+    \item \textbf{Batas Waktu Komunikasi (Timeout Safe-State):} Pengiriman data telemetri nirkabel antara pole dan router pusat menerapkan batas waktu (\textit{timeout} 5 detik). Jika koneksi radio terputus, ESP32 Remote di tiang lapangan otomatis mematikan modul aktuator secara mandiri untuk menghemat cadangan energi baterai.
+    \item \textbf{Hardware Watchdog Timer:} Setiap modul ESP32 diawasi oleh pengawas perangkat keras (\textit{hardware watchdog timer}) independen yang melakukan penyalaan ulang otomatis jika firmware mengalami kondisi macet (\textit{hang}).
+    \item \textbf{Pemisahan Pemutus Darurat Fisik:} Tombol darurat mekanik (\textit{Emergency Stop}) memutus relai daya secara langsung melalui pemutusan sirkuit koil tanpa melalui pemrosesan logika perangkat lunak mikrokontroler.
+\end{enumerate}
+
+\subsection*{C.4 Geometri Penempatan Dua Pole Bug Preventer di Persawahan}
+Penempatan dua tiang pemantau lapangan (Pole 1 dan Pole 2) diatur secara terukur di lahan persawahan mitra. Kedua tiang ditempatkan pada petak perlakuan uji seluas $\sim 900\text{ m}^2$ ($30\text{ m} \times 30\text{ m}$) dengan jarak antartiang sekitar 15--20 meter agar pancaran gelombang ultrasonik saling melingkupi kanopi tanaman padi. Sebagai pembanding ilmiah, disiapkan petak kontrol tanpa radiasi ultrasonik dengan jarak penyangga akustik (\textit{buffer zone}) minimal 20 meter, sebagaimana digambarkan pada Gambar~\ref{fig:geometri_pole}.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\linewidth}{!}{
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    pole/.style={circle, draw=blue!90!black, fill=blue!20, thick, inner sep=2pt, minimum size=0.9cm},
+    beam/.style={draw=blue!50, fill=blue!10, fill opacity=0.35, thick, dashed}
+]
+
+    % Treatment Plot Box
+    \draw[draw=green!60!black, fill=green!5, thick] (0,0) rectangle (7,6);
+    \node at (3.5,3.4) [font=\bfseries, text=green!40!black] {\large PETAK PERLAKUAN UJI (30 m $\times$ 30 m)};
+    \node at (3.5,2.7) [font=\footnotesize, text=gray!80!black] {Area Paparan Radiasi Ultrasonik 2 Pole};
+
+    % Control Plot Box
+    \draw[draw=orange!70!black, fill=orange!5, thick, dashed] (9.5,0) rectangle (14.5,6);
+    \node at (12.0,3.4) [font=\bfseries, text=orange!60!black, align=center] {PETAK KONTROL\\PEMBANDING};
+    \node at (12.0,2.6) [font=\footnotesize, text=gray!80!black, align=center] {Tanpa Gelombang Ultrasonik\\(Jarak Penyangga Akustik $\ge$ 20 m)};
+
+    % 2 Poles in Symmetrical Layout
+    \node[pole] (p1) at (2.2, 3.0) {\textbf{Pole 1}};
+    \node[pole] (p2) at (4.8, 3.0) {\textbf{Pole 2}};
+
+    % Ultrasonic Beams
+    \draw[beam] (p1) -- (0.8,4.8) arc (125:235:2.2) -- cycle;
+    \draw[beam] (p1) -- (3.2,1.2) arc (-55:55:2.2) -- cycle;
+    \draw[beam] (p2) -- (3.8,4.8) arc (125:235:2.2) -- cycle;
+    \draw[beam] (p2) -- (6.2,1.2) arc (-55:55:2.2) -- cycle;
+
+    % Central Station / Solar Power House
+    \node[rectangle, draw=black, fill=gray!20, thick, rounded corners=2pt] at (-2.2,3) [align=center] {\textbf{Pos Jaga /}\\Panel PV, Baterai,\\Inverter \& Pompa};
+    \draw[draw=teal!80!black, line width=1.1pt, dashed] (-0.8,3) -- (p1);
+    \draw[draw=teal!80!black, line width=1.1pt, dashed] (p1) -- (p2);
+
+\end{tikzpicture}
+}
+\caption{Skema Geometri Penempatan Dua Tiang (\textit{Pole}) Lapangan pada Petak Sawah}
+\label{fig:geometri_pole}
+\end{figure}
+
+\vspace{0.1cm}
+\noindent\textit{\footnotesize Catatan Metodologi: Konfigurasi dua pole ini difokuskan untuk mengukur efektivitas sebaran intensitas suara (SPL dalam dB) dan memverifikasi penurunan aktivitas hama sasaran secara objektif dibandingkan petak kontrol tanpa perlakuan suara.}
+
+\clearpage
+\subsection*{C.5 Arsitektur Antarmuka Pengguna (UI/UX Tree) Perangkat Lunak Aplikasi}
+Untuk mendukung operasional lapangan oleh petani sekaligus kebutuhan pengujian laboratorium dan \textit{commissioning} oleh tim rekayasa, dikembangkan dua lapisan perangkat lunak yang beroperasi penuh secara lokal (\textit{100\% offline}, tanpa ketergantungan \textit{cloud}):
+\begin{enumerate}[leftmargin=*,noitemsep]
+    \item \textbf{Farmer App v2.5 (\textit{Power Grid Sawah} -- \texttt{dashboard.html}):} Antarmuka ramah pengguna awam berpola \textit{"1 Layar, 1 Fokus"} dalam dua edisi APK Android, yaitu \texttt{\small PowerGridSawah-\allowbreak DEMO-\allowbreak v2.5.apk} (simulasi pelatihan) dan \texttt{\small PowerGridSawah-\allowbreak SiapPakai-\allowbreak v2.5.apk} (koneksi langsung ke Wi-Fi lokal \texttt{PowerGrid-Sawah} di IP \texttt{192.168.4.1}), serta disajikan secara identik dari ESP32 Master LittleFS.
+    \item \textbf{Engineering Simulator \& Commissioning UI (\texttt{frontend/index.html}):} Antarmuka web lokal berbasis Python dan SQLite untuk simulasi fisika energi surya, injeksi gangguan, pencatatan uji efektivitas hama (petak perlakuan vs kontrol), pemantauan RAB, checklist \textit{commissioning}, \textit{open items}, dan matriks risiko FMEA.
+\end{enumerate}
+
+Visualisasi skematis pohon antarmuka (\textit{UI/UX Tree}) aplikasi lapangan \textit{Power Grid Sawah} disajikan pada Gambar~\ref{fig:ui_ux_tree}, diikuti rincian hierarki lengkap kedua aplikasi pada bagian C.5.1 dan C.5.2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,keepaspectratio]{Images/UI_UX_Tree_PowerGridSawah.png}
+\caption{Arsitektur Antarmuka Pengguna (\textit{UI/UX Tree}) Aplikasi Offline \textit{Power Grid Sawah} v2.5 (Android \& Web Lokal ESP32)}
+\label{fig:ui_ux_tree}
+\end{figure}
+
+\clearpage
+\subsubsection*{C.5.1 UI/UX Tree -- Farmer App v2.5 (\texttt{dashboard.html})}
+\begin{Verbatim}[frame=single,framesep=5pt,fontsize=\scriptsize,rulecolor=\color{blue!45!black}]
+Power Grid Sawah v2.5 (dashboard.html | APK DEMO & Siap Pakai | ESP32 LittleFS)
+|-- [0] Opening Splash Screen (#splash-screen, role="dialog")
+|   |-- Animasi Logo Power Grid Sawah (Tema Biru #14497F & Kuning UNAIR #FFCB05)
+|   |-- Label Edisi Dinamis (Mode Demo vs Siap Pakai) & Catatan Ringkas
+|   `-- Tombol Lewati (#splash-skip-btn: "Masuk Aplikasi") -> Zoom ke #app-stage
+|
+|-- [1] Header Atas Persisten (.top-header, Kuning UNAIR #FFCB05)
+|   |-- Identitas Aplikasi ("Power Grid Sawah" / "Power Grid Sawah (Demo)")
+|   |-- Lencana Status Keselamatan ("SISTEM AMAN" / "PERINGATAN")
+|   `-- Pil Koneksi Wi-Fi Lokal ("Data Contoh" / "Terhubung" / "Terputus")
+|
+|-- [2] Banner Peringatan Global Auto-Alert Fail-Safe (#alarm-banner, lintas tab)
+|   |-- Aktif otomatis untuk 9 kondisi gangguan: baterai <=35%, cut-off <=20%,
+|   |   suhu baterai >45 C, kotak >55 C, E-Stop, timeout RS485 >3 dtk, driver
+|   |   tiang >65 C, overload >2000 W, overvoltage PV >=250 V (+ putus Wi-Fi)
+|   `-- Alarm Audio WebAudio (singleton) + Getar + Tombol "Senyapkan"/"Bunyikan"
+|
+`-- [3] Navigasi Bawah 3 Tab (.bottom-nav, animasi geser "1 Layar, 1 Fokus")
+    |-- TAB 1: LISTRIK SAWAH (#panel-power)
+    |   |-- Banner Tunggu Wi-Fi (#prod-wait-banner, khusus Siap Pakai + panduan)
+    |   |-- Kartu Baterai Utama: SOC besar, indikator 10 segmen, batas aman 20%,
+    |   |   dan pil saran tindakan bahasa awam
+    |   `-- Kartu Aliran Listrik Pos Sawah: Diagram 2D (Panel Surya -> Baterai
+    |       -> Listrik Pos & Pompa Air) + Sakelar ON/OFF berproteksi otomatis
+    |
+    |-- TAB 2: PENGUSIR HAMA (#panel-pest)
+    |   |-- Strip Mode Pengaman & Darurat: Terkunci | Manual | Otomatis (jadwal)
+    |   |   + Tombol "Matikan Darurat" (E-Stop) & "Pulihkan Darurat" (tetap OFF)
+    |   |-- Denah 3 Tiang Segitiga (s = 10 m, A = 43,3 m2, animasi gelombang)
+    |   `-- 3 Kartu Sakelar Fisik Mandiri (Tiang 1 Barat, Tiang 2 Timur, Tiang 3
+    |       Utara): status koneksi, proteksi panas driver, dan sakelar ON/OFF
+    |
+    `-- TAB 3: PENGATURAN (#panel-tech)
+        |-- Kartu Panduan "Tentang Power Grid Sawah" (Siap Pakai: 3 langkah Wi-Fi)
+        |-- Kartu Sambungan & Jadwal Hama: toggle Contoh/Alat Asli (Demo), IP alat
+        |   (192.168.4.1), interval polling (1/2/5 dtk), jadwal mulai-selesai
+        |   (17:00-06:00), nada (20-45 kHz), kekuatan (10-80%), Simpan & Cek
+        |-- Kartu "Uji Coba Kondisi Sawah" (Demo: 6 skenario simulasi gangguan)
+        `-- Panel Lipat (<details>, anti-clutter): 8 data sensor teknis (PV V/Voc,
+            Arus Shunt, Tegangan/kWh Baterai, Suhu Baterai, Udara/Kotak, Tanah,
+            AC 220V & Susut Kabel DC, serta Ringkasan Koneksi 3 Tiang)
+\end{Verbatim}
+
+\clearpage
+\subsubsection*{C.5.2 UI/UX Tree -- Engineering Simulator UI (\texttt{frontend/index.html})}
+\begin{Verbatim}[frame=single,framesep=5pt,fontsize=\scriptsize,rulecolor=\color{teal!55!black}]
+Engineering Simulator & Commissioning UI (frontend/index.html | Python + SQLite)
+|-- [Shell] Sidebar Kiri Collapsible (.app-sidebar) & Topbar (.app-topbar)
+|   |-- Sidebar Grup "Operasi Real-Time": Ringkasan Grid & SLD | Node 3-Pole (0/3)
+|   |-- Sidebar Grup "Pengujian & Kesiapan": Lab Simulasi | Uji Lapangan | RAB
+|   |-- Indikator Stream Telemetri & Status "Boot Safe-OFF Terverifikasi"
+|   |-- Topbar: Breadcrumb, Palet Perintah (Ctrl+K), Drawer Skenario Cepat,
+|   |   Mode Segmen (LOCKED_OFF/MANUAL/SCHEDULED), Tema Terang/Gelap, E-STOP
+|   `-- Banner Kontekstual: "EMERGENCY STOP TERKUNCI" & "INTERLOCK PROTEKSI AKTIF"
+|
+|-- [View 1] Ringkasan Grid & SLD (#view-grid)
+|   |-- 4 Kartu KPI Bento: Array PV (+ sparkline & margin 250V), Bank Baterai
+|   |   (SOC & batas 20%), Inverter AC (utilisasi, IDC, dV, runtime), Lingkungan
+|   |-- Single-Line Diagram Interaktif 7 Node + Node Inspector Progresif
+|   |-- Grafik Tren Daya & SOC Real-Time (filter Semua/Daya/SOC + keyboard scrub)
+|   |-- Pita Neraca Daya DC (Surplus/Defisit, Total Beban, Status Interlock)
+|   `-- Tabel Log Interlock/Alarm SQLite (filter ALL/CRITICAL/WARNING/INFO)
+|
+|-- [View 2] Node Ultrasonik 3-Pole (#view-ultrasonic)
+|   |-- Banner Status Eksperimental & Geometri Segitiga Interaktif (s = 3-35 m)
+|   |-- Panel Lipat Jadwal Otomatis (Jam Mulai, Selesai, Simulasi 0-23)
+|   `-- Kartu Kontrol Node RS485/Modbus RTU (toggle, tuning frekuensi & duty)
+|
+|-- [View 3] Lab Simulasi Fisika & Injeksi Gangguan (#view-simulator)
+|   |-- 5 Preset Instan: SUNNY_NOON, CLOUDY_DUSK, COLD_MORNING_VOC,
+|   |   PUMP_OVERLOAD (>2 kW), BATTERY_OVERTEMP (>45 C)
+|   |-- 6 Slider Fisika (Iradiasi, Suhu Sel, Suhu Cold Voc, Beban AC, Suhu, SOC)
+|   `-- Injeksi Putus Kabel RS485 (>3 dtk Auto-OFF) & Verifikasi Seri Baterai
+|
+|-- [View 4] Log Uji Efektivitas Lapangan (#view-trials)
+|   |-- 3 Kartu Ringkasan (Total Uji, Rata-Rata Delta vs Kontrol, Spesies Akhir)
+|   `-- Tabel Perbandingan Perlakuan vs Kontrol (SQLite) + "+ Catat Uji Lapangan"
+|
+|-- [View 5] Kesiapan Engineering, RAB & FMEA (#view-engineering)
+|   |-- 4 Kartu Progres (Proyeksi RAB, Commissioning, Open Items, RPN FMEA)
+|   `-- 4 Sub-Tab: Tabel RAB Interaktif | Checklist Commissioning (11) |
+|       Checklist Open Items (10) | Matriks Risiko FMEA terurut RPN (7)
+|
+`-- [Overlays] 5 Dialog Native (<dialog>) & Live Toast (#toast-region)
+    |-- #estop-dialog (Konfirmasi Reset E-Stop ke LOCKED_OFF)
+    |-- #trial-dialog (Formulir Input Uji Efektivitas Lapangan)
+    |-- #sim-drawer (Drawer Skenario & Injeksi Gangguan Cepat)
+    |-- #cmd-dialog (Palet Perintah Cepat Ctrl+K, WAI-ARIA combobox)
+    `-- #mobile-nav-dialog (Drawer Navigasi Mobile <768 px)
+\end{Verbatim}
+
+\vspace{0.15cm}
+\noindent\textit{\footnotesize Catatan Integrasi Perangkat Lunak: Prototipe perangkat lunak di atas dibangun mengacu pada kapasitas maksimum \textit{Technical Sheet Rev. 0} (hingga 3 node pole dan batas proteksi 2.000 W / 250 V) sehingga dapat langsung dikonfigurasi untuk implementasi 2 unit pole pada demonstrator PKM 2026 di Desa Sekarputih, Kec. Bagor, Kab. Nganjuk tanpa perubahan arsitektur antarmuka maupun logika \textit{fail-safe}.}

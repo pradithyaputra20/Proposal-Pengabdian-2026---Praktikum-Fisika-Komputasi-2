@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Grid Sawah &amp; Pengusir Hama</title>
+<style>
+/* ==========================================================================
+Smart Integrated Power Grid & Bug Preventer — Dual Edition (DEMO / PROD)
+OVERRIDE: external display font -> geometric system display + sans stack [ESP32 LittleFS offline zero-CDN constraint]
+UNAIR palette (#14497F Blue, #FFCB05 Gold, #F4F6F9 Light Canvas), #FFFFFF 12px cards, 0 CDNs.
+========================================================================== */
+:root {
+--font-display: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+--fs-xs: 12px;
+--fs-sm: 14px;
+--fs-md: 16px;
+--fs-lg: 20px;
+--fs-xl: 25px;
+--fs-2xl: 31px;
+--radius-sm: 4px;
+--radius-md: 8px;
+--radius-lg: 12px;
+--radius-full: 9999px;
+--bg-canvas: #F4F6F9;
+--bg-card: #FFFFFF;
+--bg-inset: #E8EEF5;
+--bg-field: #EBF2FA;
+--border-card: #D4DCE6;
+--border-strong: #B6C3D4;
+--text-primary: #102033;
+--text-muted: #475569;
+--brand-blue: #14497F;
+--brand-blue-dark: #0F3760;
+--brand-blue-bg: #EBF2FA;
+--brand-blue-border: #BDD3EC;
+--unair-gold: #FFCB05;
+--solar-graphic: #B47D00;
+--safe-graphic: #057A55;
+--alarm-graphic: #D42024;
+--solar-text: #734F00;
+--solar-bg: #FFF9DF;
+--solar-solid: #8F6100;
+--safe-text: #04543B;
+--safe-bg: #ECFDF5;
+--safe-solid: #046C4E;
+--alarm-text: #991619;
+--alarm-bg: #FEECEE;
+--alarm-solid: #C81E22;
+--neutral-text: #334155;
+--neutral-bg: #EEF2F6;
+--dur-hover: 150ms;
+--dur-enter: 200ms;
+--ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+font-family: var(--font-sans);
+font-size: var(--fs-md);
+font-weight: 400;
+line-height: 1.45;
+color: var(--text-primary);
+background-color: var(--bg-canvas);
+-webkit-font-smoothing: antialiased;
+}
+.tabular {
+font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+outline: 2px solid var(--text-primary);
+outline-offset: 2px;
+}
+button {
+font-family: inherit;
+cursor: pointer;
+}
+input, select {
+font-family: inherit;
+}
+/* Compact Header */
+.top-header {
+background-color: var(--unair-gold);
+border-top: 3px solid var(--brand-blue);
+border-bottom: 1px solid #D4A700;
+}
+.header-inner {
+max-width: 780px;
+margin: 0 auto;
+padding: 10px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.brand-row {
+display: flex;
+align-items: center;
+gap: 8px;
+min-width: 0;
+}
+.brand-icon {
+width: 32px;
+height: 32px;
+border-radius: var(--radius-md);
+background-color: var(--brand-blue);
+border: 1px solid var(--brand-blue);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--unair-gold);
+flex-shrink: 0;
+}
+.brand-title {
+font-family: var(--font-display);
+font-size: var(--fs-md);
+font-weight: 600;
+color: var(--text-primary);
+line-height: 1.2;
+}
+.header-pills {
+display: flex;
+align-items: center;
+gap: 6px;
+flex-shrink: 0;
+}
+.status-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 10px;
+border-radius: var(--radius-full);
+font-size: var(--fs-xs);
+font-weight: 600;
+border: 1px solid transparent;
+}
+.status-badge.is-safe {
+background-color: var(--safe-bg);
+color: var(--safe-text);
+border-color: #A7F3D0;
+}
+.status-badge.is-alarm {
+background-color: var(--alarm-bg);
+color: var(--alarm-text);
+border-color: #FECACA;
+}
+.status-badge.is-wait {
+background-color: var(--bg-card);
+color: var(--brand-blue-dark);
+border-color: var(--brand-blue-border);
+}
+.beacon-dot {
+width: 8px;
+height: 8px;
+border-radius: var(--radius-full);
+background-color: var(--alarm-solid);
+display: none;
+}
+.status-badge.is-alarm .beacon-dot {
+display: inline-block;
+}
+.conn-pill {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+padding: 5px 9px;
+border-radius: var(--radius-full);
+background-color: var(--bg-card);
+border: 1px solid var(--brand-blue-border);
+color: var(--brand-blue-dark);
+font-size: var(--fs-xs);
+font-weight: 500;
+}
+.conn-dot {
+width: 7px;
+height: 7px;
+border-radius: var(--radius-full);
+background-color: var(--solar-graphic);
+}
+.conn-pill.is-live {
+background-color: var(--safe-bg);
+border-color: #A7F3D0;
+color: var(--safe-text);
+}
+.conn-pill.is-live .conn-dot {
+background-color: var(--safe-graphic);
+}
+.conn-pill.is-error {
+background-color: var(--alarm-bg);
+border-color: #FECACA;
+color: var(--alarm-text);
+}
+.conn-pill.is-error .conn-dot {
+background-color: var(--alarm-graphic);
+}
+/* Main Workspace */
+.page-main {
+max-width: 780px;
+margin: 0 auto;
+padding: 14px 14px 20px;
+}
+.tab-panel[hidden] {
+display: none;
+}
+.tab-stack {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.tactile-card {
+background-color: var(--bg-card);
+border: 1px solid var(--border-card);
+border-radius: var(--radius-lg);
+padding: 16px;
+}
+.tactile-card[hidden] {
+display: none;
+}
+.wait-banner {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 12px 14px;
+border-radius: var(--radius-lg);
+background-color: var(--solar-bg);
+border: 1px solid #FDE68A;
+color: var(--solar-text);
+font-size: var(--fs-sm);
+font-weight: 600;
+}
+.wait-banner[hidden] {
+display: none;
+}
+.alarm-banner {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 12px 14px;
+margin-bottom: 12px;
+border-radius: var(--radius-lg);
+background-color: var(--alarm-bg);
+border: 1px solid #FECACA;
+color: var(--alarm-text);
+}
+.alarm-banner[hidden] {
+display: none;
+}
+.alarm-banner-body {
+display: flex;
+align-items: flex-start;
+gap: 8px;
+flex: 1 1 220px;
+}
+.alarm-banner-title {
+font-size: var(--fs-sm);
+font-weight: 600;
+color: var(--alarm-text);
+}
+.alarm-banner-detail {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--alarm-text);
+margin-top: 2px;
+}
+.btn-alarm-mute {
+padding: 6px 12px;
+border-radius: var(--radius-md);
+border: 1px solid var(--alarm-solid);
+background-color: var(--bg-card);
+color: var(--alarm-text);
+font-size: var(--fs-xs);
+font-weight: 600;
+flex-shrink: 0;
+}
+.btn-alarm-mute[aria-pressed="true"] {
+background-color: var(--alarm-solid);
+color: #FFFFFF;
+}
+.card-kicker {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 10px;
+}
+.card-label {
+font-size: var(--fs-sm);
+font-weight: 600;
+color: var(--text-muted);
+}
+.card-sublabel {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--text-muted);
+}
+/* TAB 1: Battery 10 Segmented Bar */
+.bat-hero-row {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 10px;
+}
+.bat-pct-big {
+font-family: var(--font-display);
+font-size: var(--fs-2xl);
+font-weight: 600;
+color: var(--text-primary);
+line-height: 1.05;
+}
+.bat-segments {
+display: grid;
+grid-template-columns: repeat(10, 1fr);
+gap: 5px;
+margin-bottom: 10px;
+}
+.bat-seg {
+height: 24px;
+border-radius: var(--radius-sm);
+background-color: var(--bg-inset);
+border: 1px solid var(--border-card);
+transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+}
+.bat-seg.is-green {
+background-color: var(--safe-graphic);
+border-color: var(--safe-graphic);
+}
+.bat-seg.is-amber {
+background-color: var(--solar-graphic);
+border-color: var(--solar-graphic);
+}
+.bat-seg.is-red {
+background-color: var(--alarm-graphic);
+border-color: var(--alarm-graphic);
+}
+.bat-action-pill {
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 8px 12px;
+border-radius: var(--radius-md);
+font-size: var(--fs-sm);
+font-weight: 600;
+}
+.bat-action-pill.is-green {
+background-color: var(--safe-bg);
+color: var(--safe-text);
+}
+.bat-action-pill.is-amber {
+background-color: var(--solar-bg);
+color: var(--solar-text);
+}
+.bat-action-pill.is-red {
+background-color: var(--alarm-bg);
+color: var(--alarm-text);
+}
+.bat-action-pill.is-wait {
+background-color: var(--neutral-bg);
+color: var(--neutral-text);
+}
+/* TAB 1: Compact Power Flow SVG */
+.flow-svg {
+display: block;
+width: 100%;
+height: auto;
+}
+.flow-stream {
+opacity: 1;
+transition: opacity var(--dur-enter) var(--ease-out);
+}
+.flow-stream.is-idle {
+opacity: 0;
+}
+.load-bar {
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px solid var(--border-card);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.load-info {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+.load-title {
+font-size: var(--fs-sm);
+font-weight: 600;
+color: var(--text-primary);
+}
+.load-state-pill {
+display: inline-flex;
+align-items: center;
+width: fit-content;
+padding: 2px 8px;
+border-radius: var(--radius-full);
+font-size: var(--fs-xs);
+font-weight: 600;
+}
+.load-state-pill.is-on {
+background-color: var(--safe-bg);
+color: var(--safe-text);
+}
+.load-state-pill.is-off {
+background-color: var(--neutral-bg);
+color: var(--neutral-text);
+}
+.btn-action {
+padding: 8px 14px;
+border-radius: var(--radius-md);
+border: 1px solid var(--brand-blue);
+background-color: var(--brand-blue);
+color: #FFFFFF;
+font-size: var(--fs-sm);
+font-weight: 600;
+transition: background-color var(--dur-hover) var(--ease-out);
+}
+.btn-action:hover {
+background-color: var(--brand-blue-dark);
+}
+.btn-action.is-on {
+background-color: var(--safe-solid);
+border-color: var(--safe-solid);
+}
+.btn-action.is-on:hover {
+background-color: var(--safe-text);
+}
+/* TAB 2: 3-Pole RS485 Triangle Map & Fail-Safe Controls */
+.safety-strip {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 10px;
+}
+.mode-group {
+display: inline-flex;
+flex-wrap: wrap;
+gap: 4px;
+padding: 3px;
+background-color: var(--bg-canvas);
+border: 1px solid var(--border-card);
+border-radius: var(--radius-md);
+}
+.mode-btn {
+padding: 6px 10px;
+border-radius: var(--radius-sm);
+border: 1px solid transparent;
+background-color: transparent;
+color: var(--text-primary);
+font-size: var(--fs-xs);
+font-weight: 600;
+transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+}
+.mode-btn:hover {
+background-color: var(--bg-card);
+}
+.mode-btn[aria-pressed="true"] {
+background-color: var(--brand-blue);
+color: #FFFFFF;
+}
+.mode-btn[aria-pressed="true"].is-locked {
+background-color: var(--text-primary);
+color: #FFFFFF;
+}
+.estop-row {
+display: inline-flex;
+gap: 6px;
+}
+.btn-estop {
+padding: 7px 12px;
+border-radius: var(--radius-md);
+border: 1px solid var(--alarm-solid);
+background-color: var(--alarm-solid);
+color: #FFFFFF;
+font-size: var(--fs-xs);
+font-weight: 600;
+}
+.btn-estop:hover {
+background-color: var(--alarm-text);
+}
+.btn-estop-reset {
+padding: 7px 12px;
+border-radius: var(--radius-md);
+border: 1px solid var(--solar-solid);
+background-color: var(--solar-solid);
+color: #FFFFFF;
+font-size: var(--fs-xs);
+font-weight: 600;
+}
+.btn-estop-reset[hidden] {
+display: none;
+}
+.pole-feedback {
+padding: 9px 12px;
+border-radius: var(--radius-md);
+background-color: var(--solar-bg);
+border: 1px solid #FDE68A;
+color: var(--solar-text);
+font-size: var(--fs-xs);
+font-weight: 600;
+margin-bottom: 10px;
+}
+.pole-feedback[hidden] {
+display: none;
+}
+.field-svg {
+display: block;
+width: 100%;
+height: auto;
+border-radius: var(--radius-md);
+background-color: var(--bg-field);
+border: 1px solid var(--brand-blue-border);
+}
+.wave-ring {
+opacity: 0;
+transform-box: fill-box;
+transform-origin: center;
+pointer-events: none;
+}
+.pole-stack {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.pole-card {
+background-color: var(--bg-card);
+border: 1px solid var(--border-card);
+border-radius: var(--radius-lg);
+padding: 14px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+transition: border-color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+}
+.pole-card.is-active {
+border-color: #A7F3D0;
+}
+.pole-card.is-timeout {
+border-color: #FECACA;
+background-color: var(--alarm-bg);
+}
+.pole-meta {
+display: flex;
+flex-direction: column;
+gap: 4px;
+min-width: 0;
+}
+.pole-title {
+font-family: var(--font-display);
+font-size: var(--fs-md);
+font-weight: 600;
+color: var(--text-primary);
+}
+.pole-badge-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 6px;
+}
+.pole-status-badge {
+display: inline-flex;
+align-items: center;
+padding: 3px 9px;
+border-radius: var(--radius-full);
+font-size: var(--fs-xs);
+font-weight: 600;
+}
+.pole-status-badge.is-on {
+background-color: var(--safe-bg);
+color: var(--safe-text);
+}
+.pole-status-badge.is-off {
+background-color: var(--neutral-bg);
+color: var(--neutral-text);
+}
+.pole-status-badge.is-timeout {
+background-color: var(--bg-card);
+color: var(--alarm-text);
+}
+.pole-bus-label {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--text-muted);
+}
+.tactile-switch {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 4px 10px 4px 5px;
+border-radius: var(--radius-full);
+border: 1px solid var(--border-strong);
+background-color: var(--bg-inset);
+color: var(--text-primary);
+font-size: var(--fs-xs);
+font-weight: 600;
+flex-shrink: 0;
+transition: background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+}
+.tactile-switch[aria-checked="true"] {
+background-color: var(--brand-blue);
+border-color: var(--brand-blue);
+color: #FFFFFF;
+padding: 4px 5px 4px 10px;
+flex-direction: row-reverse;
+}
+.switch-knob {
+width: 24px;
+height: 24px;
+border-radius: var(--radius-full);
+background-color: #FFFFFF;
+border: 1px solid var(--border-card);
+display: block;
+transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* TAB 3: Commissioning Sensors, Settings & Dummy Modes */
+.tech-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+@media (min-width: 640px) {
+.tech-grid {
+grid-template-columns: repeat(4, 1fr);
+}
+}
+.tech-cell {
+background-color: var(--bg-canvas);
+border: 1px solid var(--border-card);
+border-radius: var(--radius-md);
+padding: 10px 12px;
+}
+.tech-label {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--text-muted);
+}
+.tech-val {
+font-family: var(--font-mono);
+font-size: var(--fs-md);
+font-weight: 600;
+color: var(--text-primary);
+margin-top: 2px;
+}
+.tech-sub {
+font-size: var(--fs-xs);
+color: var(--text-muted);
+margin-top: 2px;
+}
+.cfg-row-switch {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding: 10px 12px;
+border-radius: var(--radius-md);
+background-color: var(--bg-canvas);
+border: 1px solid var(--border-card);
+margin-bottom: 12px;
+}
+.cfg-row-switch[hidden] {
+display: none;
+}
+.cfg-form-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 10px;
+margin-bottom: 12px;
+}
+@media (min-width: 640px) {
+.cfg-form-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+.field-group {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+.field-label {
+font-size: var(--fs-xs);
+font-weight: 600;
+color: var(--text-primary);
+}
+.field-input {
+width: 100%;
+padding: 8px 10px;
+border-radius: var(--radius-md);
+border: 1px solid var(--border-strong);
+background-color: var(--bg-card);
+color: var(--text-primary);
+font-size: var(--fs-sm);
+}
+.field-input[aria-invalid="true"] {
+border-color: var(--alarm-solid);
+background-color: var(--alarm-bg);
+}
+.cfg-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 10px;
+}
+.btn-secondary {
+padding: 8px 14px;
+border-radius: var(--radius-md);
+border: 1px solid var(--border-strong);
+background-color: var(--bg-canvas);
+color: var(--text-primary);
+font-size: var(--fs-sm);
+font-weight: 600;
+transition: background-color var(--dur-hover) var(--ease-out);
+}
+.btn-secondary:hover {
+background-color: var(--bg-inset);
+}
+.cfg-status {
+padding: 8px 12px;
+border-radius: var(--radius-md);
+font-size: var(--fs-xs);
+font-weight: 600;
+background-color: var(--bg-canvas);
+color: var(--text-muted);
+border: 1px solid var(--border-card);
+}
+.cfg-status.is-ok {
+background-color: var(--safe-bg);
+border-color: #A7F3D0;
+color: var(--safe-text);
+}
+.cfg-status.is-err {
+background-color: var(--alarm-bg);
+border-color: #FECACA;
+color: var(--alarm-text);
+}
+.sim-stack {
+display: grid;
+grid-template-columns: 1fr;
+gap: 8px;
+}
+@media (min-width: 640px) {
+.sim-stack {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+.sim-btn {
+width: 100%;
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 10px 12px;
+border-radius: var(--radius-md);
+border: 1px solid var(--border-strong);
+background-color: var(--bg-canvas);
+color: var(--text-primary);
+font-size: var(--fs-sm);
+font-weight: 600;
+text-align: left;
+transition: background-color var(--dur-hover) var(--ease-out);
+}
+.sim-btn:hover {
+background-color: var(--bg-inset);
+}
+.sim-btn[aria-pressed="true"].is-sunny {
+background-color: var(--solar-solid);
+border-color: var(--solar-solid);
+color: #FFFFFF;
+}
+.sim-btn[aria-pressed="true"].is-cloudy {
+background-color: var(--text-primary);
+border-color: var(--text-primary);
+color: #FFFFFF;
+}
+.sim-btn[aria-pressed="true"].is-lowbat,
+.sim-btn[aria-pressed="true"].is-timeout,
+.sim-btn[aria-pressed="true"].is-cutoff,
+.sim-btn[aria-pressed="true"].is-fault {
+background-color: var(--alarm-solid);
+border-color: var(--alarm-solid);
+color: #FFFFFF;
+}
+.page-footer {
+max-width: 780px;
+margin: 0 auto;
+padding: 8px 16px 84px;
+text-align: center;
+font-size: var(--fs-xs);
+color: var(--text-muted);
+}
+/* Fixed Mobile Bottom Navigation Bar (3 Tabs) */
+.bottom-nav {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: 30;
+background-color: var(--unair-gold);
+border-top: 2px solid var(--brand-blue);
+}
+.bottom-nav-inner {
+max-width: 780px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+height: 64px;
+}
+.nav-tab {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 3px;
+border: none;
+background-color: transparent;
+color: var(--brand-blue-dark);
+font-size: var(--fs-xs);
+font-weight: 500;
+border-top: 2px solid transparent;
+transition: color var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out);
+}
+.nav-tab svg {
+transition: transform 180ms var(--ease-out);
+}
+.nav-tab:hover {
+background-color: #F2BE00;
+}
+.nav-tab[aria-selected="true"] {
+color: #FFFFFF;
+font-weight: 600;
+border-top-color: var(--brand-blue-dark);
+background-color: var(--brand-blue);
+}
+/* Guide Card & Collapsible Tech Details */
+.guide-card {
+border-left: 4px solid var(--brand-blue);
+}
+.guide-intro {
+font-size: var(--fs-sm);
+font-weight: 400;
+color: var(--text-primary);
+margin-bottom: 8px;
+line-height: 1.5;
+}
+.guide-steps {
+font-size: var(--fs-xs);
+font-weight: 400;
+color: var(--text-primary);
+padding-left: 18px;
+display: flex;
+flex-direction: column;
+gap: 6px;
+line-height: 1.5;
+}
+.tech-details {
+background-color: var(--bg-card);
+border: 1px solid var(--border-card);
+border-radius: var(--radius-lg);
+padding: 14px 16px;
+}
+.tech-summary {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+font-size: var(--fs-sm);
+font-weight: 600;
+color: var(--brand-blue-dark);
+cursor: pointer;
+list-style: none;
+}
+.tech-summary::-webkit-details-marker {
+display: none;
+}
+.tech-summary-left {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.tech-chevron {
+transition: transform 200ms var(--ease-out);
+flex-shrink: 0;
+}
+.tech-details[open] .tech-chevron {
+transform: rotate(180deg);
+}
+.tech-details[open] .tech-summary {
+margin-bottom: 12px;
+}
+/* Opening Splash Logo -> Zoom to Dashboard */
+.splash-screen {
+position: fixed;
+top: 0;
+right: 0;
+bottom: 0;
+left: 0;
+z-index: 50;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+padding: 24px;
+background-color: var(--bg-canvas);
+border-top: 4px solid var(--brand-blue);
+overflow: hidden;
+}
+.splash-screen[hidden] {
+display: none;
+}
+.splash-screen.is-zooming {
+pointer-events: none;
+}
+.splash-core {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+max-width: 320px;
+}
+.splash-inner {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 10px;
+}
+.splash-mark {
+width: 96px;
+height: 96px;
+border-radius: var(--radius-lg);
+background-color: var(--brand-blue);
+border: 1px solid var(--brand-blue-dark);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.splash-title {
+font-family: var(--font-display);
+font-size: var(--fs-xl);
+font-weight: 600;
+color: var(--text-primary);
+line-height: 1.15;
+}
+.splash-sub {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--text-muted);
+}
+.splash-edition {
+display: inline-flex;
+align-items: center;
+padding: 4px 10px;
+border-radius: var(--radius-full);
+font-size: var(--fs-xs);
+font-weight: 600;
+background-color: var(--solar-bg);
+color: var(--solar-text);
+border: 1px solid #FDE68A;
+}
+.splash-edition.is-prod {
+background-color: var(--brand-blue-bg);
+color: var(--brand-blue-dark);
+border-color: var(--brand-blue-border);
+}
+.splash-note {
+font-size: var(--fs-xs);
+font-weight: 500;
+color: var(--text-muted);
+max-width: 280px;
+}
+.splash-skip {
+padding: 7px 14px;
+border-radius: var(--radius-md);
+border: 1px solid var(--border-strong);
+background-color: var(--bg-card);
+color: var(--text-primary);
+font-size: var(--fs-xs);
+font-weight: 600;
+transition: background-color var(--dur-hover) var(--ease-out);
+}
+.splash-skip:hover {
+background-color: var(--bg-inset);
+}
+body[data-splash="active"],
+body[data-splash="zooming"] {
+overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+body[data-splash="active"] .bottom-nav {
+opacity: 0;
+pointer-events: none;
+}
+body[data-splash="zooming"] .bottom-nav {
+animation: navRevealIn 300ms var(--ease-out) forwards;
+}
+@keyframes splashLogoIn {
+0% { opacity: 0; transform: scale(0.9); }
+100% { opacity: 1; transform: scale(1); }
+}
+@keyframes splashLogoZoom {
+0% { opacity: 1; transform: scale(1); }
+100% { opacity: 0; transform: scale(2.6); }
+}
+@keyframes splashSkipOut {
+0% { opacity: 1; }
+100% { opacity: 0; }
+}
+@keyframes splashBackdropOut {
+0% { opacity: 1; }
+100% { opacity: 0; }
+}
+@keyframes stageZoomIn {
+0% { opacity: 0; transform: scale(0.92); }
+100% { opacity: 1; transform: scale(1); }
+}
+@keyframes navRevealIn {
+0% { opacity: 0; }
+100% { opacity: 1; }
+}
+.splash-inner {
+animation: splashLogoIn 220ms var(--ease-out) both;
+}
+.splash-screen.is-zooming {
+animation: splashBackdropOut 300ms var(--ease-out) forwards;
+}
+.splash-screen.is-zooming .splash-core {
+animation: splashLogoZoom 300ms cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+.splash-screen.is-zooming .splash-skip {
+animation: splashSkipOut 140ms var(--ease-out) forwards;
+}
+.app-stage.is-splash-wait {
+opacity: 0;
+transform: scale(0.92);
+transform-origin: center 36vh;
+}
+.app-stage.is-zoom-in {
+transform-origin: center 36vh;
+animation: stageZoomIn 300ms var(--ease-out) forwards;
+}
+@keyframes tabSlideFromRight {
+0% { opacity: 0; transform: translateX(18px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes tabSlideFromLeft {
+0% { opacity: 0; transform: translateX(-18px); }
+100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes cardRiseIn {
+0% { opacity: 0; transform: translateY(10px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes navIconPop {
+0% { transform: scale(0.86) translateY(2px); }
+60% { transform: scale(1.08) translateY(-1px); }
+100% { transform: scale(1) translateY(0); }
+}
+@keyframes knobSnap {
+0% { transform: scale(0.88); }
+60% { transform: scale(1.06); }
+100% { transform: scale(1); }
+}
+@keyframes bannerSlideDown {
+0% { opacity: 0; transform: translateY(-8px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes softReveal {
+0% { opacity: 0; transform: translateY(-4px); }
+100% { opacity: 1; transform: translateY(0); }
+}
+.tab-panel.is-enter-right {
+animation: tabSlideFromRight 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tab-panel.is-enter-left {
+animation: tabSlideFromLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tab-panel.is-enter-right .tab-stack > *,
+.tab-panel.is-enter-left .tab-stack > * {
+animation: cardRiseIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tab-panel.is-enter-right .tab-stack > *:nth-child(2),
+.tab-panel.is-enter-left .tab-stack > *:nth-child(2) {
+animation-delay: 40ms;
+}
+.tab-panel.is-enter-right .tab-stack > *:nth-child(3),
+.tab-panel.is-enter-left .tab-stack > *:nth-child(3) {
+animation-delay: 80ms;
+}
+.tab-panel.is-enter-right .tab-stack > *:nth-child(4),
+.tab-panel.is-enter-left .tab-stack > *:nth-child(4) {
+animation-delay: 120ms;
+}
+.nav-tab[aria-selected="true"] svg {
+animation: navIconPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tactile-switch[aria-checked="true"] .switch-knob {
+animation: knobSnap 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.alarm-banner:not([hidden]) {
+animation: bannerSlideDown 200ms var(--ease-out) both;
+}
+.wait-banner:not([hidden]),
+.pole-feedback:not([hidden]) {
+animation: softReveal 180ms var(--ease-out) both;
+}
+.tech-details[open] .tech-grid {
+animation: softReveal 200ms var(--ease-out) both;
+}
+.btn-action:active,
+.btn-secondary:active,
+.mode-btn:active,
+.btn-estop:active,
+.btn-estop-reset:active,
+.sim-btn:active,
+.tactile-switch:active,
+.splash-skip:active,
+.btn-alarm-mute:active {
+transform: scale(0.97);
+}
+@keyframes flowMoveX {
+0% { transform: translateX(0px); opacity: 0; }
+15% { opacity: 1; }
+85% { opacity: 1; }
+100% { transform: translateX(52px); opacity: 0; }
+}
+@keyframes flowMoveY {
+0% { transform: translateY(0px); opacity: 0; }
+18% { opacity: 1; }
+82% { opacity: 1; }
+100% { transform: translateY(36px); opacity: 0; }
+}
+@keyframes wavePulse {
+0% { transform: scale(0.4); opacity: 0.75; }
+100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes alarmBeacon {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.35); opacity: 0.45; }
+}
+.status-badge.is-alarm .beacon-dot {
+animation: alarmBeacon 1.2s ease-in-out infinite;
+}
+.flow-stream.is-active .flow-dot {
+animation-name: flowMoveX;
+animation-duration: var(--flow-dur, 1.8s);
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+}
+.flow-stream.is-vert.is-active .flow-dot {
+animation-name: flowMoveY;
+}
+.flow-stream.is-reverse .flow-dot {
+animation-direction: reverse;
+}
+.flow-stream.is-active .flow-dot.d2 {
+animation-delay: calc(var(--flow-dur, 1.8s) * -0.5);
+}
+.wave-ring.is-emitting {
+animation: wavePulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.wave-ring.is-emitting.ring-b {
+animation-delay: 1.1s;
+}
+@media (hover: hover) and (pointer: fine) {
+.tactile-card:hover .flow-dot,
+.tactile-card:hover .wave-ring {
+animation-play-state: paused;
+}
+}
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation: none !important;
+transition: none !important;
+}
+.splash-screen {
+display: none;
+}
+.app-stage.is-splash-wait,
+.app-stage.is-zoom-in {
+opacity: 1;
+transform: none;
+}
+.wave-ring.is-emitting.ring-a {
+opacity: 0.55;
+transform: scale(0.9);
+}
+.wave-ring.is-emitting.ring-b {
+opacity: 0.35;
+transform: scale(1.4);
+}
+.flow-stream.is-active .flow-dot.d1 {
+opacity: 1;
+transform: translateX(14px);
+}
+.flow-stream.is-active .flow-dot.d2 {
+opacity: 1;
+transform: translateX(36px);
+}
+.flow-stream.is-vert.is-active .flow-dot.d1 {
+opacity: 1;
+transform: translateY(10px);
+}
+.flow-stream.is-vert.is-active .flow-dot.d2 {
+opacity: 1;
+transform: translateY(26px);
+}
+}
+</style>
+<noscript><style>.splash-screen{display:none!important}.app-stage.is-splash-wait{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-edition="prod">
+<!-- OPENING SPLASH LOGO -> ZOOM TO DASHBOARD -->
+<div id="splash-screen" class="splash-screen" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+<div id="splash-core" class="splash-core">
+<div id="splash-inner" class="splash-inner">
+<div class="splash-mark" aria-hidden="true">
+<svg width="76" height="76" viewBox="0 0 80 80" fill="none">
+<path d="M17.5 19.5A32 32 0 0 1 62.5 19.5" stroke="#EBF2FA" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+<path d="M22.3 24.3A25 25 0 0 1 57.7 24.3" stroke="#EBF2FA" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+<path d="M40 26v-3.5M28.7 30.7l-2.5-2.5M51.3 30.7l2.5-2.5M24 42h-3.5M56 42h3.5" stroke="#FFCB05" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40" cy="42" r="12" fill="#FFCB05" stroke="#FFFFFF" stroke-width="1.8"/>
+<polygon points="41.5,34.5 35.5,43 40,43 38.5,49.5 44.5,41 40,41" fill="#14497F"/>
+<path d="M10 59C22 51 58 51 70 59L70 68C58 72 22 72 10 68Z" fill="#0F3760"/>
+<path d="M10 59C22 51 58 51 70 59" stroke="#34D399" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M16 66C28 60 52 60 64 66" stroke="#FFCB05" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+</div>
+<div id="splash-title" class="splash-title">Power Grid Sawah</div>
+<div class="splash-sub">Listrik Tenaga Surya &amp; Pengusir Hama Sawah</div>
+<span id="splash-edition" class="splash-edition">Mode Demo · Simulasi Tanpa Alat</span>
+<div id="splash-note" class="splash-note">Menampilkan data simulasi untuk pengujian antarmuka sebelum alat terpasang.</div>
+</div>
+</div>
+<button type="button" id="splash-skip-btn" class="splash-skip">Masuk Aplikasi</button>
+</div>
+<div id="app-stage" class="app-stage is-splash-wait">
+<header class="top-header">
+<div class="header-inner">
+<div class="brand-row">
+<div class="brand-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="8" r="3"/>
+<path d="M12 2v1M12 13v1M5.6 5.6l.7.7M17.7 5.6l-.7.7M3 10h2M19 10h2"/>
+<path d="M4 19c2.5-2 5-3 8-3s5.5 1 8 3"/>
+</svg>
+</div>
+<h1 id="brand-title" class="brand-title">Power Grid Sawah</h1>
+</div>
+<div class="header-pills">
+<div id="status-badge" class="status-badge is-safe" role="status" aria-live="polite">
+<span class="beacon-dot" aria-hidden="true"></span>
+<svg id="status-icon-ok" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+<path d="m9 12 2 2 4-4"/>
+</svg>
+<svg id="status-icon-alarm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+<line x1="12" y1="9" x2="12" y2="13"/>
+<line x1="12" y1="17" x2="12.01" y2="17"/>
+</svg>
+<span id="status-text">SISTEM AMAN</span>
+</div>
+<div id="conn-pill" class="conn-pill" data-sample="true">
+<span class="conn-dot" aria-hidden="true"></span>
+<span id="conn-text">Data Contoh</span>
+</div>
+</div>
+</div>
+</header>
+<main class="page-main">
+<div id="alarm-banner" class="alarm-banner" role="alert" aria-live="assertive" hidden>
+<div class="alarm-banner-body">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+<line x1="12" y1="9" x2="12" y2="13"/>
+<line x1="12" y1="17" x2="12.01" y2="17"/>
+</svg>
+<div>
+<div id="alarm-banner-title" class="alarm-banner-title">PERINGATAN ALAT SAWAH</div>
+<div id="alarm-banner-detail" class="alarm-banner-detail"></div>
+</div>
+</div>
+<button type="button" id="alarm-mute-btn" class="btn-alarm-mute" aria-pressed="false">Senyapkan</button>
+</div>
+<section id="panel-power" class="tab-panel" role="tabpanel" aria-labelledby="tab-power">
+<div class="tab-stack">
+<div id="prod-wait-banner" class="wait-banner" role="status" hidden>
+<span id="prod-wait-text">Belum terhubung ke panel kontrol sawah. Hubungkan Wi-Fi perangkat ke PowerGrid-Sawah untuk memulai pemantauan.</span>
+<button type="button" id="btn-goto-wifi-cfg" class="btn-secondary">Cara Sambung Wi-Fi</button>
+</div>
+<article class="tactile-card" aria-label="Status Baterai Utama">
+<div class="card-kicker">
+<span class="card-label">Baterai Utama</span>
+<span class="card-sublabel">Batas aman min. 20%</span>
+</div>
+<div class="bat-hero-row">
+<span id="bat-soc-pct" class="bat-pct-big tabular">84%</span>
+</div>
+<div id="bat-segments" class="bat-segments" role="img" aria-label="Indikator 10 segmen baterai">
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg is-green"></span>
+<span class="bat-seg"></span>
+<span class="bat-seg"></span>
+</div>
+<div id="bat-action-pill" class="bat-action-pill is-green">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="10"/>
+<path d="m9 12 2 2 4-4"/>
+</svg>
+<span id="bat-action-text">TENAGA PENUH — Siap Nyalakan Listrik &amp; Pompa</span>
+</div>
+</article>
+<article class="tactile-card" aria-label="Diagram Aliran Listrik">
+<div class="card-kicker">
+<span class="card-label">Aliran Listrik Pos Sawah</span>
+</div>
+<svg class="flow-svg" viewBox="0 0 360 176" role="img" aria-labelledby="svg-flow-title">
+<title id="svg-flow-title">Diagram Aliran Listrik Panel Surya, Baterai, dan Pemakaian Pos Sawah</title>
+<line x1="90" y1="54" x2="152" y2="54" stroke="#D4DCE6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="208" y1="54" x2="270" y2="54" stroke="#D4DCE6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="180" y1="80" x2="180" y2="122" stroke="#D4DCE6" stroke-width="2.5" stroke-linecap="round"/>
+<g id="flow-pv-mid" class="flow-stream is-active" style="--flow-dur: 1.4s">
+<circle class="flow-dot d1" cx="95" cy="54" r="4" fill="#B47D00"/>
+<circle class="flow-dot d2" cx="95" cy="54" r="4" fill="#B47D00"/>
+</g>
+<g id="flow-mid-bat" class="flow-stream is-vert is-active" style="--flow-dur: 1.5s">
+<circle class="flow-dot d1" cx="180" cy="83" r="4" fill="#057A55"/>
+<circle class="flow-dot d2" cx="180" cy="83" r="4" fill="#057A55"/>
+</g>
+<g id="flow-mid-load" class="flow-stream is-active" style="--flow-dur: 1.7s">
+<circle class="flow-dot d1" cx="213" cy="54" r="4" fill="#057A55"/>
+<circle class="flow-dot d2" cx="213" cy="54" r="4" fill="#057A55"/>
+</g>
+<g transform="translate(56, 54)">
+<circle cx="0" cy="0" r="28" fill="#FFF9DF" stroke="#B47D00" stroke-width="2"/>
+<circle cx="0" cy="-4" r="6" fill="none" stroke="#734F00" stroke-width="2"/>
+<path d="M 0 -14 v 2 M 0 4 v 2 M -10 -4 h 2 M 8 -4 h 2 M -7 -11 l 1.5 1.5 M 5.5 1.5 l 1.5 1.5" stroke="#734F00" stroke-width="2" stroke-linecap="round"/>
+<path d="M -10 11 h 20" stroke="#734F00" stroke-width="2" stroke-linecap="round"/>
+<text id="svg-pv-w" x="0" y="45" text-anchor="middle" font-size="14" font-weight="600" fill="#102033">1.380 W</text>
+<text x="0" y="61" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">Panel Surya</text>
+</g>
+<g transform="translate(180, 54)">
+<circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#14497F" stroke-width="2"/>
+<polygon points="-2,-10 -8,1 -1,1 -3,10 8,-1 1,-1" fill="none" stroke="#14497F" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g transform="translate(180, 144)">
+<rect id="svg-bat-ring" x="-44" y="-20" width="88" height="40" rx="8" fill="#ECFDF5" stroke="#057A55" stroke-width="2"/>
+<text id="svg-bat-state" x="0" y="-2" text-anchor="middle" font-size="12" font-weight="600" fill="#04543B">Mengisi</text>
+<text x="0" y="13" text-anchor="middle" font-size="11" font-weight="500" fill="#475569">Baterai</text>
+</g>
+<g transform="translate(304, 54)">
+<circle id="svg-load-ring" cx="0" cy="0" r="28" fill="#ECFDF5" stroke="#057A55" stroke-width="2"/>
+<path d="M -6 -6 h 12 v 10 a 6 6 0 0 1 -12 0 z M -3 -10 v 4 M 3 -10 v 4 M 0 10 v 5" fill="none" stroke="#04543B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text id="svg-load-w" x="0" y="45" text-anchor="middle" font-size="14" font-weight="600" fill="#102033">350 W</text>
+<text id="svg-load-state" x="0" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#04543B">AKTIF</text>
+</g>
+</svg>
+<div class="load-bar">
+<div class="load-info">
+<span class="load-title">Listrik Pos &amp; Pompa Air</span>
+<span id="load-status-pill" class="load-state-pill is-on">AKTIF</span>
+</div>
+<button type="button" id="load-toggle-btn" class="btn-action is-on" aria-pressed="true">Matikan Listrik</button>
+</div>
+<div id="load-feedback" class="pole-feedback" role="status" aria-live="polite" hidden></div>
+</article>
+</div>
+</section>
+<section id="panel-pest" class="tab-panel" role="tabpanel" aria-labelledby="tab-pest" hidden>
+<div class="tab-stack">
+<article class="tactile-card" aria-label="Denah Segitiga 3 Tiang Pengusir Hama">
+<div class="card-kicker">
+<span class="card-label">Denah 3 Tiang Pengusir Hama (10 m)</span>
+<span id="pest-active-count" class="card-sublabel tabular">0 / 3 Tiang Aktif</span>
+</div>
+<div class="safety-strip">
+<div class="mode-group" role="group" aria-label="Mode Pengaman Alat">
+<button type="button" id="mode-locked-btn" class="mode-btn is-locked" aria-pressed="true">Terkunci</button>
+<button type="button" id="mode-manual-btn" class="mode-btn" aria-pressed="false">Manual</button>
+<button type="button" id="mode-scheduled-btn" class="mode-btn" aria-pressed="false">Otomatis</button>
+</div>
+<div class="estop-row">
+<button type="button" id="estop-btn" class="btn-estop">Matikan Darurat</button>
+<button type="button" id="estop-reset-btn" class="btn-estop-reset" hidden>Pulihkan Darurat</button>
+</div>
+</div>
+<div id="pole-feedback" class="pole-feedback" role="status" aria-live="polite" hidden></div>
+<svg class="field-svg" viewBox="0 0 360 198" role="img" aria-labelledby="svg-field-title">
+<title id="svg-field-title">Denah Posisi 3 Tiang Pengusir Hama di Petak Sawah 10 Meter</title>
+<rect x="14" y="12" width="332" height="174" rx="6" fill="#EBF2FA" stroke="#14497F" stroke-width="1.5"/>
+<polygon points="180,44 86,158 274,158" fill="#ECFDF5" fill-opacity="0.9" stroke="#057A55" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="180" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#0F3760">Area Lindung 43,3 m²</text>
+<g transform="translate(180, 44)">
+<circle id="wave-a-3" class="wave-ring ring-a" cx="0" cy="0" r="24" fill="none" stroke="#14497F" stroke-width="2"/>
+<circle id="wave-b-3" class="wave-ring ring-b" cx="0" cy="0" r="24" fill="none" stroke="#057A55" stroke-width="1.5"/>
+<circle id="dot-pole-3" cx="0" cy="0" r="10" fill="#475569" stroke="#FFFFFF" stroke-width="2"/>
+<text x="0" y="-16" text-anchor="middle" font-size="11" font-weight="600" fill="#102033">Tiang 3 (Utara)</text>
+</g>
+<g transform="translate(86, 158)">
+<circle id="wave-a-1" class="wave-ring ring-a" cx="0" cy="0" r="24" fill="none" stroke="#14497F" stroke-width="2"/>
+<circle id="wave-b-1" class="wave-ring ring-b" cx="0" cy="0" r="24" fill="none" stroke="#057A55" stroke-width="1.5"/>
+<circle id="dot-pole-1" cx="0" cy="0" r="10" fill="#475569" stroke="#FFFFFF" stroke-width="2"/>
+<text x="0" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#102033">Tiang 1 (Barat)</text>
+</g>
+<g transform="translate(274, 158)">
+<circle id="wave-a-2" class="wave-ring ring-a" cx="0" cy="0" r="24" fill="none" stroke="#14497F" stroke-width="2"/>
+<circle id="wave-b-2" class="wave-ring ring-b" cx="0" cy="0" r="24" fill="none" stroke="#057A55" stroke-width="1.5"/>
+<circle id="dot-pole-2" cx="0" cy="0" r="10" fill="#475569" stroke="#FFFFFF" stroke-width="2"/>
+<text x="0" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#102033">Tiang 2 (Timur)</text>
+</g>
+</svg>
+</article>
+<div class="pole-stack">
+<article id="card-pole-1" class="pole-card">
+<div class="pole-meta">
+<h2 class="pole-title">Tiang 1 (Sisi Barat)</h2>
+<div class="pole-badge-row">
+<span id="pole-1-status" class="pole-status-badge is-off">NONAKTIF</span>
+<span id="pole-1-bus" class="pole-bus-label tabular">Tiang 1 · Terhubung</span>
+</div>
+</div>
+<button type="button" id="switch-pole-1" class="tactile-switch" role="switch" aria-checked="false" aria-label="Sakelar Tiang 1 Barat">
+<span class="switch-knob" aria-hidden="true"></span>
+<span id="switch-label-1">OFF</span>
+</button>
+</article>
+<article id="card-pole-2" class="pole-card">
+<div class="pole-meta">
+<h2 class="pole-title">Tiang 2 (Sisi Timur)</h2>
+<div class="pole-badge-row">
+<span id="pole-2-status" class="pole-status-badge is-off">NONAKTIF</span>
+<span id="pole-2-bus" class="pole-bus-label tabular">Tiang 2 · Terhubung</span>
+</div>
+</div>
+<button type="button" id="switch-pole-2" class="tactile-switch" role="switch" aria-checked="false" aria-label="Sakelar Tiang 2 Timur">
+<span class="switch-knob" aria-hidden="true"></span>
+<span id="switch-label-2">OFF</span>
+</button>
+</article>
+<article id="card-pole-3" class="pole-card">
+<div class="pole-meta">
+<h2 class="pole-title">Tiang 3 (Sisi Utara)</h2>
+<div class="pole-badge-row">
+<span id="pole-3-status" class="pole-status-badge is-off">NONAKTIF</span>
+<span id="pole-3-bus" class="pole-bus-label tabular">Tiang 3 · Terhubung</span>
+</div>
+</div>
+<button type="button" id="switch-pole-3" class="tactile-switch" role="switch" aria-checked="false" aria-label="Sakelar Tiang 3 Utara">
+<span class="switch-knob" aria-hidden="true"></span>
+<span id="switch-label-3">OFF</span>
+</button>
+</article>
+</div>
+</div>
+</section>
+<section id="panel-tech" class="tab-panel" role="tabpanel" aria-labelledby="tab-tech" hidden>
+<div class="tab-stack">
+<article id="prod-guide-card" class="tactile-card guide-card" aria-label="Tentang Power Grid Sawah" hidden>
+<div class="card-kicker">
+<span class="card-label">Tentang Power Grid Sawah</span>
+<span class="card-sublabel">Panduan Penggunaan di Lapangan</span>
+</div>
+<p class="guide-intro"><strong>Power Grid Sawah</strong> adalah sistem pembangkit listrik tenaga surya mandiri dan pengendali pengusir hama sawah terpadu. Melalui aplikasi ini, Anda dapat memantau kapasitas baterai, aliran listrik surya, serta mengendalikan 3 tiang pengusir hama secara langsung melalui Wi-Fi lokal.</p>
+<ol class="guide-steps">
+<li>Buka pengaturan Wi-Fi pada perangkat Anda, lalu hubungkan ke jaringan <strong>PowerGrid-Sawah</strong> (sandi: <strong>pkm2026sawah</strong>).</li>
+<li>Apabila muncul pemberitahuan <em>"Tidak ada koneksi internet"</em>, pilih <strong>Tetap Terhubung</strong>.</li>
+<li>Kembali ke aplikasi ini. Status akan berubah menjadi <strong>Terhubung ke Alat</strong> dan seluruh pemantauan serta kendali siap digunakan.</li>
+</ol>
+</article>
+<article class="tactile-card" aria-label="Pengaturan Sambungan Alat dan Jadwal">
+<div class="card-kicker">
+<span class="card-label">Pengaturan Sambungan &amp; Jadwal Hama</span>
+<span class="card-sublabel">Tersimpan di HP</span>
+</div>
+<div id="cfg-live-row" class="cfg-row-switch">
+<div>
+<div class="field-label">Hubungkan ke Alat Asli di Sawah (Wi-Fi Lokal)</div>
+<div class="tech-sub">Matikan untuk memakai data contoh uji coba</div>
+</div>
+<button type="button" id="cfg-live-switch" class="tactile-switch" role="switch" aria-checked="false" aria-label="Hubungkan ke Alat Asli">
+<span class="switch-knob" aria-hidden="true"></span>
+<span id="cfg-live-label">CONTOH</span>
+</button>
+</div>
+<div class="cfg-form-grid">
+<div class="field-group">
+<label for="cfg-esp-host" class="field-label">Alamat Wi-Fi Alat Sawah</label>
+<input id="cfg-esp-host" class="field-input tabular" type="text" value="192.168.4.1" autocomplete="off">
+</div>
+<div class="field-group">
+<label for="cfg-poll-sec" class="field-label">Kecepatan Pembaruan</label>
+<select id="cfg-poll-sec" class="field-input">
+<option value="1">Tiap 1 detik</option>
+<option value="2" selected>Tiap 2 detik (Standar)</option>
+<option value="5">Tiap 5 detik</option>
+</select>
+</div>
+<div class="field-group">
+<label for="cfg-sched-start" class="field-label">Jam Mulai Otomatis (0–23)</label>
+<input id="cfg-sched-start" class="field-input tabular" type="number" min="0" max="23" value="17">
+</div>
+<div class="field-group">
+<label for="cfg-sched-end" class="field-label">Jam Selesai Otomatis (0–23)</label>
+<input id="cfg-sched-end" class="field-input tabular" type="number" min="0" max="23" value="6">
+</div>
+<div class="field-group">
+<label for="cfg-freq-khz" class="field-label">Nada Gelombang Hama (20–45 kHz)</label>
+<input id="cfg-freq-khz" class="field-input tabular" type="number" min="20" max="45" value="32">
+</div>
+<div class="field-group">
+<label for="cfg-duty-pct" class="field-label">Kekuatan Gelombang (10–80%)</label>
+<input id="cfg-duty-pct" class="field-input tabular" type="number" min="10" max="80" value="50">
+</div>
+</div>
+<div class="cfg-actions">
+<button type="button" id="cfg-save-btn" class="btn-action">Simpan Pengaturan</button>
+<button type="button" id="cfg-test-btn" class="btn-secondary">Cek Koneksi Alat</button>
+</div>
+<div id="cfg-status-msg" class="cfg-status" role="status" aria-live="polite">
+Mode data contoh aktif. Sambungkan HP ke Wi-Fi PowerGrid-Sawah saat memakai alat asli.
+</div>
+</article>
+<article id="sim-dummy-card" class="tactile-card" aria-label="Simulasi Kondisi Sawah">
+<div class="card-kicker">
+<span class="card-label">Uji Coba Kondisi Sawah</span>
+<span class="card-sublabel">Untuk demo sebelum alat dipasang</span>
+</div>
+<div class="sim-stack">
+<button type="button" id="sim-sunny-btn" class="sim-btn is-sunny" aria-pressed="true">
+<span>Siang Cerah + Listrik Nyala</span>
+</button>
+<button type="button" id="sim-cloudy-btn" class="sim-btn is-cloudy" aria-pressed="false">
+<span>Mendung + Siaga</span>
+</button>
+<button type="button" id="sim-lowbat-btn" class="sim-btn is-lowbat" aria-pressed="false">
+<span>Baterai Menipis + Peringatan</span>
+</button>
+<button type="button" id="sim-timeout-btn" class="sim-btn is-timeout" aria-pressed="false">
+<span>Simulasi Tiang 2 Putus Sinyal</span>
+</button>
+<button type="button" id="sim-cutoff-btn" class="sim-btn is-cutoff" aria-pressed="false">
+<span>Simulasi Baterai Habis (18%)</span>
+</button>
+<button type="button" id="sim-fault-btn" class="sim-btn is-fault" aria-pressed="false">
+<span>Simulasi Alat Panas &amp; Kelebihan Daya</span>
+</button>
+</div>
+</article>
+<details class="tech-details">
+<summary class="tech-summary">
+<span class="tech-summary-left">
+<svg class="tech-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="6 9 12 15 18 9"/>
+</svg>
+<span>Lihat Rincian Sensor &amp; Data Teknis</span>
+</span>
+<span id="tech-poll-label" class="card-sublabel tabular">Update tiap 2 dtk</span>
+</summary>
+<div class="tech-grid">
+<div class="tech-cell">
+<div class="tech-label">Tegangan Panel Surya</div>
+<div id="tech-pv-v" class="tech-val tabular">126,2 V</div>
+<div id="tech-pv-sub" class="tech-sub tabular">Batas puncak: 169,7 V</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Arus Baterai</div>
+<div id="tech-shunt-a" class="tech-val tabular">+17,2 A</div>
+<div class="tech-sub">+ mengisi / − terpakai</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Tegangan Baterai</div>
+<div id="tech-bat-v" class="tech-val tabular">53,1 V</div>
+<div id="tech-bat-sub" class="tech-sub tabular">Sisa pakai: 3,28 kWh</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Suhu Baterai</div>
+<div id="tech-bat-temp" class="tech-val tabular">32,0 °C</div>
+<div class="tech-sub">Aman di bawah 45°C</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Suhu &amp; Udara Sawah</div>
+<div id="tech-env-air" class="tech-val tabular">31,0 °C / 68%</div>
+<div id="tech-box-temp" class="tech-sub tabular">Suhu kotak alat: 36,0 °C</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Kelembapan Tanah</div>
+<div id="tech-soil" class="tech-val tabular">58%</div>
+<div class="tech-sub">Sensor tanah sawah</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Listrik Pos (220V)</div>
+<div id="tech-inv-v" class="tech-val tabular">220,0 V</div>
+<div id="tech-dc-drop" class="tech-sub tabular">Susut kabel: 0,03 V</div>
+</div>
+<div class="tech-cell">
+<div class="tech-label">Koneksi 3 Tiang</div>
+<div id="tech-rs485-summary" class="tech-val tabular">3 / 3 TERHUBUNG</div>
+<div id="tech-rs485-sub" class="tech-sub tabular">32 kHz · 50% kuat</div>
+</div>
+</div>
+</details>
+</div>
+</section>
+</main>
+<footer id="page-footer" class="page-footer">
+Power Grid Sawah
+</footer>
+</div>
+<nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi Utama">
+<div class="bottom-nav-inner" role="tablist" aria-label="Pilih Tampilan">
+<button type="button" id="tab-power" class="nav-tab" role="tab" aria-selected="true" aria-controls="panel-power">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+</svg>
+<span>Listrik Sawah</span>
+</button>
+<button type="button" id="tab-pest" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-pest">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2 12a10 10 0 0 1 20 0"/>
+<path d="M6 12a6 6 0 0 1 12 0"/>
+<circle cx="12" cy="14" r="2"/>
+</svg>
+<span>Pengusir Hama</span>
+</button>
+<button type="button" id="tab-tech" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-tech">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+</svg>
+<span>Pengaturan</span>
+</button>
+</div>
+</nav>
+<script>
+(function () {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const EDITION = (document.body && document.body.getAttribute("data-edition")) === "prod" ? "prod" : "demo";
+const IS_PROD = EDITION === "prod";
+const STORAGE_KEY = IS_PROD ? "pgs_settings_prod_v2" : "pgs_settings_demo_v2";
+const SCHEME_PREFIX = "http" + "://";
+const DUMMY_PRESETS = {
+sunny: {
+pvW: 1380, pvV: 126.2, vocColdV: 169.7, socPct: 84,
+loadOn: true, loadW: 350, batTempC: 32.0, boxTempC: 36.0,
+airTempC: 31.0, airHumPct: 68, soilPct: 58, pole2Timeout: false, pole1DriverTempC: 31.0,
+},
+cloudy: {
+pvW: 240, pvV: 118.4, vocColdV: 169.7, socPct: 58,
+loadOn: false, loadW: 0, batTempC: 28.5, boxTempC: 30.2,
+airTempC: 26.5, airHumPct: 79, soilPct: 64, pole2Timeout: false, pole1DriverTempC: 31.0,
+},
+lowbat: {
+pvW: 60, pvV: 98.0, vocColdV: 169.7, socPct: 24,
+loadOn: true, loadW: 450, batTempC: 31.0, boxTempC: 33.4,
+airTempC: 27.0, airHumPct: 74, soilPct: 60, pole2Timeout: false, pole1DriverTempC: 31.0,
+},
+timeout: {
+pvW: 980, pvV: 124.0, vocColdV: 169.7, socPct: 76,
+loadOn: false, loadW: 0, batTempC: 31.5, boxTempC: 35.0,
+airTempC: 30.0, airHumPct: 70, soilPct: 59, pole2Timeout: true, pole1DriverTempC: 31.0,
+},
+cutoff: {
+pvW: 40, pvV: 94.0, vocColdV: 169.7, socPct: 18,
+loadOn: false, loadW: 0, batTempC: 31.0, boxTempC: 34.0,
+airTempC: 27.0, airHumPct: 75, soilPct: 60, pole2Timeout: false, pole1DriverTempC: 31.0,
+},
+fault: {
+pvW: 1120, pvV: 128.0, vocColdV: 254.0, socPct: 72,
+loadOn: true, loadW: 2450, batTempC: 49.0, boxTempC: 58.0,
+airTempC: 34.0, airHumPct: 62, soilPct: 54, pole2Timeout: false, pole1DriverTempC: 71.0,
+},
+};
+const settings = {
+liveMode: IS_PROD,
+espHost: "192.168.4.1",
+pollSec: 2,
+schedStart: 17,
+schedEnd: 6,
+freqKhz: 32,
+dutyPct: 50,
+};
+const state = {
+activeTab: "power",
+activePreset: IS_PROD ? null : "sunny",
+connStatus: IS_PROD ? "waiting" : "dummy", // "dummy" | "waiting" | "live" | "error"
+hasLiveTelemetry: false,
+mode: "LOCKED_OFF",
+estopLatched: false,
+simHour: null,
+pvW: IS_PROD ? 0 : 1380,
+pvV: IS_PROD ? 0 : 126.2,
+vocColdV: 169.7,
+socPct: IS_PROD ? 0 : 84,
+loadOn: !IS_PROD,
+loadW: IS_PROD ? 0 : 350,
+batTempC: IS_PROD ? 0 : 32.0,
+boxTempC: IS_PROD ? 0 : 36.0,
+airTempC: IS_PROD ? 0 : 31.0,
+airHumPct: IS_PROD ? 0 : 68,
+soilPct: IS_PROD ? 0 : 58,
+measuredBatV: null,
+measuredShuntA: null,
+alarmMuted: false,
+wasAlarmActive: false,
+lastBeepMs: 0,
+splashPhase: "intro",
+poles: [
+{ id: 1, addr: 1, on: false, online: true, driverTempC: 31.0 },
+{ id: 2, addr: 2, on: false, online: true, driverTempC: 31.0 },
+{ id: 3, addr: 3, on: false, online: true, driverTempC: 31.0 },
+],
+};
+let pollTimer = null;
+let alarmAudioCtx = null;
+let splashRafId = null;
+let splashHoldTimer = null;
+let splashDoneTimer = null;
+function prefersReducedMotion() {
+try {
+const mq = typeof window !== "undefined" && typeof window.matchMedia === "function"
+? window.matchMedia("(prefers-reduced-motion: reduce)")
+: null;
+return Boolean(mq && mq.matches);
+} catch (_err) {
+return false;
+}
+}
+function setBackgroundInert(locked) {
+const stage = $("app-stage");
+const nav = $("bottom-nav");
+for (const el of [stage, nav]) {
+if (!el) continue;
+if (locked) {
+el.setAttribute("aria-hidden", "true");
+el.setAttribute("inert", "");
+} else {
+el.removeAttribute("aria-hidden");
+el.removeAttribute("inert");
+}
+}
+}
+function clearSplashTimers() {
+if (splashRafId !== null && typeof window !== "undefined" && typeof window.cancelAnimationFrame === "function") {
+window.cancelAnimationFrame(splashRafId);
+}
+splashRafId = null;
+if (splashHoldTimer !== null) { clearTimeout(splashHoldTimer); splashHoldTimer = null; }
+if (splashDoneTimer !== null) { clearTimeout(splashDoneTimer); splashDoneTimer = null; }
+}
+function finishSplash() {
+clearSplashTimers();
+state.splashPhase = "done";
+const splash = $("splash-screen");
+const stage = $("app-stage");
+const skipBtn = $("splash-skip-btn");
+const activeEl = typeof document !== "undefined" ? document.activeElement : null;
+if (activeEl && (activeEl === skipBtn || (typeof splash.contains === "function" && splash.contains(activeEl)))) {
+if (typeof activeEl.blur === "function") activeEl.blur();
+}
+setBackgroundInert(false);
+if (document.body) document.body.removeAttribute("data-splash");
+splash.className = "splash-screen is-done";
+splash.setAttribute("hidden", "");
+splash.setAttribute("aria-hidden", "true");
+stage.className = "app-stage";
+}
+function startSplashZoom() {
+if (state.splashPhase === "done" || state.splashPhase === "zooming") return;
+clearSplashTimers();
+if (prefersReducedMotion()) { finishSplash(); return; }
+const skipBtn = $("splash-skip-btn");
+if (typeof document !== "undefined" && document.activeElement === skipBtn && typeof skipBtn.blur === "function") {
+skipBtn.blur();
+}
+state.splashPhase = "zooming";
+if (document.body) document.body.setAttribute("data-splash", "zooming");
+$("splash-screen").className = "splash-screen is-zooming";
+$("app-stage").className = "app-stage is-zoom-in";
+splashDoneTimer = setTimeout(finishSplash, 340);
+}
+function initSplash() {
+const ed = $("splash-edition");
+const note = $("splash-note");
+if (IS_PROD) {
+ed.textContent = "Sistem Pemantauan & Kendali Sawah";
+ed.className = "splash-edition is-prod";
+note.textContent = "Terhubung langsung ke panel kontrol di lahan persawahan melalui Wi-Fi lokal.";
+} else {
+ed.textContent = "Mode Demo · Simulasi Tanpa Alat";
+ed.className = "splash-edition";
+note.textContent = "Menampilkan data simulasi untuk pengujian antarmuka sebelum alat terpasang.";
+}
+if (prefersReducedMotion()) { finishSplash(); return; }
+state.splashPhase = "intro";
+setBackgroundInert(true);
+if (document.body) document.body.setAttribute("data-splash", "active");
+const armHold = () => {
+splashRafId = null;
+if (state.splashPhase === "intro") {
+splashHoldTimer = setTimeout(startSplashZoom, 860);
+}
+};
+if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+splashRafId = window.requestAnimationFrame(armHold);
+} else {
+armHold();
+}
+}
+function fmtNum(val, dec) {
+return Number(val).toFixed(dec).replace(".", ",");
+}
+function pad2(n) {
+return String(n).padStart(2, "0");
+}
+function normalizeHost(raw) {
+return String(raw || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+}
+function isValidHost(host) {
+return /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(host);
+}
+function isWithinSchedule(hour, start, end) {
+if (start === end) return true;
+if (start < end) return hour >= start && hour < end;
+return hour >= start || hour < end;
+}
+function currentHour() {
+return typeof state.simHour === "number" ? state.simHour : new Date().getHours();
+}
+function buildEspUrl(path) {
+const h = normalizeHost(settings.espHost);
+if (typeof location !== "undefined" && (location.protocol === "http:" || location.protocol === "https:")) {
+if (location.host === h || (location.hostname !== "127.0.0.1" && location.hostname !== "localhost" && h === "192.168.4.1")) {
+return path;
+}
+}
+return SCHEME_PREFIX + h + path;
+}
+function applyEditionShell() {
+if (IS_PROD) {
+$("brand-title").textContent = "Power Grid Sawah";
+$("page-footer").textContent = "Power Grid Sawah";
+$("prod-guide-card").removeAttribute("hidden");
+$("sim-dummy-card").setAttribute("hidden", "");
+$("cfg-live-row").setAttribute("hidden", "");
+setCfgStatus("Hubungkan Wi-Fi perangkat ke PowerGrid-Sawah (sandi: pkm2026sawah) untuk menerima data dari alat.", "neutral");
+} else {
+$("brand-title").textContent = "Power Grid Sawah (Demo)";
+$("page-footer").textContent = "Power Grid Sawah · Mode Demo";
+$("prod-guide-card").setAttribute("hidden", "");
+$("sim-dummy-card").removeAttribute("hidden");
+$("cfg-live-row").removeAttribute("hidden");
+}
+}
+function loadSettings() {
+try {
+if (typeof localStorage === "undefined") return;
+const raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) return;
+const parsed = JSON.parse(raw);
+if (!IS_PROD && typeof parsed.liveMode === "boolean") settings.liveMode = parsed.liveMode;
+if (typeof parsed.espHost === "string" && isValidHost(normalizeHost(parsed.espHost))) {
+settings.espHost = normalizeHost(parsed.espHost);
+}
+if ([1, 2, 5].includes(Number(parsed.pollSec))) settings.pollSec = Number(parsed.pollSec);
+if (Number.isInteger(parsed.schedStart) && parsed.schedStart >= 0 && parsed.schedStart <= 23) settings.schedStart = parsed.schedStart;
+if (Number.isInteger(parsed.schedEnd) && parsed.schedEnd >= 0 && parsed.schedEnd <= 23) settings.schedEnd = parsed.schedEnd;
+if (Number(parsed.freqKhz) >= 20 && Number(parsed.freqKhz) <= 45) settings.freqKhz = Number(parsed.freqKhz);
+if (Number(parsed.dutyPct) >= 10 && Number(parsed.dutyPct) <= 80) settings.dutyPct = Number(parsed.dutyPct);
+} catch (_err) {
+// Ignore malformed storage
+}
+if (IS_PROD) settings.liveMode = true;
+}
+function saveSettingsToStorage() {
+try {
+if (typeof localStorage !== "undefined") {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+}
+} catch (_err) {
+// Ignore storage quota errors
+}
+}
+function syncFieldIfIdle(id, value) {
+const el = $(id);
+if (!el) return;
+if (typeof document !== "undefined" && document.activeElement === el) return;
+el.value = String(value);
+}
+function syncSettingsInputs() {
+$("cfg-live-switch").setAttribute("aria-checked", String(settings.liveMode));
+$("cfg-live-label").textContent = settings.liveMode ? "ALAT ASLI" : "CONTOH";
+$("cfg-esp-host").value = settings.espHost;
+$("cfg-poll-sec").value = String(settings.pollSec);
+$("cfg-sched-start").value = String(settings.schedStart);
+$("cfg-sched-end").value = String(settings.schedEnd);
+$("cfg-freq-khz").value = String(settings.freqKhz);
+$("cfg-duty-pct").value = String(settings.dutyPct);
+$("tech-poll-label").textContent = "Update tiap " + settings.pollSec + " dtk";
+}
+function setCfgStatus(msg, kind) {
+const el = $("cfg-status-msg");
+el.textContent = msg;
+el.className = kind === "ok" ? "cfg-status is-ok" : (kind === "err" ? "cfg-status is-err" : "cfg-status");
+}
+function computeMetrics() {
+if (IS_PROD && !state.hasLiveTelemetry) {
+return { soc: 0, cutoff: false, overTemp: false, overload: false, pvOverVolt: false, activeLoadW: 0, shuntA: 0, batV: 0, usableKwh: 0, invV: 0, dcDropV: 0, activePoles: 0 };
+}
+const soc = Math.max(5, Math.min(100, state.socPct));
+const cutoff = soc <= 20;
+const overTemp = state.batTempC > 45 || state.boxTempC > 55;
+const overload = state.loadOn && state.loadW > 2000;
+const pvOverVolt = state.pvV >= 250 || state.vocColdV >= 250;
+const activeLoadW = (!cutoff && !state.estopLatched && !overTemp && !overload && !pvOverVolt && state.loadOn) ? state.loadW : 0;
+const ocv = 49.0 + (soc / 100) * 5.2;
+const activePoles = state.poles.filter((p) => p.on && p.online && p.driverTempC <= 65).length;
+const polePowerW = activePoles * (15.0 * (settings.dutyPct / 100));
+const dcInW = state.pvW * 0.95;
+const dcOutW = (activeLoadW > 0 ? activeLoadW / 0.90 : 18) + 10 + polePowerW;
+const estShuntA = (dcInW - dcOutW) / ocv;
+const shuntA = typeof state.measuredShuntA === "number" ? state.measuredShuntA : estShuntA;
+const estBatV = Math.max(44.8, Math.min(58.4, ocv + estShuntA * 0.025));
+const batV = typeof state.measuredBatV === "number" ? state.measuredBatV : estBatV;
+const usableKwh = Math.max(0, 4.096 * ((soc - 20) / 80));
+const invV = activeLoadW > 0 ? 220.0 : 0.0;
+const invDcA = batV > 0 ? ((activeLoadW > 0 ? activeLoadW / 0.90 : 18) / batV) : 0;
+const dcDropV = invDcA * (2.0 * 0.0175 * 1.5) / 16.0;
+return { soc, cutoff, overTemp, overload, pvOverVolt, activeLoadW, shuntA, batV, usableKwh, invV, dcDropV, activePoles };
+}
+function evaluateAlarms(m, waitingLive) {
+if (waitingLive) {
+return { isAlarm: false, reasons: [], overTemp: false, overload: false, pvOverVolt: false, driverOverTemp: false, hasTimeout: false, connLost: false };
+}
+const reasons = [];
+const overTemp = m.overTemp;
+const overload = m.overload;
+const pvOverVolt = m.pvOverVolt;
+const driverOverTemp = state.poles.some((p) => p.driverTempC > 65);
+const hasTimeout = state.poles.some((p) => !p.online);
+const connLost = settings.liveMode && state.hasLiveTelemetry && state.connStatus === "error";
+if (state.estopLatched) reasons.push("Tombol Darurat aktif — seluruh listrik dan pengusir hama dimatikan.");
+if (m.cutoff) reasons.push("Baterai hampir habis (≤20%) — listrik & pengusir hama dimatikan otomatis.");
+else if (m.soc < 35) reasons.push("Tenaga baterai menipis (" + Math.round(m.soc) + "%) — segera kurangi pemakaian.");
+if (overTemp) reasons.push("Suhu alat terlalu panas (" + fmtNum(state.batTempC, 1) + "°C / " + fmtNum(state.boxTempC, 1) + "°C) — listrik dimatikan demi keamanan.");
+if (overload) reasons.push("Pemakaian listrik terlalu besar (" + Math.round(state.loadW) + " W) — listrik diputus otomatis.");
+if (pvOverVolt) reasons.push("Tegangan panel surya terlalu tinggi — sistem diamankan otomatis.");
+if (driverOverTemp) reasons.push("Alat tiang terlalu panas (>65°C) — tiang dimatikan otomatis.");
+if (hasTimeout) reasons.push("Sinyal ke tiang pengusir hama terputus — tiang dimatikan otomatis.");
+if (connLost) reasons.push("Koneksi Wi-Fi ke alat sawah terputus — periksa sambungan Wi-Fi.");
+return { isAlarm: reasons.length > 0, reasons, overTemp, overload, pvOverVolt, driverOverTemp, hasTimeout, connLost };
+}
+function triggerAlarmFeedback(isAlarm) {
+if (!isAlarm) {
+state.wasAlarmActive = false;
+state.alarmMuted = false;
+return;
+}
+if (!state.wasAlarmActive) {
+state.wasAlarmActive = true;
+state.alarmMuted = false;
+}
+if (state.alarmMuted) return;
+const now = Date.now();
+if (now - state.lastBeepMs < 4000) return;
+state.lastBeepMs = now;
+try {
+if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+navigator.vibrate([180, 90, 180]);
+}
+} catch (_err) {
+// Ignore vibration restrictions
+}
+try {
+const AudioCtx = typeof window !== "undefined" ? (window.AudioContext || window.webkitAudioContext) : null;
+if (!AudioCtx) return;
+if (!alarmAudioCtx) alarmAudioCtx = new AudioCtx();
+if (alarmAudioCtx.state === "suspended" && typeof alarmAudioCtx.resume === "function") {
+alarmAudioCtx.resume();
+}
+const ctx = alarmAudioCtx;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(880, ctx.currentTime);
+osc.frequency.setValueAtTime(660, ctx.currentTime + 0.14);
+gain.gain.setValueAtTime(0.12, ctx.currentTime);
+gain.gain.setValueAtTime(0.001, ctx.currentTime + 0.28);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + 0.29);
+} catch (_err) {
+// Ignore autoplay restrictions before first gesture
+}
+}
+function switchTab(tabKey) {
+const order = ["power", "pest", "tech"];
+const prevIdx = order.indexOf(state.activeTab);
+const nextIdx = order.indexOf(tabKey);
+if (nextIdx === -1 || tabKey === state.activeTab) return;
+const dirClass = nextIdx > prevIdx ? "is-enter-right" : "is-enter-left";
+state.activeTab = tabKey;
+const list = [
+{ key: "power", tab: $("tab-power"), panel: $("panel-power") },
+{ key: "pest", tab: $("tab-pest"), panel: $("panel-pest") },
+{ key: "tech", tab: $("tab-tech"), panel: $("panel-tech") },
+];
+for (const item of list) {
+const active = item.key === tabKey;
+item.tab.setAttribute("aria-selected", String(active));
+if (active) {
+item.panel.removeAttribute("hidden");
+item.panel.className = "tab-panel " + dirClass;
+} else {
+item.panel.setAttribute("hidden", "");
+item.panel.className = "tab-panel";
+}
+}
+}
+function render() {
+const waitingLive = IS_PROD && !state.hasLiveTelemetry;
+const m = computeMetrics();
+const socRounded = Math.round(m.soc);
+const alarm = evaluateAlarms(m, waitingLive);
+const isAlarm = alarm.isAlarm;
+// Enforce local Sec. 7.4 fail-safe rules in Dummy mode (and safety invariants always)
+const outsideSchedule = state.mode === "SCHEDULED" && !isWithinSchedule(currentHour(), settings.schedStart, settings.schedEnd);
+if (state.estopLatched || m.cutoff || alarm.overTemp || alarm.pvOverVolt || state.mode === "LOCKED_OFF" || (!settings.liveMode && outsideSchedule)) {
+for (const p of state.poles) p.on = false;
+} else {
+for (const p of state.poles) {
+if (!p.online || p.driverTempC > 65) p.on = false;
+}
+}
+// Alarm Detail Banner + Audible/Vibration Feedback
+const alarmBanner = $("alarm-banner");
+const muteBtn = $("alarm-mute-btn");
+if (isAlarm) {
+alarmBanner.removeAttribute("hidden");
+$("alarm-banner-detail").textContent = alarm.reasons.join(" · ");
+muteBtn.setAttribute("aria-pressed", String(state.alarmMuted));
+muteBtn.textContent = state.alarmMuted ? "Bunyikan" : "Senyapkan";
+} else {
+alarmBanner.setAttribute("hidden", "");
+}
+if (!waitingLive && !m.cutoff && !state.estopLatched && !m.overTemp && !m.overload && !m.pvOverVolt) {
+showLoadFeedback("");
+}
+triggerAlarmFeedback(isAlarm);
+// Production Wait Banner
+const waitBanner = $("prod-wait-banner");
+if (IS_PROD && !state.hasLiveTelemetry) {
+waitBanner.removeAttribute("hidden");
+$("prod-wait-text").textContent = state.connStatus === "error"
+? "Panel kontrol sawah belum terjangkau. Pastikan Wi-Fi perangkat terhubung ke PowerGrid-Sawah (sandi: pkm2026sawah)."
+: "Belum terhubung ke panel kontrol sawah. Hubungkan Wi-Fi perangkat ke PowerGrid-Sawah untuk memulai pemantauan.";
+} else {
+waitBanner.setAttribute("hidden", "");
+}
+// Header Status & Connection Pill
+const statusBadge = $("status-badge");
+const iconOk = $("status-icon-ok");
+const iconAlarm = $("status-icon-alarm");
+if (waitingLive) {
+statusBadge.className = "status-badge is-wait";
+iconOk.setAttribute("hidden", "");
+iconAlarm.removeAttribute("hidden");
+$("status-text").textContent = "MENUNGGU ALAT";
+} else if (isAlarm) {
+statusBadge.className = "status-badge is-alarm";
+iconOk.setAttribute("hidden", "");
+iconAlarm.removeAttribute("hidden");
+$("status-text").textContent = "PERINGATAN";
+} else {
+statusBadge.className = "status-badge is-safe";
+iconOk.removeAttribute("hidden");
+iconAlarm.setAttribute("hidden", "");
+$("status-text").textContent = "SISTEM AMAN";
+}
+const connPill = $("conn-pill");
+if (state.connStatus === "live") {
+connPill.className = "conn-pill is-live";
+connPill.setAttribute("data-sample", "false");
+$("conn-text").textContent = "Terhubung ke Alat";
+} else if (state.connStatus === "error") {
+connPill.className = "conn-pill is-error";
+connPill.setAttribute("data-sample", "true");
+$("conn-text").textContent = "Koneksi Terputus";
+} else if (state.connStatus === "waiting") {
+connPill.className = "conn-pill";
+connPill.setAttribute("data-sample", "true");
+$("conn-text").textContent = "Belum Terhubung";
+} else {
+connPill.className = "conn-pill";
+connPill.setAttribute("data-sample", "true");
+$("conn-text").textContent = "Data Contoh";
+}
+// TAB 1: Battery 10 Segmented Bar
+const segs = $("bat-segments").children;
+if (waitingLive) {
+$("bat-soc-pct").textContent = "--%";
+for (let i = 0; i < segs.length; i += 1) segs[i].className = "bat-seg";
+$("bat-action-pill").className = "bat-action-pill is-wait";
+$("bat-action-text").textContent = "Menunggu sambungan dari alat di sawah";
+} else {
+$("bat-soc-pct").textContent = socRounded + "%";
+let tierClass = "is-green";
+let actionMsg = "TENAGA PENUH — Siap Nyalakan Listrik & Pompa";
+if (m.soc < 35) {
+tierClass = "is-red";
+actionMsg = "TENAGA HAMPIR HABIS — Kurangi Pemakaian!";
+} else if (m.soc < 70) {
+tierClass = "is-amber";
+actionMsg = "TENAGA CUKUP — Gunakan Secukupnya";
+}
+const filledCount = Math.max(1, Math.min(10, Math.round(m.soc / 10)));
+for (let i = 0; i < segs.length; i += 1) {
+segs[i].className = i < filledCount ? "bat-seg " + tierClass : "bat-seg";
+}
+$("bat-action-pill").className = "bat-action-pill " + tierClass;
+$("bat-action-text").textContent = actionMsg;
+}
+// TAB 1: Compact Power Flow SVG
+const pvRounded = Math.round(state.pvW);
+$("svg-pv-w").textContent = waitingLive ? "-- W" : (pvRounded.toLocaleString("id-ID") + " W");
+$("svg-load-w").textContent = waitingLive ? "-- W" : (Math.round(m.activeLoadW) + " W");
+const flowPv = $("flow-pv-mid");
+if (!waitingLive && pvRounded > 15) {
+flowPv.setAttribute("class", "flow-stream is-active");
+flowPv.style.setProperty("--flow-dur", pvRounded >= 800 ? "1.2s" : "2.1s");
+} else {
+flowPv.setAttribute("class", "flow-stream is-idle");
+}
+const flowBat = $("flow-mid-bat");
+const batRing = $("svg-bat-ring");
+const batStateText = $("svg-bat-state");
+if (waitingLive) {
+flowBat.setAttribute("class", "flow-stream is-vert is-idle");
+batStateText.textContent = "Menunggu";
+batStateText.setAttribute("fill", "#334155");
+batRing.setAttribute("fill", "#EEF2F6");
+batRing.setAttribute("stroke", "#475569");
+} else if (m.shuntA > 0.25) {
+flowBat.setAttribute("class", "flow-stream is-vert is-active");
+flowBat.style.setProperty("--flow-dur", "1.4s");
+batStateText.textContent = "Mengisi";
+batStateText.setAttribute("fill", "#04543B");
+batRing.setAttribute("fill", "#ECFDF5");
+batRing.setAttribute("stroke", "#057A55");
+for (const d of flowBat.children || []) if (d.setAttribute) d.setAttribute("fill", "#057A55");
+} else if (m.shuntA < -0.25) {
+flowBat.setAttribute("class", "flow-stream is-vert is-active is-reverse");
+flowBat.style.setProperty("--flow-dur", "1.4s");
+batStateText.textContent = "Menyuplai";
+batStateText.setAttribute("fill", "#734F00");
+batRing.setAttribute("fill", "#FFF9DF");
+batRing.setAttribute("stroke", "#B47D00");
+for (const d of flowBat.children || []) if (d.setAttribute) d.setAttribute("fill", "#B47D00");
+} else {
+flowBat.setAttribute("class", "flow-stream is-vert is-idle");
+batStateText.textContent = "Siaga";
+batStateText.setAttribute("fill", "#334155");
+batRing.setAttribute("fill", "#EEF2F6");
+batRing.setAttribute("stroke", "#475569");
+}
+const flowLoad = $("flow-mid-load");
+const loadRing = $("svg-load-ring");
+const svgLoadState = $("svg-load-state");
+const loadPill = $("load-status-pill");
+const loadBtn = $("load-toggle-btn");
+if (!waitingLive && m.activeLoadW > 0) {
+flowLoad.setAttribute("class", "flow-stream is-active");
+flowLoad.style.setProperty("--flow-dur", "1.5s");
+svgLoadState.textContent = "AKTIF";
+svgLoadState.setAttribute("fill", "#04543B");
+loadRing.setAttribute("fill", "#ECFDF5");
+loadRing.setAttribute("stroke", "#057A55");
+loadPill.className = "load-state-pill is-on";
+loadPill.textContent = "AKTIF";
+loadBtn.className = "btn-action is-on";
+loadBtn.setAttribute("aria-pressed", "true");
+loadBtn.textContent = "Matikan Listrik";
+} else {
+flowLoad.setAttribute("class", "flow-stream is-idle");
+let offLabel = "MATI";
+if (waitingLive) offLabel = "MENUNGGU";
+else if (state.estopLatched) offLabel = "DARURAT MATI";
+else if (m.overload) offLabel = "KELEBIHAN DAYA";
+else if (m.overTemp) offLabel = "TERLALU PANAS";
+else if (m.pvOverVolt) offLabel = "TEGANGAN TINGGI";
+else if (m.cutoff) offLabel = "BATERAI HABIS";
+const loadFault = (m.overload || m.overTemp || m.pvOverVolt || m.cutoff || state.estopLatched) && !waitingLive;
+svgLoadState.textContent = offLabel === "BATERAI HABIS" ? "HABIS" : (offLabel === "KELEBIHAN DAYA" ? "BERLEBIH" : offLabel);
+svgLoadState.setAttribute("fill", loadFault ? "#991619" : "#334155");
+loadRing.setAttribute("fill", loadFault ? "#FEECEE" : "#EEF2F6");
+loadRing.setAttribute("stroke", loadFault ? "#D42024" : "#475569");
+loadPill.className = "load-state-pill is-off";
+loadPill.textContent = offLabel;
+loadBtn.className = "btn-action";
+loadBtn.setAttribute("aria-pressed", "false");
+loadBtn.textContent = m.overload ? "Atur Ulang" : "Nyalakan Listrik";
+}
+// TAB 2: 3 Poles & Fail-Safe Controls
+$("mode-locked-btn").setAttribute("aria-pressed", String(state.mode === "LOCKED_OFF"));
+$("mode-manual-btn").setAttribute("aria-pressed", String(state.mode === "MANUAL"));
+$("mode-scheduled-btn").setAttribute("aria-pressed", String(state.mode === "SCHEDULED"));
+if (state.estopLatched) $("estop-reset-btn").removeAttribute("hidden");
+else $("estop-reset-btn").setAttribute("hidden", "");
+const activeNow = state.poles.filter((p) => p.on && p.online).length;
+$("pest-active-count").textContent = activeNow + " / 3 Tiang Aktif";
+for (const pole of state.poles) {
+renderPole(pole);
+}
+// TAB 3: Commissioning Sensors
+if (waitingLive) {
+$("tech-pv-v").textContent = "-- V";
+$("tech-pv-sub").textContent = "Batas puncak: -- V";
+$("tech-shunt-a").textContent = "-- A";
+$("tech-bat-v").textContent = "-- V";
+$("tech-bat-sub").textContent = "Sisa pakai: -- kWh";
+$("tech-bat-temp").textContent = "-- °C";
+$("tech-env-air").textContent = "-- °C / --%";
+$("tech-box-temp").textContent = "Suhu kotak alat: -- °C";
+$("tech-soil").textContent = "--%";
+$("tech-inv-v").textContent = "-- V";
+$("tech-dc-drop").textContent = "Susut kabel: -- V";
+$("tech-rs485-summary").textContent = "MENUNGGU";
+} else {
+$("tech-pv-v").textContent = fmtNum(state.pvV, 1) + " V";
+$("tech-pv-sub").textContent = "Batas puncak: " + fmtNum(state.vocColdV, 1) + " V";
+$("tech-shunt-a").textContent = (m.shuntA >= 0 ? "+" : "") + fmtNum(m.shuntA, 1) + " A";
+$("tech-bat-v").textContent = fmtNum(m.batV, 1) + " V";
+$("tech-bat-sub").textContent = "Sisa pakai: " + fmtNum(m.usableKwh, 2) + " kWh";
+$("tech-bat-temp").textContent = fmtNum(state.batTempC, 1) + " °C";
+$("tech-env-air").textContent = fmtNum(state.airTempC, 1) + " °C / " + Math.round(state.airHumPct) + "%";
+$("tech-box-temp").textContent = "Suhu kotak alat: " + fmtNum(state.boxTempC, 1) + " °C";
+$("tech-soil").textContent = Math.round(state.soilPct) + "%";
+$("tech-inv-v").textContent = fmtNum(m.invV, 1) + " V";
+$("tech-dc-drop").textContent = "Susut kabel: " + fmtNum(m.dcDropV, 2) + " V";
+const onlineCount = state.poles.filter((p) => p.online).length;
+$("tech-rs485-summary").textContent = onlineCount + " / 3 TERHUBUNG";
+}
+$("tech-rs485-sub").textContent = settings.freqKhz + " kHz · " + settings.dutyPct + "% kuat";
+for (const key of ["sunny", "cloudy", "lowbat", "timeout", "cutoff", "fault"]) {
+const btn = $("sim-" + key + "-btn");
+if (btn) btn.setAttribute("aria-pressed", String(state.activePreset === key));
+}
+}
+function renderPole(pole) {
+const waveA = $("wave-a-" + pole.id);
+const waveB = $("wave-b-" + pole.id);
+const dot = $("dot-pole-" + pole.id);
+const card = $("card-pole-" + pole.id);
+const statusEl = $("pole-" + pole.id + "-status");
+const busEl = $("pole-" + pole.id + "-bus");
+const sw = $("switch-pole-" + pole.id);
+const swLabel = $("switch-label-" + pole.id);
+const driverOverTemp = pole.driverTempC > 65;
+const emitting = pole.on && pole.online && !driverOverTemp;
+waveA.setAttribute("class", emitting ? "wave-ring ring-a is-emitting" : "wave-ring ring-a");
+waveB.setAttribute("class", emitting ? "wave-ring ring-b is-emitting" : "wave-ring ring-b");
+dot.setAttribute("fill", (!pole.online || driverOverTemp) ? "#D42024" : (emitting ? "#057A55" : "#475569"));
+if (!pole.online) {
+card.className = "pole-card is-timeout";
+statusEl.className = "pole-status-badge is-timeout";
+statusEl.textContent = "SINYAL PUTUS (MATI)";
+busEl.textContent = "Tiang " + pole.addr + " · Tidak terhubung";
+} else if (driverOverTemp) {
+card.className = "pole-card is-timeout";
+statusEl.className = "pole-status-badge is-timeout";
+statusEl.textContent = "ALAT PANAS (MATI)";
+busEl.textContent = "Tiang " + pole.addr + " · Terlalu panas (" + fmtNum(pole.driverTempC, 1) + "°C)";
+} else if (emitting) {
+card.className = "pole-card is-active";
+statusEl.className = "pole-status-badge is-on";
+statusEl.textContent = "AKTIF MENGUSIR HAMA";
+busEl.textContent = "Tiang " + pole.addr + " · Terhubung (" + fmtNum(pole.driverTempC, 1) + "°C)";
+} else {
+card.className = "pole-card";
+statusEl.className = "pole-status-badge is-off";
+statusEl.textContent = "NONAKTIF";
+busEl.textContent = "Tiang " + pole.addr + " · Terhubung";
+}
+sw.setAttribute("aria-checked", String(emitting));
+swLabel.textContent = emitting ? "ON" : "OFF";
+}
+function showLoadFeedback(msg) {
+const box = $("load-feedback");
+if (!msg) {
+box.setAttribute("hidden", "");
+} else {
+box.textContent = msg;
+box.removeAttribute("hidden");
+}
+}
+function showPoleFeedback(msg) {
+const box = $("pole-feedback");
+if (!msg) {
+box.setAttribute("hidden", "");
+} else {
+box.textContent = msg;
+box.removeAttribute("hidden");
+}
+}
+function applyDummyPreset(key) {
+if (IS_PROD) return;
+const p = DUMMY_PRESETS[key];
+if (!p) return;
+state.activePreset = key;
+state.estopLatched = false;
+state.measuredBatV = null;
+state.measuredShuntA = null;
+state.connStatus = settings.liveMode ? state.connStatus : "dummy";
+state.pvW = p.pvW;
+state.pvV = p.pvV;
+state.vocColdV = p.vocColdV;
+state.socPct = p.socPct;
+state.loadOn = p.loadOn;
+state.loadW = p.loadW;
+state.batTempC = p.batTempC;
+state.boxTempC = p.boxTempC;
+state.airTempC = p.airTempC;
+state.airHumPct = p.airHumPct;
+state.soilPct = p.soilPct;
+for (const pole of state.poles) {
+pole.online = true;
+pole.driverTempC = 31.0;
+}
+state.poles[0].driverTempC = p.pole1DriverTempC || 31.0;
+state.poles[1].online = !p.pole2Timeout;
+if (p.pole2Timeout) state.poles[1].on = false;
+showLoadFeedback("");
+showPoleFeedback(p.pole2Timeout ? "Pengaman aktif: Sinyal ke Tiang 2 terputus, alat dimatikan otomatis." : "");
+render();
+}
+function applyIoTTelemetry(payload) {
+if (!payload || typeof payload !== "object") return;
+state.hasLiveTelemetry = true;
+state.connStatus = "live";
+state.activePreset = null;
+if (typeof payload.mode === "string") state.mode = payload.mode;
+if (typeof payload.estopLatched === "boolean") state.estopLatched = payload.estopLatched;
+if (typeof payload.pvW === "number") state.pvW = payload.pvW;
+if (typeof payload.pvV === "number") state.pvV = payload.pvV;
+if (typeof payload.vocColdV === "number") state.vocColdV = payload.vocColdV;
+if (typeof payload.socPct === "number") state.socPct = payload.socPct;
+if (typeof payload.loadOn === "boolean") state.loadOn = payload.loadOn;
+if (typeof payload.loadW === "number") state.loadW = payload.loadW;
+if (typeof payload.batTempC === "number") state.batTempC = payload.batTempC;
+if (typeof payload.boxTempC === "number") state.boxTempC = payload.boxTempC;
+if (typeof payload.airTempC === "number") state.airTempC = payload.airTempC;
+if (typeof payload.airHumPct === "number") state.airHumPct = payload.airHumPct;
+if (typeof payload.soilPct === "number") state.soilPct = payload.soilPct;
+state.measuredBatV = typeof payload.batV === "number" ? payload.batV : null;
+state.measuredShuntA = typeof payload.shuntA === "number" ? payload.shuntA : null;
+if (Number.isInteger(payload.schedStart) && payload.schedStart >= 0 && payload.schedStart <= 23) {
+settings.schedStart = payload.schedStart;
+syncFieldIfIdle("cfg-sched-start", payload.schedStart);
+}
+if (Number.isInteger(payload.schedEnd) && payload.schedEnd >= 0 && payload.schedEnd <= 23) {
+settings.schedEnd = payload.schedEnd;
+syncFieldIfIdle("cfg-sched-end", payload.schedEnd);
+}
+if (typeof payload.freqKhz === "number") {
+settings.freqKhz = payload.freqKhz;
+syncFieldIfIdle("cfg-freq-khz", payload.freqKhz);
+}
+if (typeof payload.dutyPct === "number") {
+settings.dutyPct = payload.dutyPct;
+syncFieldIfIdle("cfg-duty-pct", payload.dutyPct);
+}
+if (Array.isArray(payload.poles)) {
+for (const remote of payload.poles) {
+const local = state.poles.find((x) => x.id === remote.id);
+if (local) {
+if (typeof remote.on === "boolean") local.on = remote.on;
+if (typeof remote.online === "boolean") local.online = remote.online;
+if (typeof remote.driverTempC === "number") local.driverTempC = remote.driverTempC;
+}
+}
+}
+render();
+}
+async function sendControlToEsp(body, rollbackFn) {
+if (!settings.liveMode) return true;
+if (typeof fetch !== "function") {
+if (rollbackFn) rollbackFn();
+state.connStatus = "error";
+showPoleFeedback("Gagal kirim perintah: Fetch API tidak tersedia.");
+render();
+return false;
+}
+try {
+const resp = await fetch(buildEspUrl("/api/control"), {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(body),
+});
+if (!resp.ok) throw new Error("HTTP " + resp.status);
+const data = await resp.json();
+applyIoTTelemetry(data);
+return true;
+} catch (_err) {
+if (rollbackFn) rollbackFn();
+state.connStatus = "error";
+showPoleFeedback("Gagal kirim perintah ke alat (" + settings.espHost + ") — periksa Wi-Fi PowerGrid-Sawah.");
+render();
+return false;
+}
+}
+async function pollEspOnce(manualTest) {
+if (typeof fetch !== "function") {
+setCfgStatus("Fetch API tidak tersedia di lingkungan ini.", "err");
+return false;
+}
+try {
+const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+const timer = ctrl ? setTimeout(() => ctrl.abort(), 1800) : null;
+const resp = await fetch(buildEspUrl("/api/status"), ctrl ? { signal: ctrl.signal } : {});
+if (timer) clearTimeout(timer);
+if (!resp.ok) throw new Error("HTTP " + resp.status);
+const data = await resp.json();
+applyIoTTelemetry(data);
+if (manualTest) {
+setCfgStatus("Terhubung ke alat sawah (" + settings.espHost + "). Data asli diterima.", "ok");
+}
+return true;
+} catch (_err) {
+if (settings.liveMode) {
+state.connStatus = "error";
+render();
+}
+if (manualTest) {
+setCfgStatus("Gagal terhubung ke " + settings.espHost + ". Pastikan HP tersambung ke Wi-Fi PowerGrid-Sawah (sandi: pkm2026sawah).", "err");
+}
+return false;
+}
+}
+function restartTicker() {
+if (pollTimer !== null) clearInterval(pollTimer);
+pollTimer = setInterval(() => {
+if (settings.liveMode) {
+pollEspOnce(false);
+} else {
+const m = computeMetrics();
+const deltaWh = (m.shuntA * m.batV) * (settings.pollSec / 3600.0);
+state.socPct = Math.max(5, Math.min(100, state.socPct + (deltaWh / 5120.0) * 100.0));
+render();
+}
+}, settings.pollSec * 1000);
+}
+async function validateAndSaveSettings() {
+const hostInput = $("cfg-esp-host");
+const startInput = $("cfg-sched-start");
+const endInput = $("cfg-sched-end");
+const freqInput = $("cfg-freq-khz");
+const dutyInput = $("cfg-duty-pct");
+const pollSelect = $("cfg-poll-sec");
+for (const el of [hostInput, startInput, endInput, freqInput, dutyInput]) {
+el.setAttribute("aria-invalid", "false");
+}
+const cleanHost = normalizeHost(hostInput.value);
+const sHour = Number(startInput.value);
+const eHour = Number(endInput.value);
+const freq = Number(freqInput.value);
+const duty = Number(dutyInput.value);
+const pollSec = Number(pollSelect.value);
+if (!isValidHost(cleanHost)) {
+hostInput.setAttribute("aria-invalid", "true");
+setCfgStatus("Alamat Wi-Fi alat tidak valid (contoh: 192.168.4.1).", "err");
+return false;
+}
+if (!Number.isInteger(sHour) || sHour < 0 || sHour > 23 || !Number.isInteger(eHour) || eHour < 0 || eHour > 23) {
+startInput.setAttribute("aria-invalid", "true");
+endInput.setAttribute("aria-invalid", "true");
+setCfgStatus("Jam jadwal otomatis harus angka bulat 0 sampai 23.", "err");
+return false;
+}
+if (Number.isNaN(freq) || freq < 20 || freq > 45) {
+freqInput.setAttribute("aria-invalid", "true");
+setCfgStatus("Nada gelombang harus antara 20–45 kHz.", "err");
+return false;
+}
+if (Number.isNaN(duty) || duty < 10 || duty > 80) {
+dutyInput.setAttribute("aria-invalid", "true");
+setCfgStatus("Kekuatan gelombang harus antara 10–80%.", "err");
+return false;
+}
+settings.espHost = cleanHost;
+settings.pollSec = [1, 2, 5].includes(pollSec) ? pollSec : 2;
+settings.schedStart = sHour;
+settings.schedEnd = eHour;
+settings.freqKhz = freq;
+settings.dutyPct = duty;
+saveSettingsToStorage();
+syncSettingsInputs();
+restartTicker();
+if (settings.liveMode && typeof fetch === "function") {
+try {
+const resp = await fetch(buildEspUrl("/api/config"), {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+schedStart: settings.schedStart,
+schedEnd: settings.schedEnd,
+freqKhz: settings.freqKhz,
+dutyPct: settings.dutyPct,
+clientHour: new Date().getHours(),
+}),
+});
+if (!resp.ok) throw new Error("HTTP " + resp.status);
+} catch (_err) {
+setCfgStatus("Pengaturan tersimpan di HP, tetapi belum terkirim ke alat (" + settings.espHost + ").", "err");
+render();
+return true;
+}
+}
+setCfgStatus(
+settings.liveMode
+? "Pengaturan disimpan (" + settings.espHost + ", tiap " + settings.pollSec + " dtk). Terhubung ke mode alat asli."
+: "Pengaturan disimpan (" + settings.espHost + "). Mode data contoh tetap aktif.",
+"ok"
+);
+render();
+return true;
+}
+async function handleSetMode(nextMode) {
+if (IS_PROD && !state.hasLiveTelemetry) {
+showPoleFeedback("Menunggu sambungan alat di sawah sebelum mengubah mode.");
+return;
+}
+if (state.estopLatched && nextMode !== "LOCKED_OFF") {
+showPoleFeedback("Mode darurat aktif. Tekan 'Pulihkan Darurat' terlebih dahulu.");
+return;
+}
+const prevMode = state.mode;
+const prevPoleStates = state.poles.map((p) => p.on);
+state.mode = nextMode;
+if (nextMode === "LOCKED_OFF") {
+for (const p of state.poles) p.on = false;
+}
+showPoleFeedback("");
+render();
+await sendControlToEsp({ mode: nextMode, clientHour: new Date().getHours() }, () => {
+state.mode = prevMode;
+state.poles.forEach((p, i) => { p.on = prevPoleStates[i]; });
+});
+}
+async function handleTogglePole(poleId) {
+const pole = state.poles.find((p) => p.id === poleId);
+if (!pole) return;
+if (IS_PROD && !state.hasLiveTelemetry) {
+showPoleFeedback("Menunggu sambungan alat sawah sebelum menyalakan Tiang " + poleId + ".");
+return;
+}
+const targetOn = !pole.on;
+if (targetOn) {
+if (state.estopLatched) {
+showPoleFeedback("Tidak bisa menyala: Mode Darurat sedang aktif.");
+return;
+}
+if (state.mode === "LOCKED_OFF") {
+showPoleFeedback("Tiang masih terkunci. Pilih 'Manual' di atas untuk menyalakan Tiang " + poleId + ".");
+return;
+}
+if (!settings.liveMode && state.mode === "SCHEDULED" && !isWithinSchedule(currentHour(), settings.schedStart, settings.schedEnd)) {
+showPoleFeedback("Di luar jam otomatis (" + pad2(settings.schedStart) + ":00–" + pad2(settings.schedEnd) + ":00). Pilih 'Manual' untuk menyalakan sekarang.");
+return;
+}
+if (!pole.online) {
+showPoleFeedback("Tidak bisa menyala: Sinyal ke Tiang " + poleId + " sedang putus.");
+return;
+}
+if (pole.driverTempC > 65) {
+showPoleFeedback("Tidak bisa menyala: Alat Tiang " + poleId + " terlalu panas (>65°C).");
+return;
+}
+if (state.batTempC > 45 || state.boxTempC > 55) {
+showPoleFeedback("Tidak bisa menyala: Suhu alat terlalu panas.");
+return;
+}
+if (state.pvV >= 250 || state.vocColdV >= 250) {
+showPoleFeedback("Tidak bisa menyala: Tegangan panel surya terlalu tinggi.");
+return;
+}
+if (state.socPct <= 20) {
+showPoleFeedback("Tidak bisa menyala: Baterai hampir habis (batas aman 20%).");
+return;
+}
+}
+const prevOn = pole.on;
+pole.on = targetOn;
+showPoleFeedback("");
+render();
+await sendControlToEsp({ pole: poleId, on: targetOn }, () => {
+pole.on = prevOn;
+});
+}
+function bindEvents() {
+const tabOrder = ["power", "pest", "tech"];
+const tabEls = [$("tab-power"), $("tab-pest"), $("tab-tech")];
+const panelEls = [$("panel-power"), $("panel-pest"), $("panel-tech")];
+for (const panel of panelEls) {
+panel.addEventListener("animationend", (ev) => {
+if (ev && ev.target === panel && (ev.animationName === "tabSlideFromRight" || ev.animationName === "tabSlideFromLeft")) {
+panel.className = "tab-panel";
+}
+});
+}
+tabEls.forEach((el, idx) => {
+el.addEventListener("click", () => switchTab(tabOrder[idx]));
+el.addEventListener("keydown", (ev) => {
+if (ev.key === "ArrowRight") {
+const nextIdx = (idx + 1) % tabOrder.length;
+switchTab(tabOrder[nextIdx]);
+tabEls[nextIdx].focus();
+} else if (ev.key === "ArrowLeft") {
+const prevIdx = (idx - 1 + tabOrder.length) % tabOrder.length;
+switchTab(tabOrder[prevIdx]);
+tabEls[prevIdx].focus();
+}
+});
+});
+$("btn-goto-wifi-cfg").addEventListener("click", () => {
+switchTab("tech");
+if (IS_PROD) {
+if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0);
+} else {
+$("cfg-esp-host").focus();
+}
+});
+$("alarm-mute-btn").addEventListener("click", () => {
+state.alarmMuted = !state.alarmMuted;
+if (!state.alarmMuted) state.lastBeepMs = 0;
+render();
+});
+$("load-toggle-btn").addEventListener("click", async () => {
+if (IS_PROD && !state.hasLiveTelemetry) {
+switchTab("tech");
+return;
+}
+const m = computeMetrics();
+const wantOn = m.activeLoadW === 0 && !m.overload;
+if (wantOn) {
+if (state.estopLatched) {
+showLoadFeedback("Tidak bisa menyala: Mode Darurat sedang aktif.");
+return;
+}
+if (state.socPct <= 20) {
+showLoadFeedback("Tidak bisa menyala: Baterai hampir habis (batas aman 20%).");
+return;
+}
+if (state.batTempC > 45 || state.boxTempC > 55) {
+showLoadFeedback("Tidak bisa menyala: Suhu alat terlalu panas.");
+return;
+}
+if (m.pvOverVolt) {
+showLoadFeedback("Tidak bisa menyala: Tegangan panel surya terlalu tinggi.");
+return;
+}
+}
+showLoadFeedback("");
+const prevOn = state.loadOn;
+const prevW = state.loadW;
+state.activePreset = null;
+state.loadOn = wantOn;
+state.loadW = wantOn ? 350 : 0;
+render();
+await sendControlToEsp({ loadOn: state.loadOn, loadW: state.loadW }, () => {
+state.loadOn = prevOn;
+state.loadW = prevW;
+});
+});
+$("mode-locked-btn").addEventListener("click", () => handleSetMode("LOCKED_OFF"));
+$("mode-manual-btn").addEventListener("click", () => handleSetMode("MANUAL"));
+$("mode-scheduled-btn").addEventListener("click", () => handleSetMode("SCHEDULED"));
+$("estop-btn").addEventListener("click", async () => {
+if (IS_PROD && !state.hasLiveTelemetry) {
+showPoleFeedback("Menunggu sambungan alat di sawah.");
+return;
+}
+const prevEstop = state.estopLatched;
+const prevMode = state.mode;
+const prevLoadOn = state.loadOn;
+const prevLoadW = state.loadW;
+const prevPoles = state.poles.map((p) => p.on);
+state.estopLatched = true;
+state.mode = "LOCKED_OFF";
+state.loadOn = false;
+state.loadW = 0;
+for (const p of state.poles) p.on = false;
+showLoadFeedback("Mode Darurat aktif — listrik dimatikan.");
+showPoleFeedback("Mode Darurat diaktifkan! Seluruh alat dikunci mati.");
+render();
+await sendControlToEsp({ estop: "trigger" }, () => {
+state.estopLatched = prevEstop;
+state.mode = prevMode;
+state.loadOn = prevLoadOn;
+state.loadW = prevLoadW;
+state.poles.forEach((p, i) => { p.on = prevPoles[i]; });
+});
+});
+$("estop-reset-btn").addEventListener("click", async () => {
+if (IS_PROD && !state.hasLiveTelemetry) {
+showPoleFeedback("Menunggu sambungan alat di sawah.");
+return;
+}
+const prevEstop = state.estopLatched;
+state.estopLatched = false;
+state.mode = "LOCKED_OFF";
+showPoleFeedback("");
+render();
+await sendControlToEsp({ estop: "reset" }, () => {
+state.estopLatched = prevEstop;
+});
+});
+for (const id of [1, 2, 3]) {
+$("switch-pole-" + id).addEventListener("click", () => handleTogglePole(id));
+}
+$("cfg-live-switch").addEventListener("click", async () => {
+if (IS_PROD) return;
+settings.liveMode = !settings.liveMode;
+saveSettingsToStorage();
+syncSettingsInputs();
+if (settings.liveMode) {
+setCfgStatus("Menghubungkan ke alat sawah (" + settings.espHost + ")...", "neutral");
+await pollEspOnce(true);
+} else {
+state.connStatus = "dummy";
+setCfgStatus("Beralih ke mode data contoh.", "ok");
+render();
+}
+restartTicker();
+});
+$("cfg-save-btn").addEventListener("click", validateAndSaveSettings);
+$("cfg-test-btn").addEventListener("click", async () => {
+const valid = await validateAndSaveSettings();
+if (valid) await pollEspOnce(true);
+});
+$("sim-sunny-btn").addEventListener("click", () => applyDummyPreset("sunny"));
+$("sim-cloudy-btn").addEventListener("click", () => applyDummyPreset("cloudy"));
+$("sim-lowbat-btn").addEventListener("click", () => applyDummyPreset("lowbat"));
+$("sim-timeout-btn").addEventListener("click", () => applyDummyPreset("timeout"));
+$("sim-cutoff-btn").addEventListener("click", () => applyDummyPreset("cutoff"));
+$("sim-fault-btn").addEventListener("click", () => applyDummyPreset("fault"));
+$("splash-skip-btn").addEventListener("click", startSplashZoom);
+$("splash-screen").addEventListener("animationend", (ev) => {
+if (state.splashPhase === "zooming" && ev && ev.target === $("splash-screen") && ev.animationName === "splashBackdropOut") {
+finishSplash();
+}
+});
+if (typeof document.addEventListener === "function") {
+document.addEventListener("keydown", (ev) => {
+if (state.splashPhase === "done") return;
+if (ev.key === "Escape") {
+finishSplash();
+} else if (ev.key === "Tab") {
+if (typeof ev.preventDefault === "function") ev.preventDefault();
+if (state.splashPhase === "intro") {
+const skipBtn = $("splash-skip-btn");
+if (skipBtn && typeof skipBtn.focus === "function") skipBtn.focus();
+}
+}
+});
+}
+}
+loadSettings();
+applyEditionShell();
+syncSettingsInputs();
+bindEvents();
+render();
+initSplash();
+restartTicker();
+if (settings.liveMode) pollEspOnce(false);
+window.applyIoTTelemetry = applyIoTTelemetry;
+window.__FARMER_DASHBOARD__ = {
+edition: EDITION,
+state,
+settings,
+switchTab,
+applyDummyPreset,
+applyIoTTelemetry,
+validateAndSaveSettings,
+pollEspOnce,
+handleSetMode,
+handleTogglePole,
+isWithinSchedule,
+buildEspUrl,
+computeMetrics,
+evaluateAlarms,
+startSplashZoom,
+finishSplash,
+render,
+};
+})();
+</script>
+</body>
+</html>

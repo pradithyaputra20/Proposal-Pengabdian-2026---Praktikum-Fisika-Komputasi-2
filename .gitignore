@@ -1,5 +1,6 @@
-# LaTeX auxiliary files & build directory
+# LaTeX auxiliary files & build directories
 Build/
+**/Build/
 *.aux
 *.log
 *.out
@@ -7,13 +8,33 @@ Build/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.bbl
+*.blg
 
-# Python cache
+# Python cache & virtual environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
 
-# OS generated
+# Local runtime databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Android build intermediates, signing secrets & v4 idsig files
+software/android-app/build/
+*.keystore
+*.jks
+*.apk.idsig
+
+# Editor & OS generated files
+.DS_Store
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+.vscode/
+.idea/

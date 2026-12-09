@@ -1,0 +1,109 @@
+\subsection*{E. Gambaran IPTEKS}
+\noindent
+\textit{\small Gambaran IPTEKS maksimal terdiri atas 500 kata yang menjelaskan Ilmu Pengetahuan, Teknologi, dan Seni yang diimplementasikan di mitra sasaran (bentuk, ukuran, spesifikasi, kegunaan, kapasitas, dll). Dibuat dalam bentuk skematis yang dilengkapi dengan gambar, spesifikasi teknis, kegunaan, dan narasi.}\\[0.2cm]
+Teknologi yang diimplementasikan pada program pengabdian kepada masyarakat ini adalah \textbf{\textit{Smart Integrated Power Grid dan Bug Preventer}}, sebuah platform sistem energi surya mandiri (\textit{off-grid}) yang mengintegrasikan pembangkitan fotovoltaik, penyimpanan energi baterai GEL, konversi daya AC/DC terproteksi, pengujian beban pompa air, sistem pemantauan telemetri terpusat berbasis IoT, serta dua unit pole lapangan bertenaga mandiri untuk pengujian pengendalian hama.
+
+Secara teknis, sistem terdiri atas tiga subsistem utama:
+\begin{enumerate}[leftmargin=*,noitemsep]
+    \item \textbf{Power Generator Utama:} Dua modul fotovoltaik LESSO N-Type 580 Wp menghasilkan daya total 1.160 Wp. Pengisian baterai diatur oleh solar charge controller MPPT 250 V / 30 A dengan efisiensi konversi sekitar 95\% yang mendukung profil baterai GEL. Bank penyimpanan energi tersusun dari empat unit baterai SMT Power GEL 12 V 120 Ah yang dirangkai seri menjadi 48 V 120 Ah (kapasitas nominal 5,76 kWh, dengan cadangan energi rencana 2,88 kWh pada 50\% \textit{Depth of Discharge}). Daya baterai diubah menjadi listrik bolak-balik melalui inverter \textit{pure sine wave} 48 V DC ke 220 V AC dengan daya kontinu nominal 1.000 W. Panel distribusi AC dilengkapi MCB, RCCB 30 mA, dan AC SPD untuk menyuplai beban pompa air Shimizu PS-135 E (daya masukan acuan sekitar 330 W) serta dua stopkontak luar ruangan bertingkat perlindungan cuaca.
+    \item \textbf{IoT, Central Monitoring, dan Perangkat Lunak Aplikasi:} Pemantauan baterai dilakukan secara eksternal menggunakan \textit{battery shunt monitor} pada jalur negatif bank baterai untuk mengukur arus masuk dan keluar serta mengestimasi SOC. Mikrokontroler ESP32 Master membaca data dari shunt, sensor tegangan DC/AC, sensor arus, dan sensor suhu DS18B20. Informasi telemetri ditampilkan secara langsung pada layar display TFT terpusat serta diakses melalui aplikasi offline \textit{Power Grid Sawah} (Android dan web lokal ESP32) dan antarmuka \textit{Engineering Simulator} lewat jaringan Wi-Fi lokal tanpa bergantung pada internet publik (struktur UI/UX dirinci pada Lampiran~\ref{app:diagram_sistem}, Gambar~\ref{fig:ui_ux_tree}).
+    \item \textbf{Dua Unit Pole Lapangan dan Bug Preventer:} Pole 1 dan Pole 2 beroperasi secara mandiri dengan pasokan daya masing-masing dari panel surya 100 Wp, baterai 12 V 30 Ah, dan MPPT 10 A. Setiap pole dilengkapi mikrokontroler ESP32 Remote, sensor lingkungan, buzzer 12 V sebagai alarm lokal, serta modul \textit{Bug Preventer} berbasis transduser ultrasonik dan rangkaian driver penguat terpisah yang memancarkan frekuensi uji ke petak perlakuan di sawah.
+\end{enumerate}
+
+Diagram blok arsitektur IPTEKS sistem disajikan pada Gambar~\ref{fig:arsitektur_ipteks}. Garis tebal solid merepresentasikan aliran daya listrik, sedangkan garis putus-putus merepresentasikan aliran sinyal data telemetri.
+
+\vspace{0.25cm}
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=1.3cm and 1.4cm,
+    powerblock/.style={
+        rectangle, 
+        draw=orange!80!black, 
+        fill=orange!10, 
+        thick, 
+        rounded corners=3pt, 
+        text centered, 
+        minimum height=1.05cm, 
+        font=\small\bfseries
+    },
+    iotblock/.style={
+        rectangle, 
+        draw=teal!80!black, 
+        fill=teal!10, 
+        thick, 
+        rounded corners=3pt, 
+        text centered, 
+        minimum height=1.05cm, 
+        font=\small\bfseries
+    },
+    loadblock/.style={
+        rectangle, 
+        draw=green!60!black, 
+        fill=green!10, 
+        thick, 
+        rounded corners=3pt, 
+        text centered, 
+        minimum height=1.05cm, 
+        font=\small\bfseries
+    },
+    linepower/.style={draw=orange!90!black, line width=1.4pt, ->},
+    linesignal/.style={draw=teal!90!black, line width=1.0pt, dashed, ->}
+]
+
+    % Row 1: Main Power Chain
+    \node[powerblock, text width=2.8cm] (pv) {Array PV Utama\\2$\times$580 Wp (1.160 Wp)\\LESSO N-Type};
+    \node[powerblock, right=1.2cm of pv, text width=2.6cm] (mppt) {MPPT Controller\\250 V / 30 A\\Profil GEL 48V};
+    \node[powerblock, right=1.2cm of mppt, text width=2.9cm] (battery) {Bank Baterai GEL\\48 V / 120 Ah\\(5,76 kWh Nominal)};
+    \node[powerblock, right=1.2cm of battery, text width=2.6cm] (inverter) {Inverter 48V DC\\Pure Sine Wave\\1.000 W Kontinu};
+    \node[loadblock, right=1.2cm of inverter, text width=2.7cm] (acdist) {Panel AC DB\\MCB + RCCB 30mA\\+ AC SPD};
+
+    % Power Lines Row 1
+    \draw[linepower] (pv) -- node[above, font=\scriptsize, text=black]{DC PV} (mppt);
+    \draw[linepower] (mppt) -- node[above, font=\scriptsize, text=black]{DC 48V} (battery);
+    \draw[linepower] (battery) -- node[above, font=\scriptsize, text=black]{DC 48V} (inverter);
+    \draw[linepower] (inverter) -- node[above, font=\scriptsize, text=black]{AC 220V} (acdist);
+
+    % AC Loads (Below AC DB)
+    \node[loadblock, below=1.1cm of acdist, text width=2.7cm] (pump) {Pompa Air Sawah\\Shimizu PS-135 E\\(Input $\sim$330 W)};
+    \node[loadblock, right=0.8cm of pump, text width=2.4cm] (socket) {2 Stopkontak\\Luar Ruangan\\IP55/IP66};
+    \draw[linepower] (acdist.south) -- (pump.north);
+    \draw[linepower] (acdist.east) -| (socket.north);
+
+    % Row 2: Central IoT
+    \node[iotblock, below=1.8cm of battery, text width=3.0cm] (shunt) {Battery Shunt\\Monitor Negatif\\Arus \& Estimasi SOC};
+    \node[iotblock, below=1.8cm of mppt, text width=2.8cm] (dcdc) {DC-DC Converter\\48V $\to$ 12V / 5V DC\\Catu Daya Kontrol};
+    \node[iotblock, below=1.8cm of pv, text width=2.8cm] (esp32) {ESP32 Master\\Akuisisi Telemetri\\Display TFT Pusat};
+
+    % Central IoT Connections
+    \draw[linepower] (battery.south) -- (shunt.north);
+    \draw[linepower] (battery.south) |- (dcdc.east);
+    \draw[linepower] (dcdc.west) -- (esp32.east);
+    \draw[linesignal] (shunt.west) -- (dcdc.east);
+    \draw[linesignal] (shunt.south) |- ([yshift=-0.2cm]esp32.south east);
+
+    % Row 3: Networking and Two Poles
+    \node[iotblock, below=1.3cm of esp32, text width=2.8cm] (router) {Router Wi-Fi\\Jaringan Lokal\\Tanpa Internet Publik};
+    \node[iotblock, right=1.3cm of router, text width=2.8cm] (ap1) {Outdoor AP 1\\Arah Petak Barat\\Wi-Fi Extender};
+    \node[iotblock, right=1.3cm of ap1, text width=2.8cm] (ap2) {Outdoor AP 2\\Arah Petak Timur\\Wi-Fi Extender};
+
+    \draw[linesignal] (esp32.south) -- (router.north);
+    \draw[linesignal] (router.east) -- (ap1.west);
+    \draw[linesignal] (ap1.east) -- (ap2.west);
+
+    \node[loadblock, below=1.2cm of ap1, text width=3.3cm] (pole1) {\textbf{Pole Lapangan 1}\\PV 100Wp + Bat 30Ah\\ESP32 Remote + Sensor\\Buzzer + Bug Preventer};
+    \node[loadblock, below=1.2cm of ap2, text width=3.3cm] (pole2) {\textbf{Pole Lapangan 2}\\PV 100Wp + Bat 30Ah\\ESP32 Remote + Sensor\\Buzzer + Bug Preventer};
+
+    \draw[linesignal] (ap1.south) -- node[right, font=\scriptsize]{Wi-Fi} (pole1.north);
+    \draw[linesignal] (ap2.south) -- node[right, font=\scriptsize]{Wi-Fi} (pole2.north);
+
+\end{tikzpicture}
+}
+\caption{Diagram Blok Arsitektur Sistem \textit{Smart Integrated Power Grid dan Bug Preventer}}
+\label{fig:arsitektur_ipteks}
+\end{figure}
+
+\vspace{0.1cm}
+\noindent\textit{\footnotesize Keterangan: Garis oranye tebal merepresentasikan jalur aliran daya listrik utama; garis hijau putus-putus merepresentasikan jalur sinyal telemetri dan komunikasi data. Pompa air Shimizu PS-135 E terpasang sebagai beban AC sistem dengan pengujian kemampuan start motor.}

@@ -1,0 +1,60 @@
+\subsection*{C. Permasalahan dan Solusi}
+\noindent
+\textit{\small Bagian ini berisi uraian permasalahan prioritas mitra sasaran (minimal dua aspek kegiatan) serta rancangan solusi terpadu berbasis IPTEKS yang ditawarkan lengkap dengan tolok ukur indikator capaiannya.}\\[0.2cm]
+\textbf{1. Permasalahan Prioritas}\\
+Berdasarkan hasil observasi dan analisis kebutuhan kelompok masyarakat petani di kawasan persawahan Desa Sekarputih, Kec. Bagor, Kab. Nganjuk yang berada di luar jangkauan jaringan PLN, disepakati dua aspek permasalahan prioritas yang perlu ditangani:
+
+\begin{enumerate}[leftmargin=*,label=\textbf{\alph*.}]
+    \item \textbf{Aspek Ketersediaan Energi Listrik, Pompa Air, dan Pemantauan Sistem:}
+    \begin{enumerate}[label=\arabic*.,noitemsep]
+        \item Ketiadaan akses energi listrik mandiri yang stabil untuk mendukung aktivitas penunjang pertanian di sawah, seperti penerangan malam hari di gubuk jaga, pengisian daya baterai alat semprot elektronik, gawai komunikasi, perangkat pemantau lahan, serta pengoperasian pompa air irigasi skala kecil.
+        \item Tingginya biaya operasional bahan bakar dan kebisingan dari penggunaan genset bensin atau solar yang membutuhkan perawatan mesin berkala.
+        \item Ketiadaan sistem pemantauan telemetri terpusat pada instalasi tenaga surya sederhana, di mana bank baterai bertipe GEL tidak memiliki modul komunikasi internal. Tanpa adanya instrumen \textit{battery shunt monitor} dan sensor tegangan eksternal, pengguna tidak dapat mengetahui besaran arus pengisian, arus pengosongan, maupun perkiraan sisa daya baterai. Hal ini berisiko menyebabkan baterai mengalami pengosongan daya berlebih (\textit{deep discharge}) yang mempercepat penurunan kapasitas simpan.
+    \end{enumerate}
+    
+    \item \textbf{Aspek Dukungan Teknologi Pengendalian Hama dan Literasi Mitra:}
+    \begin{enumerate}[label=\arabic*.,noitemsep]
+        \item Kerentanan tanaman padi dan palawija terhadap serangan hama serangga nokturnal, penggerek batang, kepik hijau, dan burung pemakan bulir yang selama ini ditangani melalui aplikasi insektisida kimia secara berulang, yang berisiko memicu resistensi hama dan menambah biaya operasional.
+        \item Belum tersedianya teknologi pengusir hama fisik berbasis gelombang ultrasonik pada tiang mandiri yang dapat dipantau dari pusat serta diatur jadwal kerjanya di lahan terbuka.
+        \item Ketiadaan data lapangan mengenai respons perilaku hama terhadap paparan frekuensi ultrasonik tertentu pada ekosistem persawahan nyata melalui perbandingan terukur terhadap petak kontrol.
+        \item Keterbatasan pemahaman teknis dan kesadaran keselamatan kelistrikan kelompok tani mitra mengenai prosedur pengoperasian sistem tenaga surya, batasan kapasitas daya pompa air, dan pemeliharaan instalasi baterai.
+    \end{enumerate}
+\end{enumerate}
+
+\vspace{0.3cm}
+\noindent\textbf{2. Solusi Permasalahan yang Ditawarkan}\\
+Untuk menyelesaikan permasalahan prioritas tersebut, tim pengusul Departemen Fisika FST Universitas Airlangga menawarkan solusi rekayasa teknologi tepat guna \textbf{\textit{Smart Integrated Power Grid dan Bug Preventer}}. Solusi ini mengintegrasikan pembangkit fotovoltaik, penyimpanan energi baterai GEL, konversi daya AC/DC terproteksi, pengujian beban pompa air, sistem instrumentasi IoT terpusat, serta dua unit pole lapangan bertenaga mandiri untuk pengujian modul pengendali hama.
+
+Pada subsistem energi utama, solusi diwujudkan melalui sistem pembangkit listrik tenaga surya \textit{off-grid} berkapasitas 1.160 Wp yang memanfaatkan dua unit panel surya efisiensi tinggi LESSO N-Type 580 Wp, dipadukan dengan pengatur pengisian cerdas MPPT 250 V / 30 A yang mendukung profil pengisian baterai GEL. Bank penyimpanan energi menggunakan empat unit baterai SMT Power GEL 12 V 120 Ah yang dirangkai seri menjadi 48 V 120 Ah (kapasitas nominal 5,76 kWh). Daya baterai dikonversikan menjadi tegangan 220 V AC melalui inverter \textit{pure sine wave} 48 V DC dengan kapasitas kontinu nominal 1.000 W. Sistem ini menyuplai dua stopkontak luar ruangan serta satu unit pompa air Shimizu PS-135 E (daya masukan acuan sekitar 330 W) yang diuji kemampuan arus awalnya terhadap batas daya kejut (\textit{surge}) inverter.
+
+Pada subsistem pemantauan, solusi diwujudkan dengan merancang sistem instrumentasi IoT terpusat berbasis ESP32 Master, \textit{battery shunt monitor} pada jalur negatif baterai untuk mengukur arus masuk dan keluar serta mengestimasi SOC, sensor tegangan DC/AC, sensor arus, dan sensor suhu DS18B20. Informasi telemetri ditampilkan pada layar TFT display di lokasi pusat dan didistribusikan melalui jaringan Wi-Fi lokal menggunakan router utama serta dua unit \textit{outdoor access point} tanpa bergantung pada kuota internet publik.
+
+Pada subsistem pengendalian hama, solusi difokuskan pada perancangan dua unit pole nirkabel mandiri di lahan sawah. Masing-masing pole dilengkapi panel surya 100 Wp, baterai 12 V 30 Ah, MPPT 10 A, ESP32 Remote, sensor lingkungan, buzzer alarm lokal 12 V, dan modul prototipe \textit{Bug Preventer} berbasis transduser ultrasonik dengan rangkaian driver terpisah. Pengujian dilakukan dengan membandingkan petak sawah perlakuan (area dua pole) terhadap petak sawah kontrol (tanpa gelombang ultrasonik) untuk mengevaluasi perubahan aktivitas hama dan mendokumentasikan kemungkinan adaptasi kebiasaan (\textit{habituasi}).
+
+Keberlanjutan program didukung melalui pendampingan terstruktur, penyerahan buku modul panduan SOP operasi dan pemeliharaan, serta pelatihan prosedur keselamatan kelistrikan bagi kelompok tani mitra. Matriks keterkaitan antara permasalahan, solusi, dan tolok ukur indikator disajikan pada Tabel~\ref{tab:permasalahan_solusi}.
+
+\vspace{0.2cm}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\caption{Matriks Pemetaan Permasalahan, Solusi, dan Tolok Ukur Indikator}
+\label{tab:permasalahan_solusi}
+\begin{tabularx}{\linewidth}{|p{3.8cm}|X|p{4.2cm}|}
+\hline
+\textbf{Permasalahan Prioritas} & \textbf{Solusi Berbasis IPTEKS} & \textbf{Luaran / Indikator Terukur} \\
+\hline
+Ketiadaan pasokan listrik mandiri di sawah dan biaya bahan bakar operasional genset fosil. & Rancang bangun sistem pembangkit surya \textit{off-grid} 1.160 Wp, MPPT 30 A, baterai GEL 48 V 120 Ah, inverter 1.000 W, dan panel distribusi AC/DC. & Terpasangnya 1 unit demonstrator energi surya mandiri yang beroperasi normal menyuplai beban pos jaga dan stopkontak. \\
+\hline
+Kebutuhan pasokan daya untuk operasional pompa air irigasi petak sawah. & Integrasi pompa air Shimizu PS-135 E (daya masukan acuan $\sim$330 W) ke panel AC sistem dengan pengujian kemampuan start motor. & Pompa air terpasang dan berhasil diuji coba pengoperasiannya sesuai neraca energi dan batas kapasitas inverter. \\
+\hline
+Ketiadaan pemantauan kondisi kelistrikan dan risiko pengosongan berlebih pada baterai GEL. & Pemasangan \textit{battery shunt monitor}, sensor tegangan/arus/suhu, ESP32 Master, display TFT, dan jaringan Wi-Fi lokal dengan 2 access point. & Data kelistrikan, arus charge/discharge, dan estimasi SOC baterai tampil secara terpusat pada display dan dashboard lokal. \\
+\hline
+Gangguan hama tanaman dan ketergantungan pada pestisida kimia sintetis. & Rancang bangun 2 unit pole lapangan mandiri dengan modul \textit{Bug Preventer} ultrasonik dan pengujian lapangan terhadap petak kontrol. & 2 unit pole beroperasi di lahan uji; data frekuensi, konsumsi daya, dan rekaman aktivitas hama terdokumentasi terukur. \\
+\hline
+Keterbatasan pemahaman teknis dan kesadaran keselamatan kelistrikan mitra. & Pelatihan pengoperasian sistem, penyusunan buku modul SOP operasi dan pemeliharaan, serta pendampingan berkala. & Minimal 80\% peserta pelatihan memahami SOP penyalaan, pembacaan parameter, dan tindakan keselamatan kelistrikan dasar. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\noindent\textit{\footnotesize Catatan Penegasan: Pengujian modul Bug Preventer dilaporkan berdasarkan data komparatif petak perlakuan terhadap petak kontrol. Fungsi buzzer 12 V pada pole diposisikan sebagai alarm status lokal dan dipisahkan dari transduser ultrasonik pengendali hama.}

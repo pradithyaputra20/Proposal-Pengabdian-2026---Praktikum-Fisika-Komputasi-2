@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Integrated Power Grid &amp; Bug Preventer · Local Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <div id="app" class="app-shell">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Panel navigasi sistem">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <svg class="brand-emblem" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="var(--accent-default)" />
+            <path d="M8 11h7v6H8zM17 11h7v6h-7zM8 19h7v5H8z" fill="none" stroke="var(--text-on-accent)" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M18.5 23.5a5 5 0 0 1 5-5M21 24a2.2 2.2 0 0 1 2.2-2.2" fill="none" stroke="var(--text-on-accent)" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-title">Smart Integrated Power Grid</span>
+            <span class="brand-sub">&amp; Bug Preventer · Rev. 0</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-collapse-btn" class="icon-btn desktop-only" aria-expanded="true" aria-label="Ciutkan bilah sisi navigasi" title="Ciutkan/perluas bilah sisi">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi utama">
+        <div class="nav-group">
+          <span class="nav-group-label">Operasi Real-Time</span>
+          <button type="button" class="nav-item active" data-view="grid" aria-current="page" aria-label="Ringkasan Grid dan SLD" title="Ringkasan Grid &amp; SLD">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+              <rect x="13" y="3" width="8" height="5" rx="1.5"></rect>
+              <rect x="13" y="10" width="8" height="11" rx="1.5"></rect>
+              <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+            </svg>
+            <span class="nav-label">Ringkasan Grid &amp; SLD</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="ultrasonic" aria-label="Node Ultrasonik 3-Pole" title="Node Ultrasonik 3-Pole">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="2"></circle>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49"></path>
+              <path d="M7.76 16.24a6 6 0 0 1 0-8.49"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              <path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path>
+            </svg>
+            <span class="nav-label">Node Ultrasonik 3-Pole</span>
+            <span id="nav-poles-badge" class="nav-badge tabular">0/3</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Pengujian &amp; Kesiapan</span>
+          <button type="button" class="nav-item" data-view="simulator" aria-label="Lab Simulasi dan Gangguan" title="Lab Simulasi &amp; Gangguan">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+              <circle cx="9" cy="6" r="2"></circle>
+              <circle cx="15" cy="12" r="2"></circle>
+              <circle cx="10" cy="18" r="2"></circle>
+            </svg>
+            <span class="nav-label">Lab Simulasi &amp; Gangguan</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="trials" aria-label="Uji Lapangan Section 8.3" title="Log Uji Lapangan (Sec. 8.3)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <path d="M9 12h6"></path>
+              <path d="M9 16h4"></path>
+            </svg>
+            <span class="nav-label">Uji Lapangan (Sec. 8.3)</span>
+            <span id="nav-trials-badge" class="nav-badge tabular">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="engineering" aria-label="Kesiapan Engineering dan RAB" title="Kesiapan Engineering &amp; RAB">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span class="nav-label">Kesiapan Engineering</span>
+            <span id="nav-eng-badge" class="nav-badge tabular">0/21</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="telemetry-status-box">
+          <div class="status-line">
+            <span id="stream-dot" class="status-dot dot-muted" aria-hidden="true"></span>
+            <span id="stream-badge" class="status-text tabular">Menghubungkan...</span>
+          </div>
+          <div class="status-meta">
+            <span id="boot-badge" class="status-sub">Boot Safe-OFF Terverifikasi</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sticky Operational Topbar -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Buka menu navigasi" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-nav-dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <ol class="breadcrumb" aria-label="Jalur halaman">
+          <li class="breadcrumb-root hide-xs">ESP32 Master</li>
+          <li class="breadcrumb-sep hide-xs" aria-hidden="true">/</li>
+          <li id="breadcrumb-current" class="breadcrumb-current" aria-current="page">Ringkasan Grid &amp; SLD</li>
+        </ol>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" id="cmd-open-btn" class="cmd-trigger hide-md" aria-label="Buka pencarian dan palet perintah cepat (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span>Cari / Aksi...</span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+
+        <button type="button" id="quick-sim-open-btn" class="btn btn-secondary btn-sm" aria-expanded="false" aria-haspopup="dialog" aria-controls="sim-drawer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="9" cy="6" r="2"></circle>
+            <circle cx="15" cy="12" r="2"></circle>
+            <circle cx="10" cy="18" r="2"></circle>
+          </svg>
+          <span class="hide-sm">Skenario Cepat</span>
+        </button>
+
+        <div class="mode-control" role="group" aria-label="Mode Kendali Sistem">
+          <div class="segmented" id="mode-segmented">
+            <button type="button" data-mode="LOCKED_OFF" class="seg-btn active" aria-pressed="true">LOCKED_OFF</button>
+            <button type="button" data-mode="MANUAL" class="seg-btn" aria-pressed="false">MANUAL</button>
+            <button type="button" data-mode="SCHEDULED" class="seg-btn" aria-pressed="false">SCHEDULED</button>
+          </div>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Ganti ke mode tampilan gelap SCADA" title="Ganti tema Terang / Gelap">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="estop-btn" class="btn btn-estop">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>E-STOP</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Workspace -->
+    <main id="main-content" class="app-main">
+      <!-- Safety & Interlock Banners (Contextual) -->
+      <div id="estop-banner" class="alert-banner alert-critical hidden" role="alert">
+        <div class="alert-content">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <strong>EMERGENCY STOP TERKUNCI (LATCHED):</strong>
+            <span id="estop-reason-text">Semua aktuator ultrasonik diputus.</span>
+          </div>
+        </div>
+        <button type="button" id="estop-reset-open" class="btn btn-warning btn-sm">
+          Reset E-Stop (Konfirmasi Aman)
+        </button>
+      </div>
+
+      <div id="interlock-banner" class="alert-banner alert-warning hidden" role="status">
+        <div class="alert-content">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div>
+            <strong>INTERLOCK PROTEKSI AKTIF:</strong>
+            <span id="interlock-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           VIEW 1: MAXIMIZED GRID & SLD DASHBOARD
+           ========================================================= -->
+      <section id="view-grid" class="workspace-view active" aria-labelledby="heading-grid">
+        <div class="section-block container-wide">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-grid" class="view-title">Ringkasan Daya Off-Grid &amp; Telemetri Lapangan</h1>
+              <p class="view-subtitle">Pemantauan real-time array surya 3S 580Wp, bank LiFePO4 51.2V, inverter 2 kW, dan proteksi node ultrasonik.</p>
+            </div>
+            <div class="view-header-meta tabular" id="live-tick-meta">Siklus #0 · Jam Simulasi 12:00</div>
+          </div>
+
+          <!-- Row 1: Asymmetric 4-Card KPI Bento -->
+          <div class="kpi-bento">
+            <!-- Hero KPI: Solar PV -->
+            <article class="card kpi-card kpi-hero">
+              <div class="kpi-top">
+                <span class="kpi-label">Array Surya PV (3S LESSO 580Wp)</span>
+                <span id="pv-irradiance-pill" class="badge badge-neutral tabular">0 W/m²</span>
+              </div>
+              <div class="kpi-hero-row">
+                <div>
+                  <div class="kpi-value tabular" id="kpi-pv-w">0 W</div>
+                  <div class="kpi-delta-row">
+                    <span id="kpi-pv-voc-badge" class="badge badge-ok tabular">Margin 250V: -- V</span>
+                    <span class="kpi-subnote tabular" id="kpi-pv-daily">Est. 5.87 kWh/hari</span>
+                  </div>
+                </div>
+                <div id="spark-pv" class="spark-slot" aria-hidden="true"></div>
+              </div>
+              <div class="kpi-meta-row tabular">
+                <span>Vmp <strong id="kpi-pv-vmp">0 V</strong></span>
+                <span>Imp <strong id="kpi-pv-imp">0 A</strong></span>
+                <span>Voc Cold <strong id="kpi-pv-voc-cold">0 V</strong></span>
+              </div>
+            </article>
+
+            <!-- KPI 2: Battery Bank -->
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">LiFePO4 Bank (51.2V / 100Ah)</span>
+                <span id="mppt-state-pill" class="badge badge-ok">BULK</span>
+              </div>
+              <div class="kpi-main-inline">
+                <span class="kpi-value tabular" id="kpi-bat-soc">0%</span>
+                <span class="kpi-secondary tabular" id="kpi-bat-v">0.00 V</span>
+                <span id="kpi-bat-current-badge" class="badge badge-neutral tabular">0.0 A</span>
+              </div>
+              <div class="progress-wrap">
+                <div id="soc-progressbar" class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="State of Charge Baterai LiFePO4">
+                  <span class="progress-cutoff" title="Batas Cut-off DoD 80% (SOC 20%)"></span>
+                  <div id="soc-bar-fill" class="progress-fill fill-ok"></div>
+                </div>
+              </div>
+              <div class="kpi-meta-row tabular">
+                <span>Usable <strong id="kpi-bat-kwh">0 kWh</strong></span>
+                <span>Suhu <strong id="kpi-bat-temp">0 °C</strong></span>
+              </div>
+              <p class="kpi-footnote" id="kpi-bat-series-warn">Menunggu verifikasi seri 4×12V vendor</p>
+            </article>
+
+            <!-- KPI 3: AC Inverter -->
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Inverter AC (48V / 2.000W)</span>
+                <span id="inv-status-pill" class="badge badge-ok">NORMAL</span>
+              </div>
+              <div class="kpi-main-inline">
+                <span class="kpi-value tabular" id="kpi-inv-w">0 W</span>
+                <span class="kpi-secondary tabular" id="kpi-inv-util">0% maks</span>
+              </div>
+              <div class="progress-wrap">
+                <div id="inv-progressbar" class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Utilisasi daya inverter AC terhadap batas 2000 Watt">
+                  <div id="inv-bar-fill" class="progress-fill fill-brand"></div>
+                </div>
+              </div>
+              <div class="kpi-meta-row tabular">
+                <span>IDC <strong id="kpi-inv-idc">0 A</strong></span>
+                <span>ΔV <strong id="kpi-cable-drop">0 V</strong></span>
+                <span>Runtime <strong id="kpi-inv-runtime">--</strong></span>
+              </div>
+            </article>
+
+            <!-- KPI 4: Environment & Ultrasonic Nodes -->
+            <article class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Lingkungan &amp; Node RS485</span>
+                <span id="poles-active-pill" class="badge badge-neutral tabular">0/3 Aktif</span>
+              </div>
+              <div class="kpi-main-inline">
+                <span class="kpi-value tabular" id="kpi-amb-temp">0 °C</span>
+                <span class="kpi-secondary tabular" id="kpi-hum">0% RH</span>
+              </div>
+              <div class="kpi-meta-row tabular">
+                <span>Tanah <strong id="kpi-soil">0%</strong></span>
+                <span>Panel <strong id="kpi-enc-temp">0 °C</strong></span>
+                <span>Pole <strong id="kpi-pole-w">0 W</strong></span>
+              </div>
+              <div class="kpi-action-foot">
+                <button type="button" class="link-action-btn" data-jump-view="ultrasonic">
+                  Buka Kontrol 3-Pole
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 2: Dominant Asymmetric Bento Split (7fr SLD + Inspector | 5fr Live Chart) -->
+          <div class="bento-split">
+            <article class="card bento-dominant">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Single Line Diagram &amp; Aliran Daya</h2>
+                  <p class="card-subtitle">Klik blok perangkat untuk membuka parameter rekayasa detail (Gambar 1 Technical Sheet)</p>
+                </div>
+                <span id="sld-mode-badge" class="badge badge-neutral">LOCKED_OFF</span>
+              </div>
+              <div class="card-body sld-body">
+                <div id="sld-container" class="sld-wrap"></div>
+                <div id="sld-inspector" class="inspector-wrap" aria-live="polite"></div>
+              </div>
+            </article>
+
+            <article class="card bento-side">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Tren Daya &amp; SOC Real-Time</h2>
+                  <p class="card-subtitle">Arahkan kursor atau tombol panah pada grafik untuk inspeksi sampel</p>
+                </div>
+                <div class="segmented segmented-xs" id="chart-filter-group" role="group" aria-label="Filter seri grafik">
+                  <button type="button" class="seg-btn active" data-chart-filter="all" aria-pressed="true">Semua</button>
+                  <button type="button" class="seg-btn" data-chart-filter="power" aria-pressed="false">Daya</button>
+                  <button type="button" class="seg-btn" data-chart-filter="soc" aria-pressed="false">SOC</button>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <div class="chart-legend" aria-hidden="true">
+                  <span class="legend-item"><span class="swatch swatch-pv"></span>PV Surya (W)</span>
+                  <span class="legend-item"><span class="swatch swatch-load"></span>Beban AC (W)</span>
+                  <span class="legend-item"><span class="swatch swatch-soc"></span>SOC Baterai (%)</span>
+                </div>
+                <div id="trend-chart-container" class="chart-wrap"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Row 3: Full-Bleed Energy Balance Break -->
+        <div class="full-bleed-band">
+          <div class="container-wide balance-strip">
+            <div class="balance-item">
+              <span class="balance-label">Neraca Daya DC Saat Ini</span>
+              <strong id="balance-net-text" class="balance-value tabular">Surplus +0 W</strong>
+            </div>
+            <div class="balance-divider" aria-hidden="true"></div>
+            <div class="balance-item">
+              <span class="balance-label">Total Konsumsi (AC + RS485)</span>
+              <strong id="balance-load-text" class="balance-value tabular">0 W</strong>
+            </div>
+            <div class="balance-divider" aria-hidden="true"></div>
+            <div class="balance-item">
+              <span class="balance-label">Status Proteksi &amp; Interlock</span>
+              <strong id="balance-safety-text" class="balance-value">Semua Interlock Normal</strong>
+            </div>
+            <div class="balance-cta">
+              <button type="button" id="ribbon-sim-btn" class="btn btn-secondary btn-sm">
+                Uji Skenario Gangguan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Compact Filtered Audit Trail -->
+        <div id="events-section" class="section-block container-wide section-compact-bottom">
+          <article class="card">
+            <div class="card-head card-head-wrap">
+              <div>
+                <h2 class="card-title">Log Interlock, Alarm &amp; Kejadian Sistem</h2>
+                <p class="card-subtitle">Audit trail lokal ESP32 / SQLite · menampilkan 5 kejadian terbaru secara ringkas</p>
+              </div>
+              <div class="toolbar-inline">
+                <div class="segmented segmented-xs" id="event-filter-group" role="group" aria-label="Filter tingkat keparahan log">
+                  <button type="button" class="seg-btn active" data-ev-sev="ALL" aria-pressed="true">Semua</button>
+                  <button type="button" class="seg-btn" data-ev-sev="CRITICAL" aria-pressed="false">Critical</button>
+                  <button type="button" class="seg-btn" data-ev-sev="WARNING" aria-pressed="false">Warning</button>
+                  <button type="button" class="seg-btn" data-ev-sev="INFO" aria-pressed="false">Info</button>
+                </div>
+                <button type="button" id="events-expand-btn" class="btn btn-ghost btn-sm">
+                  Tampilkan Semua
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Severity</th>
+                    <th>Kode</th>
+                    <th>Rincian Kejadian</th>
+                  </tr>
+                </thead>
+                <tbody id="events-tbody"></tbody>
+              </table>
+              <div id="events-empty" class="empty-state hidden"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 2: ULTRASONIC BUG PREVENTER (3-POLE)
+           ========================================================= -->
+      <section id="view-ultrasonic" class="workspace-view" aria-labelledby="heading-ultrasonic">
+        <div class="section-block container-medium">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-ultrasonic" class="view-title">Kontrol Node Ultrasonik 3-Pole &amp; Geometri Akustik</h1>
+              <p class="view-subtitle">Manajemen node RS485 / Modbus RTU, penjadwalan malam/sore, dan cakupan geometri segitiga.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-jump-view="trials">
+              Lihat Log Uji Efektivitas
+            </button>
+          </div>
+
+          <div class="notice-banner">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+              <strong>Status Eksperimental (Section 8.2):</strong>
+              <span id="experimental-notice-text">Prototipe pengujian deterrent · efektivitas biologis harus divalidasi melalui uji terkontrol terhadap spesies target.</span>
+            </div>
+          </div>
+
+          <div class="split-5-7">
+            <!-- Geometry Card -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Geometri Penempatan Segitiga</h2>
+                  <p class="card-subtitle">Rumus luas cakupan uji: A△ = (√3 / 4) · s²</p>
+                </div>
+                <span class="badge badge-ok tabular" id="triangle-area-val">43.30 m²</span>
+              </div>
+              <div class="card-body">
+                <div class="field-group">
+                  <div class="slider-label-row">
+                    <label for="triangle-side-input">Jarak antarpole (s)</label>
+                    <strong id="triangle-side-label" class="tabular">10 m</strong>
+                  </div>
+                  <input type="range" id="triangle-side-input" min="3" max="35" step="0.5" value="10" />
+                </div>
+                <div id="triangle-svg-container" class="triangle-wrap"></div>
+              </div>
+            </article>
+
+            <!-- Schedule (Collapsible) + 3-Pole Node Cards -->
+            <div class="stack-col">
+              <details id="schedule-details" class="card details-card">
+                <summary class="details-summary">
+                  <div>
+                    <span class="card-title">Jadwal Operasi Otomatis (Mode SCHEDULED)</span>
+                    <span class="details-hint">Klik untuk mengubah jam aktif dan simulasi waktu lokal</span>
+                  </div>
+                  <div class="summary-right">
+                    <span id="schedule-window-pill" class="badge badge-neutral tabular">17:00–06:00</span>
+                    <svg class="accordion-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                  </div>
+                </summary>
+                <div class="details-body">
+                  <form id="schedule-form" novalidate>
+                    <div class="form-grid-3">
+                      <div class="field-group">
+                        <label for="sched-start">Jam Mulai (0–23)</label>
+                        <input type="number" id="sched-start" min="0" max="23" step="1" value="17" required />
+                      </div>
+                      <div class="field-group">
+                        <label for="sched-end">Jam Selesai (0–23)</label>
+                        <input type="number" id="sched-end" min="0" max="23" step="1" value="6" required />
+                      </div>
+                      <div class="field-group">
+                        <label for="sched-now">Jam Simulasi (0–23)</label>
+                        <input type="number" id="sched-now" min="0" max="23" step="1" value="12" required />
+                      </div>
+                    </div>
+                    <p id="schedule-form-error" class="field-error hidden" role="alert"></p>
+                    <div class="form-actions">
+                      <button type="submit" id="save-schedule-btn" class="btn btn-primary btn-sm">Simpan &amp; Terapkan Jadwal</button>
+                    </div>
+                  </form>
+                </div>
+              </details>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Node Lapangan RS485 / Modbus RTU</h2>
+                    <p class="card-subtitle">Aktifkan mode MANUAL atau SCHEDULED (dalam jendela aktif) untuk menguji aktuator</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="pole-cards-container" class="pole-stack"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 3: SIMULATOR & FAULT INJECTION LAB
+           ========================================================= -->
+      <section id="view-simulator" class="workspace-view" aria-labelledby="heading-simulator">
+        <div class="section-block container-medium">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-simulator" class="view-title">Lab Simulasi Fisika &amp; Injeksi Gangguan</h1>
+              <p class="view-subtitle">Validasi perilaku MPPT, batas termal BMS, overload inverter 2 kW, serta fail-safe RS485 &gt; 3 detik.</p>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Preset Skenario Pengujian Instan</h2>
+                <p class="card-subtitle">Pilih skenario untuk menguji respons proteksi dan aliran daya secara langsung</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="preset-grid" id="main-preset-grid">
+                <button type="button" class="preset-card preset-btn" data-preset="SUNNY_NOON">
+                  <span class="preset-name">Siang Cerah (Baseline)</span>
+                  <span class="preset-desc">Iradiasi 900 W/m² · Beban AC 380 W · Jam 12:00</span>
+                </button>
+                <button type="button" class="preset-card preset-btn" data-preset="CLOUDY_DUSK">
+                  <span class="preset-name">Mendung / Sore (18:00)</span>
+                  <span class="preset-desc">Iradiasi rendah 180 W/m² · Beban 240 W · Jadwal aktif</span>
+                </button>
+                <button type="button" class="preset-card preset-btn" data-preset="COLD_MORNING_VOC">
+                  <span class="preset-name">Pagi Dingin (Uji Voc)</span>
+                  <span class="preset-desc">Suhu desain 2°C · Iradiasi 720 W/m² · Margin 250V</span>
+                </button>
+                <button type="button" class="preset-card preset-card-warn preset-btn" data-preset="PUMP_OVERLOAD">
+                  <span class="preset-name">Pompa Overload (&gt;2 kW)</span>
+                  <span class="preset-desc">Beban pompa 2.450 W · Trip inverter AC &amp; interlock</span>
+                </button>
+                <button type="button" class="preset-card preset-card-danger preset-btn" data-preset="BATTERY_OVERTEMP">
+                  <span class="preset-name">Baterai Overtemp (&gt;45°C)</span>
+                  <span class="preset-desc">Suhu pack 48,5°C · Alarm BMS &amp; pemutusan beban</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="split-6-6">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Parameter Fisika Surya, Beban &amp; Baterai</h2>
+                  <p class="card-subtitle">Sesuaikan variabel lingkungan untuk menguji titik batas sistem</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="sim-params-form" class="sim-form" novalidate>
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-irr">Iradiasi Surya</label>
+                      <span class="tabular"><strong id="val-irr">820</strong> W/m²</span>
+                    </div>
+                    <input type="range" id="sim-irr" min="0" max="1100" step="10" value="820" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-cell-t">Temperatur Sel PV</label>
+                      <span class="tabular"><strong id="val-cell-t">42</strong> °C</span>
+                    </div>
+                    <input type="range" id="sim-cell-t" min="0" max="75" step="1" value="42" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-cold-t">Temperatur Desain Minimum (Cold Voc)</label>
+                      <span class="tabular"><strong id="val-cold-t">10</strong> °C</span>
+                    </div>
+                    <input type="range" id="sim-cold-t" min="-15" max="25" step="1" value="10" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-ac-load">Permintaan Beban AC (Batas 2.000 W)</label>
+                      <span class="tabular"><strong id="val-ac-load">420</strong> W</span>
+                    </div>
+                    <input type="range" id="sim-ac-load" min="0" max="2600" step="20" value="420" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-bat-t">Suhu Pack Baterai (Batas 45 °C)</label>
+                      <span class="tabular"><strong id="val-bat-t">31</strong> °C</span>
+                    </div>
+                    <input type="range" id="sim-bat-t" min="-5" max="60" step="0.5" value="31" />
+                  </div>
+
+                  <div class="field-group">
+                    <div class="slider-label-row">
+                      <label for="sim-soc">State of Charge Baterai (Cut-off ≤ 20%)</label>
+                      <span class="tabular"><strong id="val-soc">76</strong> %</span>
+                    </div>
+                    <input type="range" id="sim-soc" min="10" max="100" step="1" value="76" />
+                  </div>
+
+                  <p id="sim-threshold-hint" class="field-hint hidden"></p>
+                  <button type="submit" class="btn btn-primary">Terapkan Parameter Simulasi</button>
+                </form>
+              </div>
+            </article>
+
+            <div class="stack-col">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Injeksi Gangguan Kabel RS485</h2>
+                    <p class="card-subtitle">Validasi Rule Fail-Safe Section 7.4: timeout &gt; 3 detik memutus aktuator otomatis</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="fault-injection-list" class="pole-stack"></div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">Verifikasi Koneksi Seri Baterai 4×12V</h2>
+                    <p class="card-subtitle">Persyaratan keselamatan BMS sebelum perakitan bank 51.2V</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <label class="check-card-label" for="series-verified-toggle">
+                    <input type="checkbox" id="series-verified-toggle" />
+                    <span>Produsen BMS telah menyatakan secara tertulis bahwa modul 12V 100Ah mendukung rangkaian 4 unit seri.</span>
+                  </label>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: FIELD EFFECTIVENESS TRIALS (SECTION 8.3)
+           ========================================================= -->
+      <section id="view-trials" class="workspace-view" aria-labelledby="heading-trials">
+        <div class="section-block container-narrow">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-trials" class="view-title">Log Uji Efektivitas Biologis Lapangan (Section 8.3)</h1>
+              <p class="view-subtitle">Pencatatan terstruktur perbandingan populasi hama pada petak perlakuan vs petak kontrol.</p>
+            </div>
+            <button type="button" id="open-trial-modal-btn" class="btn btn-primary">
+              + Catat Uji Lapangan
+            </button>
+          </div>
+
+          <div class="summary-strip-3">
+            <article class="card summary-mini">
+              <span class="kpi-label">Total Pengujian Tercatat</span>
+              <strong id="trials-total-count" class="summary-val tabular">0</strong>
+            </article>
+            <article class="card summary-mini">
+              <span class="kpi-label">Rata-Rata Selisih vs Kontrol</span>
+              <strong id="trials-avg-diff" class="summary-val tabular">--</strong>
+            </article>
+            <article class="card summary-mini">
+              <span class="kpi-label">Spesies Pengujian Terakhir</span>
+              <strong id="trials-last-species" class="summary-val">Belum ada data</strong>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Tabel Perbandingan Petak Perlakuan vs Kontrol</h2>
+                <p class="card-subtitle">Data tersimpan secara persisten pada database SQLite lokal</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Spesies Target</th>
+                    <th>Parameter Akustik</th>
+                    <th>Cuaca</th>
+                    <th class="num-col">Sebelum</th>
+                    <th class="num-col">Sesudah</th>
+                    <th class="num-col">Kontrol</th>
+                    <th>Delta vs Kontrol</th>
+                    <th>Catatan Lapangan</th>
+                  </tr>
+                </thead>
+                <tbody id="trials-tbody"></tbody>
+              </table>
+              <div id="trials-empty" class="empty-state hidden"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 5: ENGINEERING READINESS, FMEA & RAB
+           ========================================================= -->
+      <section id="view-engineering" class="workspace-view" aria-labelledby="heading-engineering">
+        <div class="section-block container-medium">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-engineering" class="view-title">Kesiapan Engineering, Anggaran RAB &amp; Mitigasi Risiko</h1>
+              <p class="view-subtitle">Evaluasi plafon anggaran Rp25.000.000, checklist commissioning Tabel 6, open items Tabel 8, dan matriks FMEA Tabel 7.</p>
+            </div>
+          </div>
+
+          <!-- 4 Readiness Summary Cards -->
+          <div class="kpi-grid-4">
+            <article class="card summary-mini">
+              <div class="kpi-top">
+                <span class="kpi-label">Proyeksi RAB Aktual</span>
+                <span id="rab-status-pill" class="badge badge-ok">Dalam Plafon</span>
+              </div>
+              <strong id="eng-rab-projected" class="summary-val tabular">Rp0</strong>
+              <div class="progress-wrap">
+                <div id="rab-progressbar" class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Persentase penggunaan plafon anggaran 25 juta rupiah">
+                  <div id="rab-bar-fill" class="progress-fill fill-brand"></div>
+                </div>
+              </div>
+              <span id="eng-rab-remaining" class="kpi-footnote tabular">Sisa plafon: --</span>
+            </article>
+
+            <article class="card summary-mini">
+              <div class="kpi-top">
+                <span class="kpi-label">Commissioning (Tabel 6)</span>
+                <span id="comm-progress-pill" class="badge badge-neutral tabular">0/11 Lulus</span>
+              </div>
+              <strong id="eng-comm-pct" class="summary-val tabular">0%</strong>
+              <div class="progress-wrap">
+                <div id="comm-progressbar" class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progres kelulusan commissioning">
+                  <div id="comm-bar-fill" class="progress-fill fill-ok"></div>
+                </div>
+              </div>
+              <span class="kpi-footnote">Verifikasi pra-operasi lapangan</span>
+            </article>
+
+            <article class="card summary-mini">
+              <div class="kpi-top">
+                <span class="kpi-label">Open Items (Tabel 8)</span>
+                <span id="open-progress-pill" class="badge badge-warn tabular">0/10 Ditutup</span>
+              </div>
+              <strong id="eng-open-pct" class="summary-val tabular">0%</strong>
+              <div class="progress-wrap">
+                <div id="open-progressbar" class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progres penutupan open items sebelum fabrikasi">
+                  <div id="open-bar-fill" class="progress-fill fill-brand"></div>
+                </div>
+              </div>
+              <span class="kpi-footnote">Wajib ditutup sebelum pembelian</span>
+            </article>
+
+            <article class="card summary-mini">
+              <div class="kpi-top">
+                <span class="kpi-label">Risiko Puncak FMEA</span>
+                <span class="badge badge-danger tabular" id="eng-fmea-max">RPN 252</span>
+              </div>
+              <strong id="eng-fmea-high-count" class="summary-val tabular">0 Risiko Tinggi</strong>
+              <span class="kpi-footnote">Ambang prioritas mitigasi RPN ≥ 200</span>
+            </article>
+          </div>
+
+          <!-- Progressive Sub-Navigation (1 table/checklist shown at a time) -->
+          <div class="subtab-bar" role="tablist" aria-label="Dokumen kesiapan engineering">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="eng-panel-rab" id="eng-tab-rab" class="subtab-btn active" data-eng-tab="rab">
+              Anggaran RAB (Rp25 Jt)
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="eng-panel-comm" id="eng-tab-comm" class="subtab-btn" data-eng-tab="comm">
+              Commissioning (Tabel 6)
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="eng-panel-open" id="eng-tab-open" class="subtab-btn" data-eng-tab="open">
+              Open Items (Tabel 8)
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="eng-panel-fmea" id="eng-tab-fmea" class="subtab-btn" data-eng-tab="fmea">
+              Matriks Risiko FMEA
+            </button>
+          </div>
+
+          <!-- Sub-panel A: RAB -->
+          <article id="eng-panel-rab" role="tabpanel" aria-labelledby="eng-tab-rab" class="card eng-subpanel active">
+            <div class="card-head card-head-wrap">
+              <div>
+                <h2 class="card-title">Rencana Anggaran Biaya (RAB) vs Plafon Rp25.000.000</h2>
+                <p class="card-subtitle">Masukkan nilai quotation aktual untuk memperbarui proyeksi anggaran secara langsung</p>
+              </div>
+              <div id="rab-summary-bar" class="rab-inline-totals tabular"></div>
+            </div>
+            <div class="table-scroll table-scroll-tall">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Komponen</th>
+                    <th>Qty</th>
+                    <th class="num-col">Target RAB</th>
+                    <th>Quotation Aktual (Rp)</th>
+                    <th>Sumber Referensi</th>
+                  </tr>
+                </thead>
+                <tbody id="rab-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Sub-panel B: Commissioning -->
+          <article id="eng-panel-comm" role="tabpanel" aria-labelledby="eng-tab-comm" class="card eng-subpanel" hidden>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Checklist Commissioning Lapangan (Tabel 6)</h2>
+                <p class="card-subtitle">Centang tahapan pengujian yang telah diverifikasi oleh personel kompeten</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="commissioning-list" class="checklist-grid"></div>
+            </div>
+          </article>
+
+          <!-- Sub-panel C: Open Items -->
+          <article id="eng-panel-open" role="tabpanel" aria-labelledby="eng-tab-open" class="card eng-subpanel" hidden>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Open Items Sebelum Fabrikasi &amp; Pembelian (Tabel 8)</h2>
+                <p class="card-subtitle">Seluruh item terbuka harus diselesaikan sebelum pengadaan komponen utama</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="open-items-list" class="checklist-grid"></div>
+            </div>
+          </article>
+
+          <!-- Sub-panel D: FMEA -->
+          <article id="eng-panel-fmea" role="tabpanel" aria-labelledby="eng-tab-fmea" class="card eng-subpanel" hidden>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Analisis Mode Kegagalan &amp; Dampak · FMEA (Tabel 7)</h2>
+                <p class="card-subtitle">Diurutkan berdasarkan Risk Priority Number (RPN = Severity × Occurrence × Detection)</p>
+              </div>
+            </div>
+            <div class="table-scroll table-scroll-tall">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mode Kegagalan</th>
+                    <th>Dampak Sistem</th>
+                    <th class="num-col">S</th>
+                    <th class="num-col">O</th>
+                    <th class="num-col">D</th>
+                    <th>RPN</th>
+                    <th>Mitigasi Rekayasa</th>
+                  </tr>
+                </thead>
+                <tbody id="fmea-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Single Concise Semantic Footer -->
+    <footer class="app-footer">
+      <span>Technical Sheet Rev. 0 (Konsep Awal) · Smart Integrated Power Grid &amp; Bug Preventer</span>
+      <span class="tabular">Plafon Perangkat Rp25.000.000 · Tekan <kbd class="kbd-hint">Ctrl K</kbd> untuk navigasi cepat</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       NATIVE <dialog> OVERLAYS (Focus-Trapped, Esc-Closable)
+       ========================================================= -->
+
+  <!-- 1. E-Stop Reset Confirmation Dialog -->
+  <dialog id="estop-dialog" class="modal-dialog" aria-labelledby="estop-modal-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 id="estop-modal-title" class="dialog-title">Konfirmasi Reset Emergency Stop</h2>
+        <button type="button" id="estop-close-x" class="icon-btn" aria-label="Tutup dialog konfirmasi E-Stop">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>Pastikan tombol E-Stop fisik telah dilepas, jalur distribusi DC/AC aman, dan tidak ada personel di dekat transduser sebelum melepas penguncian.</p>
+        <p class="dialog-note">Setelah direset, sistem tetap berada pada mode aman <strong>LOCKED_OFF</strong> hingga operator memilih mode operasi secara eksplisit.</p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="estop-cancel-btn" class="btn btn-ghost">Batal</button>
+        <button type="button" id="estop-confirm-btn" class="btn btn-warning">Konfirmasi &amp; Reset ke LOCKED_OFF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Field Trial Entry Dialog (Progressive Disclosure) -->
+  <dialog id="trial-dialog" class="modal-dialog modal-wide" aria-labelledby="trial-dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="trial-dialog-title" class="dialog-title">Catat Uji Efektivitas Lapangan Baru</h2>
+          <p class="card-subtitle">Bandingkan hasil pengamatan petak perlakuan ultrasonik terhadap petak kontrol</p>
+        </div>
+        <button type="button" id="trial-close-x" class="icon-btn" aria-label="Tutup formulir uji lapangan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="trial-form" novalidate>
+        <div class="dialog-body form-grid-2">
+          <div class="field-group span-2">
+            <label for="trial-species">Spesies Hama Target</label>
+            <input type="text" id="trial-species" placeholder="Contoh: Wereng batang coklat (Nilaparvata lugens)" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-freq">Frekuensi Uji (20–60 kHz)</label>
+            <input type="number" id="trial-freq" step="0.5" min="20" max="60" value="38" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-spl">Estimasi SPL @1m (dB)</label>
+            <input type="number" id="trial-spl" step="0.5" min="40" max="135" value="92" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-dist">Jarak Pengamatan (m)</label>
+            <input type="number" id="trial-dist" step="0.5" min="0.5" max="50" value="5" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-weather">Kondisi Cuaca</label>
+            <input type="text" id="trial-weather" value="Cerah berangin" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-before">Populasi Sebelum Perlakuan</label>
+            <input type="number" id="trial-before" min="0" step="1" value="40" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-after">Populasi Sesudah (Perlakuan)</label>
+            <input type="number" id="trial-after" min="0" step="1" value="28" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-control">Populasi Petak Kontrol</label>
+            <input type="number" id="trial-control" min="0" step="1" value="39" required />
+          </div>
+
+          <div class="field-group">
+            <label for="trial-notes">Catatan Habituasi / Non-Target (Opsional)</label>
+            <input type="text" id="trial-notes" placeholder="Observasi perilaku serangga atau musuh alami" />
+          </div>
+
+          <p id="trial-form-error" class="field-error span-2 hidden" role="alert"></p>
+        </div>
+        <div class="dialog-foot">
+          <button type="button" id="trial-cancel-btn" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data Uji</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 3. Quick Scenario & Fault Drawer (Test Live Without Leaving Dashboard) -->
+  <dialog id="sim-drawer" class="drawer-dialog" aria-labelledby="sim-drawer-title">
+    <div class="drawer-card">
+      <div class="dialog-head">
+        <div>
+          <h2 id="sim-drawer-title" class="dialog-title">Skenario &amp; Injeksi Gangguan Cepat</h2>
+          <p class="card-subtitle">Uji respons dashboard tanpa meninggalkan tampilan utama</p>
+        </div>
+        <button type="button" id="sim-drawer-close" class="icon-btn" aria-label="Tutup panel skenario cepat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-section">
+          <h3 class="drawer-heading">Preset Kondisi Lapangan</h3>
+          <div class="drawer-preset-stack">
+            <button type="button" class="btn btn-secondary preset-btn" data-preset="SUNNY_NOON">Siang Cerah (Baseline 900 W/m²)</button>
+            <button type="button" class="btn btn-secondary preset-btn" data-preset="CLOUDY_DUSK">Mendung / Sore (180 W/m² · Jam 18:00)</button>
+            <button type="button" class="btn btn-secondary preset-btn" data-preset="COLD_MORNING_VOC">Pagi Dingin (2°C · Uji Voc Cold)</button>
+            <button type="button" class="btn btn-warning preset-btn" data-preset="PUMP_OVERLOAD">Simulasi Pompa Overload (2.450 W)</button>
+            <button type="button" class="btn btn-danger preset-btn" data-preset="BATTERY_OVERTEMP">Simulasi Baterai Overtemp (48,5°C)</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="drawer-heading">Injeksi Putus Kabel RS485 (&gt;3d Auto-OFF)</h3>
+          <div id="drawer-fault-list" class="pole-stack"></div>
+        </div>
+
+        <div class="drawer-section">
+          <button type="button" id="drawer-full-sim-btn" class="btn btn-ghost btn-block">
+            Buka Lab Simulasi Parameter Lengkap →
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Command Palette (Ctrl+K / WAI-ARIA Combobox) -->
+  <dialog id="cmd-dialog" class="modal-dialog cmd-modal" aria-labelledby="cmd-dialog-title">
+    <div class="cmd-card">
+      <span id="cmd-dialog-title" class="sr-only">Palet Perintah dan Navigasi Cepat</span>
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <label for="cmd-input" class="sr-only">Ketik nama halaman atau aksi</label>
+        <input
+          type="text"
+          id="cmd-input"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="cmd-listbox"
+          aria-autocomplete="list"
+          placeholder="Cari tampilan, preset simulasi, atau mode operasi..."
+          autocomplete="off"
+        />
+        <button type="button" id="cmd-close-btn" class="icon-btn" aria-label="Tutup palet perintah">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <ul id="cmd-listbox" role="listbox" class="cmd-list" aria-label="Daftar perintah"></ul>
+    </div>
+  </dialog>
+
+  <!-- 5. Mobile Off-Canvas Navigation Drawer (<768px) -->
+  <dialog id="mobile-nav-dialog" class="drawer-dialog drawer-left" aria-labelledby="mobile-nav-title">
+    <div class="drawer-card">
+      <div class="dialog-head">
+        <h2 id="mobile-nav-title" class="dialog-title">Menu Navigasi</h2>
+        <button type="button" id="mobile-nav-close" class="icon-btn" aria-label="Tutup menu navigasi">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="drawer-body mobile-nav-stack">
+        <button type="button" class="nav-item active" data-mobile-view="grid">Ringkasan Grid &amp; SLD</button>
+        <button type="button" class="nav-item" data-mobile-view="ultrasonic">Node Ultrasonik 3-Pole</button>
+        <button type="button" class="nav-item" data-mobile-view="simulator">Lab Simulasi &amp; Gangguan</button>
+        <button type="button" class="nav-item" data-mobile-view="trials">Uji Lapangan (Sec. 8.3)</button>
+        <button type="button" class="nav-item" data-mobile-view="engineering">Kesiapan Engineering &amp; RAB</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Live Toast Feedback Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
