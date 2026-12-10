@@ -3,6 +3,7 @@
 
 [![CI](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml/badge.svg)](https://github.com/pradithyaputra20/Proposal-Pengabdian-2026---Praktikum-Fisika-Komputasi-2/actions/workflows/ci.yml)
 [![Proposal PDF](https://img.shields.io/badge/Proposal-LaTeX%20(49%20Pages)-2e7d32.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf)
+[![Proposal DOCX](https://img.shields.io/badge/Proposal-Word%20DOCX-1b5e20.svg)](laporan/Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.docx)
 [![Release](https://img.shields.io/badge/Android%20APK-v2.5-0288d1.svg)](software/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Institution](https://img.shields.io/badge/UNAIR-FST%20Fisika-14497F.svg)](#tim-pengusul)
@@ -85,11 +86,13 @@ Rincian lengkap *UI/UX Tree* untuk **Farmer App v2.5 (`dashboard.html`)** dan **
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                                          # CI otomatis: 31 software tests + LaTeX verify
-├── laporan/                                                # Naskah Proposal PKM 2026 (LaTeX -> PDF)
+├── laporan/                                                # Naskah Proposal PKM 2026 (LaTeX -> PDF & DOCX)
 │   ├── README.md
 │   ├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf
+│   ├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.docx
 │   ├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.tex
 │   ├── build.py                                            # Kompilasi pdflatex terisolasi ke Build/
+│   ├── build_docx.py                                       # Generator Word (.docx) native + TikZ 300 DPI
 │   ├── verify.py                                           # Pemeriksaan gaya penulisan & log LaTeX
 │   ├── build_config.json
 │   ├── references.bib
@@ -119,7 +122,8 @@ Rincian lengkap *UI/UX Tree* untuk **Farmer App v2.5 (`dashboard.html`)** dan **
 ```bash
 cd laporan
 python3 build.py
-python3 verify.py
+python3 verify.py --require-log
+python3 build_docx.py   # Ekspor versi Microsoft Word (.docx)
 ```
 
 ### 2. Menjalankan Simulator & Farmer Dashboard (`software/`)

@@ -53,7 +53,7 @@ jobs:
           args: -pdf -interaction=nonstopmode -outdir=Build
 
       - name: Validate Python build & verification scripts
-        run: python3 -m py_compile laporan/build.py laporan/verify.py
+        run: python3 -m py_compile laporan/build.py laporan/verify.py laporan/build_docx.py
 
       - name: Run proposal style & log verification
         run: python3 laporan/verify.py --require-log

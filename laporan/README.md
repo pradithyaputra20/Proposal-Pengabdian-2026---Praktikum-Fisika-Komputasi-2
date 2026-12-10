@@ -12,10 +12,12 @@ Direktori ini memuat kode sumber LaTeX, skrip otomasi kompilasi, verifikasi gaya
 
 ```text
 laporan/
-├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf  # Dokumen PDF Final
+├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.pdf  # Dokumen PDF Final (49 Halaman)
+├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.docx # Dokumen Microsoft Word (.docx) Final
 ├── Proposal_Smart_Integrated_Power_Grid_Bug_Preventer.tex  # Berkas Master LaTeX
 ├── build_config.json                                       # Konfigurasi pipeline build
 ├── build.py                                                # Kompilasi pdflatex terisolasi ke Build/
+├── build_docx.py                                           # Ekspor ke .docx native (OOXML + OMML + TikZ 300 DPI)
 ├── verify.py                                               # Verifikasi aturan penulisan & log LaTeX
 ├── references.bib                                          # Daftar pustaka BibTeX (Vancouver)
 ├── sections/                                               # Substansi proposal (Format LPPM UNAIR)
@@ -56,7 +58,10 @@ cd laporan
 python3 build.py
 
 # Verifikasi nol pelanggaran gaya penulisan, jumlah halaman, dan overfull hbox
-python3 verify.py
+python3 verify.py --require-log
+
+# Bangun versi Microsoft Word (.docx) yang selaras dengan PDF
+python3 build_docx.py
 ```
 
 Atau jalankan langsung dari root repositori:

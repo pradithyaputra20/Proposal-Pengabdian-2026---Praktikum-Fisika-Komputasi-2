@@ -79,10 +79,9 @@ Diagram blok arsitektur IPTEKS sistem disajikan pada Gambar~\ref{fig:arsitektur_
 
     % Central IoT Connections
     \draw[linepower] (battery.south) -- (shunt.north);
-    \draw[linepower] (battery.south) |- (dcdc.east);
+    \draw[linepower] ($(battery.south)+(0,-0.65)$) -| (dcdc.north);
     \draw[linepower] (dcdc.west) -- (esp32.east);
-    \draw[linesignal] (shunt.west) -- (dcdc.east);
-    \draw[linesignal] (shunt.south) |- ([yshift=-0.2cm]esp32.south east);
+    \draw[linesignal] (shunt.south) -- ++(0,-0.35) -| ([xshift=0.55cm]esp32.south);
 
     % Row 3: Networking and Two Poles
     \node[iotblock, below=1.3cm of esp32, text width=2.8cm] (router) {Router Wi-Fi\\Jaringan Lokal\\Tanpa Internet Publik};
